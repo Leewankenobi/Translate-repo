@@ -2,3 +2,4 @@
 .env
 build/
 agent/logs/
+__pycache__/
