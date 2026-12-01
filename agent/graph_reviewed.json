@@ -58229,6 +58229,54 @@
       "reason": "interpretLine calls Interpret on the interpreter.Interpreter interface, which New fills with interpreter.New(), the concrete *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "token/token.go",
+        "line": 208,
+        "text": "keywords[tokens[i]] = i"
+      },
+      "from": "token.LookupIdent",
+      "kind": "runtime_other",
+      "reason": "LookupIdent reads the keywords map, which is only filled at runtime by the package init function; without init every keyword would be returned as IDENT",
+      "source": "agent",
+      "to": "token.init"
+    },
+    {
+      "evidence": {
+        "file": "parser/parser.go",
+        "line": 315,
+        "text": "msg := fmt.Sprintf(\"no prefix parse function for type %s found\", t)"
+      },
+      "from": "parser.parser.noPrefixParseFnError",
+      "kind": "runtime_dispatch",
+      "reason": "fmt formats the token.Type value with %s and calls its String() method through the fmt.Stringer interface at runtime",
+      "source": "agent",
+      "to": "token.Type.String"
+    },
+    {
+      "evidence": {
+        "file": "parser/parser.go",
+        "line": 917,
+        "text": "p.peekToken.Type,"
+      },
+      "from": "parser.parser.parseIfExpression",
+      "kind": "runtime_dispatch",
+      "reason": "p.peekToken.Type is passed to fmt.Sprintf for a %s verb, so fmt calls token.Type.String through the Stringer interface at runtime",
+      "source": "agent",
+      "to": "token.Type.String"
+    },
+    {
+      "evidence": {
+        "file": "parser/error.go",
+        "line": 116,
+        "text": "e.actualToken,"
+      },
+      "from": "parser.unexpectedTokenError.Error",
+      "kind": "runtime_dispatch",
+      "reason": "actualToken (token.Type) is formatted with %s in fmt.Sprintf, so fmt calls its String() method through the Stringer interface at runtime",
+      "source": "agent",
+      "to": "token.Type.String"
     }
   ],
   "language": "go",
@@ -59360,7 +59408,7 @@
     "parser.trace": 5,
     "parser.un": 5,
     "parser.unexpectedTokenError": 1,
-    "parser.unexpectedTokenError.Error": 2,
+    "parser.unexpectedTokenError.Error": 4,
     "repl.Input": 0,
     "repl.New": 21,
     "repl.Prompt": 0,
@@ -59416,7 +59464,7 @@
     "token.LSHIFT": 0,
     "token.LT": 0,
     "token.LTE": 0,
-    "token.LookupIdent": 2,
+    "token.LookupIdent": 4,
     "token.MINUS": 0,
     "token.MODASSIGN": 0,
     "token.MODULE": 0,
@@ -73347,7 +73395,8 @@
     "lexer",
     "object",
     "parser",
-    "repl"
+    "repl",
+    "token"
   ],
   "sccs": [
     [
