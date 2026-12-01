@@ -56465,6 +56465,54 @@
       "reason": "Interpret is called on the Interpreter interface returned by interpreter.New, which at runtime is the concrete *interpreter type",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "ast/walk.go",
+        "line": 143,
+        "text": "if v = v.Visit(node); v == nil {"
+      },
+      "from": "ast.Walk",
+      "kind": "runtime_dispatch",
+      "reason": "Walk calls Visit through the Visitor interface; at runtime that is VisitorFunc.Visit when the walk was started by WalkEmit (and so by compareTrees, treeToLinkedList, Path, Parent)",
+      "source": "agent",
+      "to": "ast.VisitorFunc.Visit"
+    },
+    {
+      "evidence": {
+        "file": "ast/walk.go",
+        "line": 143,
+        "text": "if v = v.Visit(node); v == nil {"
+      },
+      "from": "ast.Walk",
+      "kind": "runtime_dispatch",
+      "reason": "Walk calls Visit through the Visitor interface; at runtime that is inspector.Visit when the walk was started by Inspect (and so by Contains)",
+      "source": "agent",
+      "to": "ast.inspector.Visit"
+    },
+    {
+      "evidence": {
+        "file": "ast/walk.go",
+        "line": 316,
+        "text": "Walk(inspector(f), node)"
+      },
+      "from": "ast.Inspect",
+      "kind": "callback",
+      "reason": "Inspect wraps f as an inspector and passes it to Walk, which calls inspector.Visit (and through it f) for every node",
+      "source": "agent",
+      "to": "ast.inspector.Visit"
+    },
+    {
+      "evidence": {
+        "file": "ast/walk.go",
+        "line": 99,
+        "text": "visitor = VisitorFunc(func(n Node) Visitor {"
+      },
+      "from": "ast.WalkEmit",
+      "kind": "callback",
+      "reason": "WalkEmit wraps its emitting closure as a VisitorFunc; Walk calls VisitorFunc.Visit, which runs the closure that sends each node to the channel",
+      "source": "agent",
+      "to": "ast.VisitorFunc.Visit"
     }
   ],
   "language": "go",
@@ -71575,7 +71623,8 @@
   },
   "project": "github.com/goruby/goruby",
   "reviewed_packages": [
-    "."
+    ".",
+    "ast"
   ],
   "sccs": [
     [
