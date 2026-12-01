@@ -1,4 +1,4 @@
-"""Language-independent graph algorithms: cycles, levels, translation units, test dependencies."""
+"""Language-independent graph algorithms: cycles, levels, translation units."""
 from __future__ import annotations
 
 import json
@@ -27,33 +27,6 @@ def translation_units(g: dict) -> list[dict]:
         units.append({"id": members[0] if len(members) == 1 else "cycle:" + members[0],
                       "members": members, "level": g["levels"][n["id"]]})
     return units
-
-
-def test_dependencies(g: dict) -> dict[str, set[str]]:
-    """Go test node -> the declarations it needs.
-    If coverage shows what the test actually executed (dynamic 'executes' edges),
-    use exactly that. Otherwise fall back to everything statically reachable."""
-    adj = defaultdict(set)
-    executed = defaultdict(set)
-    for e in g["edges"]:
-        if e["kind"] == "executes":
-            executed[e["from"]].add(e["to"])
-        elif e["kind"] != "imports":
-            adj[e["from"]].add(e["to"])
-    memo: dict[str, set[str]] = {}
-
-    def walk(start: str) -> set[str]:
-        if start in memo:
-            return memo[start]
-        out, stack = set(), [start]
-        while stack:
-            for w in adj[stack.pop()]:
-                if w not in out:
-                    out.add(w)
-                    stack.append(w)
-        memo[start] = out
-        return out
-    return {n["id"]: executed[n["id"]] or walk(n["id"]) for n in decl_nodes(g, test=True)}
 
 
 def sccs_and_levels(ids: list[str], edges: list[tuple[str, str]]) -> tuple[list, dict]:

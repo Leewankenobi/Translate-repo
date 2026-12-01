@@ -1,28 +1,22 @@
-"""plan and status: print the translation order and progress (no AI)."""
+"""plan: print the order the graph implies (no AI)."""
 from __future__ import annotations
 
 from collections import defaultdict
 
 from ..graphs import load_graph, translation_units
-from ..util import load_state
 
 
 def cmd_plan(_args) -> None:
     g = load_graph()
-    pkgs = sorted(g["package_levels"].items(), key=lambda kv: (kv[1], kv[0]))
-    print("Skeleton order (package: level):")
-    for p, lvl in pkgs:
+    print("Package order (level: package):")
+    for p, lvl in sorted(g["package_levels"].items(), key=lambda kv: (kv[1], kv[0])):
         print(f"  {lvl:>2}  {p}")
     units = translation_units(g)
     per_level = defaultdict(int)
     for u in units:
         per_level[u["level"]] += 1
-    print(f"\nTranslate: {len(units)} units over {len(per_level)} levels")
+    cycles = [u for u in units if len(u["members"]) > 1]
+    print(f"\nFunctions: {len(units)} units over {len(per_level)} levels; "
+          f"{len(cycles)} units are cycles (largest {max((len(u['members']) for u in cycles), default=0)})")
     for lvl in sorted(per_level):
         print(f"  level {lvl:>2}: {per_level[lvl]:>3} units")
-
-
-def cmd_status(_args) -> None:
-    s = load_state()
-    for k in ("skeleton_done", "tests_done", "translate_done", "needs_human"):
-        print(f"{k:>15}: {len(s[k])}")
