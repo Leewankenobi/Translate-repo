@@ -56621,6 +56621,126 @@
       "reason": "require evaluates the parsed file via CallContext.Eval, implemented only by evaluator.callContext",
       "source": "agent",
       "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter_test.go",
+        "line": 27,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestInterpreterInterpret",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter_test.go",
+        "line": 56,
+        "text": "interpreter.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestModuleInEnv",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter_test.go",
+        "line": 82,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestInterpretModules",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter_test.go",
+        "line": 251,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestInterpretClasses",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/load_path_test.go",
+        "line": 39,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestLoadPath",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/method_calls_test.go",
+        "line": 58,
+        "text": "i.Interpret(\"\", tt.input)"
+      },
+      "from": "interpreter.TestMainMethodCalls",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/method_calls_test.go",
+        "line": 97,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestMethodBlockLeakage",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/method_calls_test.go",
+        "line": 144,
+        "text": "i.Interpret(\"\", input)"
+      },
+      "from": "interpreter.TestKernelTap",
+      "kind": "runtime_dispatch",
+      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter.go",
+        "line": 26,
+        "text": "env.Get(\"$:\")"
+      },
+      "from": "interpreter.New",
+      "kind": "runtime_dispatch",
+      "reason": "env is an object.Environment interface; NewMainEnvironment returns a *environment (classes.Clone()), so Get dispatches to environment.Get",
+      "source": "agent",
+      "to": "object.environment.Get"
+    },
+    {
+      "evidence": {
+        "file": "interpreter/interpreter.go",
+        "line": 29,
+        "text": "env.SetGlobal(\"$:\", loadPathArr)"
+      },
+      "from": "interpreter.New",
+      "kind": "runtime_dispatch",
+      "reason": "env is an object.Environment interface backed by *environment at runtime, so SetGlobal dispatches to environment.SetGlobal",
+      "source": "agent",
+      "to": "object.environment.SetGlobal"
     }
   ],
   "language": "go",
@@ -71734,7 +71854,8 @@
     ".",
     "ast",
     "cmd/girb",
-    "evaluator"
+    "evaluator",
+    "interpreter"
   ],
   "sccs": [
     [
