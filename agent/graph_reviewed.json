@@ -56513,6 +56513,30 @@
       "reason": "WalkEmit wraps its emitting closure as a VisitorFunc; Walk calls VisitorFunc.Visit, which runs the closure that sends each node to the channel",
       "source": "agent",
       "to": "ast.VisitorFunc.Visit"
+    },
+    {
+      "evidence": {
+        "file": "cmd/girb/main.go",
+        "line": 55,
+        "text": "r := repl.New(lNoInterrupt, out, prompt)"
+      },
+      "from": "repl.repl.Start",
+      "kind": "runtime_dispatch",
+      "reason": "ignoreInterrupt is passed as the repl.Input interface; repl.Start calls r.input.Readline(), which dispatches to ignoreInterrupt.Readline",
+      "source": "agent",
+      "to": "cmd/girb.ignoreInterrupt.Readline"
+    },
+    {
+      "evidence": {
+        "file": "cmd/girb/main.go",
+        "line": 52,
+        "text": "prompt = repl.PromptFunc(discardPrompt)"
+      },
+      "from": "repl.PromptFunc.SetPrompt",
+      "kind": "callback",
+      "reason": "discardPrompt is wrapped as a PromptFunc and is called back through PromptFunc.SetPrompt (f(prompt)) whenever the repl sets its prompt",
+      "source": "agent",
+      "to": "cmd/girb.discardPrompt"
     }
   ],
   "language": "go",
@@ -71624,7 +71648,8 @@
   "project": "github.com/goruby/goruby",
   "reviewed_packages": [
     ".",
-    "ast"
+    "ast",
+    "cmd/girb"
   ],
   "sccs": [
     [
