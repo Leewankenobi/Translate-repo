@@ -45,12 +45,3 @@ def sh(cmd: list[str], cwd: Path | None = None) -> tuple[bool, str]:
 
 def git(*a: str) -> tuple[bool, str]:
     return sh(["git", *a])
-
-
-def commit_as_agent(message: str, paths: list[str]) -> None:
-    """Commit only `paths`, under the agent's git author (so its share can be measured)."""
-    name, email = CONFIG["agent_author"]
-    git("add", "-A", "--", *[p for p in paths if Path(p).exists()])
-    nothing_staged, _ = git("diff", "--cached", "--quiet")
-    if not nothing_staged:
-        git("-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-m", message)

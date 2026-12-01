@@ -5,7 +5,8 @@
 3. agent   one job per package not reviewed yet: the agent explores the code
            (read-only) and answers with a JSON list of missing edges. A check
            (no AI) accepts only pure additions with real evidence; then code
-           adds them to graph_reviewed.json and commits it as the agent.
+           adds them to graph_reviewed.json (not committed: review and commit
+           it yourself).
 
 The agent never touches the graph file, so nothing can be removed.
 --fresh forgets earlier additions and reviews every package again.
@@ -19,7 +20,7 @@ import sys
 from ..config import CONFIG
 from ..graphs import sccs_and_levels
 from ..step import run_step
-from ..util import commit_as_agent, context, prompt_file, sh
+from ..util import context, prompt_file, sh
 
 ALLOWED_KINDS = ("runtime_dispatch", "callback", "reflection", "runtime_other")
 REQUIRED = ("from", "to", "kind", "evidence", "reason")
@@ -137,8 +138,6 @@ def review(g: dict) -> None:
             g["reviewed_packages"].append(pkg)
             recompute(g)
             CONFIG["graph"].write_text(json.dumps(g, indent=2, sort_keys=True))
-            commit_as_agent(f"agent: graph review {pkg} (+{len(accepted)} edges)",
-                            [str(CONFIG["graph"])])
             print(f"    added {len(accepted)} edges")
 
 

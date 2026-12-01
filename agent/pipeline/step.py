@@ -14,7 +14,7 @@ def run_step(step: str, prompt: str, check, on_fail=None) -> bool:
     on_fail  -> optional cleanup when every attempt failed.
     Retries resume the same agent session and send it the check's output.
     After the last failure the job is written to needs_human.md and the
-    pipeline moves on. The caller commits on success."""
+    pipeline moves on. Nothing is committed automatically."""
     session, feedback = None, ""
     for attempt in range(1, CONFIG["max_attempts"] + 1):
         text = prompt if attempt == 1 else (

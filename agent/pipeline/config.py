@@ -16,7 +16,6 @@ CONFIG = {
     "model": None,                       # e.g. "sonnet"; None = Claude Code default
     "allowed_tools": "Read,Glob,Grep",  # analyse: the agent only reads; code writes
     "max_attempts": 3,
-    "agent_author": ("translation-agent", "agent@translate.local"),
 
     # bookkeeping
     "log": Path("agent/logs/calls.jsonl"),
