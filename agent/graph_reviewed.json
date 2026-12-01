@@ -56537,6 +56537,90 @@
       "reason": "discardPrompt is wrapped as a PromptFunc and is called back through PromptFunc.SetPrompt (f(prompt)) whenever the repl sets its prompt",
       "source": "agent",
       "to": "cmd/girb.discardPrompt"
+    },
+    {
+      "evidence": {
+        "file": "evaluator/evaluator.go",
+        "line": 339,
+        "text": "callContext := &callContext{object.NewCallContext(env, context)}"
+      },
+      "from": "evaluator.Eval",
+      "kind": "callback",
+      "reason": "Eval hands a callContext to object.Send; invoked methods/procs call back into callContext.Eval to evaluate their bodies",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "evaluator/evaluator.go",
+        "line": 340,
+        "text": "return object.Send(callContext, node.Function.Value, args...)"
+      },
+      "from": "evaluator.Eval",
+      "kind": "runtime_dispatch",
+      "reason": "method calls are resolved by name in the class method set at runtime and run the user-defined object.Function stored by AddMethod",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "evaluator/evaluator.go",
+        "line": 622,
+        "text": "context := &callContext{object.NewCallContext(env, self)}"
+      },
+      "from": "evaluator.evalIdentifier",
+      "kind": "callback",
+      "reason": "identifier-as-method-call passes a callContext to object.Send, which calls back into callContext.Eval for the method body",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "evaluator/evaluator.go",
+        "line": 623,
+        "text": "val, err := object.Send(context, node.Value)"
+      },
+      "from": "evaluator.evalIdentifier",
+      "kind": "runtime_dispatch",
+      "reason": "bare identifiers not found in env are dispatched by name to a user-defined method (object.Function) at runtime",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/ruby_object.go",
+        "line": 193,
+        "text": "evaluated, err := context.Eval(f.Body, extendedEnv)"
+      },
+      "from": "object.Function.Call",
+      "kind": "callback",
+      "reason": "function bodies are evaluated through the CallContext interface, implemented only by evaluator.callContext",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "object/proc.go",
+        "line": 68,
+        "text": "evaluated, err := context.Eval(p.Body, extendedEnv)"
+      },
+      "from": "object.Proc.Call",
+      "kind": "callback",
+      "reason": "proc/block bodies are evaluated through the CallContext interface, implemented only by evaluator.callContext",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 190,
+        "text": "_, err = context.Eval(prog, WithScopedLocalVariables(context.Env()))"
+      },
+      "from": "object.kernelRequire",
+      "kind": "callback",
+      "reason": "require evaluates the parsed file via CallContext.Eval, implemented only by evaluator.callContext",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
     }
   ],
   "language": "go",
@@ -56865,7 +56949,7 @@
     "evaluator._runtime.popFromStack": 3,
     "evaluator._runtime.pushToStack": 3,
     "evaluator.callContext": 3,
-    "evaluator.callContext.Eval": 15,
+    "evaluator.callContext.Eval": 14,
     "evaluator.checkError": 0,
     "evaluator.evalArrayIndexExpression": 5,
     "evaluator.evalBangOperatorExpression": 5,
@@ -56873,7 +56957,7 @@
     "evaluator.evalConditionalExpression": 14,
     "evaluator.evalExpressions": 14,
     "evaluator.evalHashIndexExpression": 6,
-    "evaluator.evalIdentifier": 7,
+    "evaluator.evalIdentifier": 14,
     "evaluator.evalIndexExpression": 7,
     "evaluator.evalIndexExpressionAssignment": 7,
     "evaluator.evalMinusPrefixOperatorExpression": 5,
@@ -56993,7 +57077,7 @@
     "object.File.Inspect": 4,
     "object.File.Type": 4,
     "object.Function": 4,
-    "object.Function.Call": 7,
+    "object.Function.Call": 14,
     "object.Function.String": 5,
     "object.Function.Visibility": 5,
     "object.Function.extendFunctionEnv": 6,
@@ -57096,7 +57180,7 @@
     "object.PROTECTED_METHOD": 0,
     "object.PUBLIC_METHOD": 2,
     "object.Proc": 4,
-    "object.Proc.Call": 6,
+    "object.Proc.Call": 14,
     "object.Proc.Class": 21,
     "object.Proc.Inspect": 5,
     "object.Proc.Type": 5,
@@ -57208,7 +57292,7 @@
     "object.TestKernelMethods": 8,
     "object.TestKernelRaise": 23,
     "object.TestKernelRequire": 23,
-    "object.TestKernelTap": 8,
+    "object.TestKernelTap": 16,
     "object.TestKernelToS": 7,
     "object.TestModuleAncestors": 20,
     "object.TestModuleAppendFeatures": 20,
@@ -57219,7 +57303,7 @@
     "object.TestModule_hashKey": 9,
     "object.TestNewClass": 21,
     "object.TestNilIsNil": 6,
-    "object.TestProcCall": 7,
+    "object.TestProcCall": 15,
     "object.TestSend": 15,
     "object.TestStringAdd": 6,
     "object.TestString_hashKey": 6,
@@ -57400,7 +57484,7 @@
     "object.kernelPuts": 5,
     "object.kernelRaise": 7,
     "object.kernelRequire": 16,
-    "object.kernelTap": 7,
+    "object.kernelTap": 15,
     "object.kernelToS": 6,
     "object.loadErrorClass": 22,
     "object.localJumpErrorClass": 22,
@@ -71649,7 +71733,8 @@
   "reviewed_packages": [
     ".",
     "ast",
-    "cmd/girb"
+    "cmd/girb",
+    "evaluator"
   ],
   "sccs": [
     [
@@ -71661,11 +71746,15 @@
     ],
     [
       "evaluator.Eval",
+      "evaluator.callContext.Eval",
       "evaluator.evalBlockStatement",
       "evaluator.evalConditionalExpression",
       "evaluator.evalExpressions",
+      "evaluator.evalIdentifier",
       "evaluator.evalProgram",
-      "evaluator.handleException"
+      "evaluator.handleException",
+      "object.Function.Call",
+      "object.Proc.Call"
     ],
     [
       "lexer.Lexer",
