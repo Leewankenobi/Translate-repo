@@ -58205,6 +58205,30 @@
       "reason": "Stored in infixParseFns for SCOPE; parseExpression looks it up by peek token type and calls it",
       "source": "agent",
       "to": "parser.parser.parseScopedIdentifierExpression"
+    },
+    {
+      "evidence": {
+        "file": "repl/repl.go",
+        "line": 62,
+        "text": "r.prompt.SetPrompt(p.prompt())"
+      },
+      "from": "repl.repl.Start",
+      "kind": "runtime_dispatch",
+      "reason": "Start calls SetPrompt through the Prompt interface; with --noprompt girb passes a repl.PromptFunc, so the call dispatches to PromptFunc.SetPrompt",
+      "source": "agent",
+      "to": "repl.PromptFunc.SetPrompt"
+    },
+    {
+      "evidence": {
+        "file": "repl/repl.go",
+        "line": 89,
+        "text": "b.interpreter.Interpret(\"(irb)\", b.preserveLineCount(b.buffer))"
+      },
+      "from": "repl.bufferedInterpreter.interpretLine",
+      "kind": "runtime_dispatch",
+      "reason": "interpretLine calls Interpret on the interpreter.Interpreter interface, which New fills with interpreter.New(), the concrete *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
     }
   ],
   "language": "go",
@@ -59345,14 +59369,14 @@
     "repl.Repl": 0,
     "repl.bufferedInterpreter": 4,
     "repl.bufferedInterpreter.getLines": 5,
-    "repl.bufferedInterpreter.interpretLine": 6,
+    "repl.bufferedInterpreter.interpretLine": 15,
     "repl.bufferedInterpreter.preserveLineCount": 5,
     "repl.isEOFError": 5,
     "repl.prompt": 0,
     "repl.prompt.prompt": 1,
     "repl.promptTemplate": 0,
     "repl.repl": 5,
-    "repl.repl.Start": 7,
+    "repl.repl.Start": 16,
     "token.ADDASSIGN": 0,
     "token.AND": 0,
     "token.ASSIGN": 0,
@@ -73322,7 +73346,8 @@
     "interpreter",
     "lexer",
     "object",
-    "parser"
+    "parser",
+    "repl"
   ],
   "sccs": [
     [
