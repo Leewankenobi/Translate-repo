@@ -56837,6 +56837,954 @@
       "reason": "startLexer returns lexIdentifier, which is stored in l.state and run by NextToken",
       "source": "agent",
       "to": "lexer.lexIdentifier"
+    },
+    {
+      "evidence": {
+        "file": "object/send.go",
+        "line": 24,
+        "text": "return fn.Call(context, args...)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "methods found by name in a class method set are built-in *method values whose Call runs the wrapped Go function",
+      "source": "agent",
+      "to": "object.method.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/send.go",
+        "line": 24,
+        "text": "return fn.Call(context, args...)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "user-defined methods stored by AddMethod are *Function values invoked via RubyMethod.Call",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/basic_object.go",
+        "line": 40,
+        "text": "\"method_missing\": privateMethod(basicObjectMethodMissing),"
+      },
+      "from": "object.methodMissing",
+      "kind": "runtime_dispatch",
+      "reason": "methodMissing looks up \"method_missing\" by name, which resolves to basicObjectMethodMissing by default",
+      "source": "agent",
+      "to": "object.basicObjectMethodMissing"
+    },
+    {
+      "evidence": {
+        "file": "object/send.go",
+        "line": 68,
+        "text": "return fn.Call(context, args...)"
+      },
+      "from": "object.methodMissing",
+      "kind": "runtime_dispatch",
+      "reason": "the method_missing found by name is a built-in *method invoked through RubyMethod.Call",
+      "source": "agent",
+      "to": "object.method.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/send.go",
+        "line": 68,
+        "text": "return fn.Call(context, args...)"
+      },
+      "from": "object.methodMissing",
+      "kind": "runtime_dispatch",
+      "reason": "a user-defined method_missing (*Function) is invoked through RubyMethod.Call",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/method_set.go",
+        "line": 31,
+        "text": "return fn.Call(context, args...)"
+      },
+      "from": "object.withArity",
+      "kind": "callback",
+      "reason": "the arity-checking closure calls the wrapped RubyMethod, always a *method from publicMethod/privateMethod",
+      "source": "agent",
+      "to": "object.method.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/array.go",
+        "line": 60,
+        "text": "\"push\":    publicMethod(arrayPush),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"push\" by name from the Array method table",
+      "source": "agent",
+      "to": "object.arrayPush"
+    },
+    {
+      "evidence": {
+        "file": "object/array.go",
+        "line": 61,
+        "text": "\"unshift\": publicMethod(arrayUnshift),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"unshift\" by name from the Array method table",
+      "source": "agent",
+      "to": "object.arrayUnshift"
+    },
+    {
+      "evidence": {
+        "file": "object/basic_object.go",
+        "line": 39,
+        "text": "\"initialize\":     privateMethod(basicObjectInitialize),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"initialize\" by name from the BasicObject method table",
+      "source": "agent",
+      "to": "object.basicObjectInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/boolean.go",
+        "line": 49,
+        "text": "\"==\": withArity(1, publicMethod(booleanEq)),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"==\" by name on booleans",
+      "source": "agent",
+      "to": "object.booleanEq"
+    },
+    {
+      "evidence": {
+        "file": "object/boolean.go",
+        "line": 50,
+        "text": "\"!=\": withArity(1, publicMethod(booleanNeq)),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"!=\" by name on booleans",
+      "source": "agent",
+      "to": "object.booleanNeq"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 117,
+        "text": "\"superclass\": withArity(0, publicMethod(classSuperclass)),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"superclass\" by name from the Class method table",
+      "source": "agent",
+      "to": "object.classSuperclass"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 118,
+        "text": "\"new\":        publicMethod(classNew),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"new\" by name from the Class method table",
+      "source": "agent",
+      "to": "object.classNew"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 119,
+        "text": "\"initialize\": privateMethod(classInitialize),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"initialize\" by name from the Class method table",
+      "source": "agent",
+      "to": "object.classInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 177,
+        "text": "\"exception\": publicMethod(exceptionClassException),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"exception\" by name on exception classes",
+      "source": "agent",
+      "to": "object.exceptionClassException"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 181,
+        "text": "\"initialize\": privateMethod(exceptionInitialize),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"initialize\" by name on exceptions",
+      "source": "agent",
+      "to": "object.exceptionInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 182,
+        "text": "\"exception\":  publicMethod(exceptionException),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"exception\" by name on exception instances",
+      "source": "agent",
+      "to": "object.exceptionException"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 183,
+        "text": "\"to_s\":       withArity(0, publicMethod(exceptionToS)),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"to_s\" by name on exceptions",
+      "source": "agent",
+      "to": "object.exceptionToS"
+    },
+    {
+      "evidence": {
+        "file": "object/file.go",
+        "line": 39,
+        "text": "\"expand_path\": publicMethod(fileExpandPath),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"expand_path\" by name on File",
+      "source": "agent",
+      "to": "object.fileExpandPath"
+    },
+    {
+      "evidence": {
+        "file": "object/file.go",
+        "line": 40,
+        "text": "\"dirname\":     publicMethod(fileDirname),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"dirname\" by name on File",
+      "source": "agent",
+      "to": "object.fileDirname"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 39,
+        "text": "\"div\": withArity(1, publicMethod(integerDiv)),"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"div\" and \"/\" by name on integers",
+      "source": "agent",
+      "to": "object.integerDiv"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 41,
+        "text": "publicMethod(integerMul)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"*\" by name on integers",
+      "source": "agent",
+      "to": "object.integerMul"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 42,
+        "text": "publicMethod(integerAdd)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"+\" by name on integers",
+      "source": "agent",
+      "to": "object.integerAdd"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 43,
+        "text": "publicMethod(integerSub)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"-\" by name on integers",
+      "source": "agent",
+      "to": "object.integerSub"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 44,
+        "text": "publicMethod(integerModulo)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"%\" by name on integers",
+      "source": "agent",
+      "to": "object.integerModulo"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 45,
+        "text": "publicMethod(integerLt)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"<\" by name on integers",
+      "source": "agent",
+      "to": "object.integerLt"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 46,
+        "text": "publicMethod(integerGt)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \">\" by name on integers",
+      "source": "agent",
+      "to": "object.integerGt"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 47,
+        "text": "publicMethod(integerEq)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"==\" by name on integers",
+      "source": "agent",
+      "to": "object.integerEq"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 48,
+        "text": "publicMethod(integerNeq)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"!=\" by name on integers",
+      "source": "agent",
+      "to": "object.integerNeq"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 49,
+        "text": "publicMethod(integerGte)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \">=\" by name on integers",
+      "source": "agent",
+      "to": "object.integerGte"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 50,
+        "text": "publicMethod(integerLte)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"<=\" by name on integers",
+      "source": "agent",
+      "to": "object.integerLte"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 51,
+        "text": "publicMethod(integerSpaceship)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"<=>\" by name on integers",
+      "source": "agent",
+      "to": "object.integerSpaceship"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 23,
+        "text": "publicMethod(kernelToS)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"to_s\" by name via the Kernel module",
+      "source": "agent",
+      "to": "object.kernelToS"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 24,
+        "text": "publicMethod(kernelIsNil)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"nil?\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelIsNil"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 25,
+        "text": "publicMethod(kernelMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"methods\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 26,
+        "text": "publicMethod(kernelPublicMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"public_methods\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelPublicMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 27,
+        "text": "publicMethod(kernelProtectedMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"protected_methods\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelProtectedMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 28,
+        "text": "publicMethod(kernelPrivateMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"private_methods\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelPrivateMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 29,
+        "text": "publicMethod(kernelClass)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"class\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelClass"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 30,
+        "text": "privateMethod(kernelPuts)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"puts\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelPuts"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 31,
+        "text": "privateMethod(kernelRequire)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"require\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelRequire"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 32,
+        "text": "publicMethod(kernelExtend)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"extend\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelExtend"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 33,
+        "text": "privateMethod(kernelBlockGiven)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"block_given?\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelBlockGiven"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 34,
+        "text": "publicMethod(kernelTap)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"tap\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelTap"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 35,
+        "text": "privateMethod(kernelRaise)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"raise\" by name via Kernel",
+      "source": "agent",
+      "to": "object.kernelRaise"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 72,
+        "text": "publicMethod(moduleAncestors)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"ancestors\" by name on modules/classes",
+      "source": "agent",
+      "to": "object.moduleAncestors"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 73,
+        "text": "publicMethod(moduleIncludedModules)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"included_modules\" by name",
+      "source": "agent",
+      "to": "object.moduleIncludedModules"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 74,
+        "text": "publicMethod(modulePublicInstanceMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"instance_methods\"/\"public_instance_methods\" by name",
+      "source": "agent",
+      "to": "object.modulePublicInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 76,
+        "text": "publicMethod(moduleProtectedInstanceMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"protected_instance_methods\" by name",
+      "source": "agent",
+      "to": "object.moduleProtectedInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 77,
+        "text": "publicMethod(modulePrivateInstanceMethods)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"private_instance_methods\" by name",
+      "source": "agent",
+      "to": "object.modulePrivateInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 78,
+        "text": "publicMethod(moduleInclude)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"include\" by name",
+      "source": "agent",
+      "to": "object.moduleInclude"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 79,
+        "text": "privateMethod(moduleAppendFeatures)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"append_features\" by name",
+      "source": "agent",
+      "to": "object.moduleAppendFeatures"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 80,
+        "text": "publicMethod(moduleToS)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"to_s\"/\"inspect\" by name on modules",
+      "source": "agent",
+      "to": "object.moduleToS"
+    },
+    {
+      "evidence": {
+        "file": "object/nil.go",
+        "line": 24,
+        "text": "publicMethod(nilIsNil)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"nil?\" by name on nil",
+      "source": "agent",
+      "to": "object.nilIsNil"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 70,
+        "text": "privateMethod(stringInitialize)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"initialize\" by name on strings",
+      "source": "agent",
+      "to": "object.stringInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 71,
+        "text": "publicMethod(stringToS)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"to_s\" by name on strings",
+      "source": "agent",
+      "to": "object.stringToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 72,
+        "text": "publicMethod(stringAdd)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"+\" by name on strings",
+      "source": "agent",
+      "to": "object.stringAdd"
+    },
+    {
+      "evidence": {
+        "file": "object/symbol.go",
+        "line": 42,
+        "text": "publicMethod(symbolToS)"
+      },
+      "from": "object.Send",
+      "kind": "runtime_dispatch",
+      "reason": "Send dispatches \"to_s\" by name on symbols",
+      "source": "agent",
+      "to": "object.symbolToS"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "new sends \"initialize\" by name, resolving to BasicObject#initialize by default",
+      "source": "agent",
+      "to": "object.basicObjectInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "new on exception classes sends \"initialize\", resolving to Exception#initialize",
+      "source": "agent",
+      "to": "object.exceptionInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "String.new sends \"initialize\", resolving to String#initialize",
+      "source": "agent",
+      "to": "object.stringInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "Class.new sends \"initialize\", resolving to Class#initialize",
+      "source": "agent",
+      "to": "object.classInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "user classes define initialize as a *Function, invoked by name from new",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 144,
+        "text": "instance, err := classObject.New(args...)"
+      },
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "New is called through the RubyClassObject interface; the concrete receiver is *class",
+      "source": "agent",
+      "to": "object.class.New"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 152,
+        "text": "context.Eval"
+      },
+      "from": "object.callContext.Eval",
+      "kind": "callback",
+      "reason": "classNew stores the caller's Eval method value in callContext.eval, which callContext.Eval invokes",
+      "source": "agent",
+      "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 110,
+        "text": "return c.builder(c)"
+      },
+      "from": "object.class.New",
+      "kind": "callback",
+      "reason": "class.New invokes the stored builder func, defaultBuilder for Class and user classes",
+      "source": "agent",
+      "to": "object.defaultBuilder"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 110,
+        "text": "return c.builder(c)"
+      },
+      "from": "object.class.New",
+      "kind": "callback",
+      "reason": "class.New invokes the stored builder func, notInstantiatable for Integer/nil/booleans",
+      "source": "agent",
+      "to": "object.notInstantiatable"
+    },
+    {
+      "evidence": {
+        "file": "object/eigenclass.go",
+        "line": 38,
+        "text": "return e.wrappedClass.New(args...)"
+      },
+      "from": "object.eigenclass.New",
+      "kind": "runtime_dispatch",
+      "reason": "eigenclass delegates New through the RubyClassObject interface to the wrapped *class",
+      "source": "agent",
+      "to": "object.class.New"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 211,
+        "text": "receiver, _ = class.New()"
+      },
+      "from": "object.exceptionClassException",
+      "kind": "runtime_dispatch",
+      "reason": "New called via RubyClass interface on an exception *class",
+      "source": "agent",
+      "to": "object.class.New"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 249,
+        "text": "exc, err := class.New()"
+      },
+      "from": "object.exceptionException",
+      "kind": "runtime_dispatch",
+      "reason": "New called via RubyClass interface on the receiver's exception *class",
+      "source": "agent",
+      "to": "object.class.New"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 196,
+        "text": "_, err := Send(context, \"append_features\", m)"
+      },
+      "from": "object.moduleInclude",
+      "kind": "runtime_dispatch",
+      "reason": "include sends \"append_features\" by name, resolving to moduleAppendFeatures",
+      "source": "agent",
+      "to": "object.moduleAppendFeatures"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "stringify sends \"to_s\" by name; default implementation is Kernel#to_s",
+      "source": "agent",
+      "to": "object.kernelToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "\"to_s\" on exceptions resolves to exceptionToS",
+      "source": "agent",
+      "to": "object.exceptionToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "\"to_s\" on modules/classes resolves to moduleToS",
+      "source": "agent",
+      "to": "object.moduleToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "\"to_s\" on strings resolves to stringToS",
+      "source": "agent",
+      "to": "object.stringToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "\"to_s\" on symbols resolves to symbolToS",
+      "source": "agent",
+      "to": "object.symbolToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "user-defined to_s (*Function) is invoked by name",
+      "source": "agent",
+      "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 252,
+        "text": "exc, err := Send(NewCallContext(context.Env(), arg), \"exception\")"
+      },
+      "from": "object.kernelRaise",
+      "kind": "runtime_dispatch",
+      "reason": "raise with a class sends \"exception\" by name, resolving to Exception.exception",
+      "source": "agent",
+      "to": "object.exceptionClassException"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 252,
+        "text": "exc, err := Send(NewCallContext(context.Env(), arg), \"exception\")"
+      },
+      "from": "object.kernelRaise",
+      "kind": "runtime_dispatch",
+      "reason": "raise with an exception instance sends \"exception\" by name, resolving to Exception#exception",
+      "source": "agent",
+      "to": "object.exceptionException"
     }
   ],
   "language": "go",
@@ -57128,57 +58076,57 @@
     "cmd/girb.rawMode.enter": 1,
     "cmd/girb.rawMode.exit": 1,
     "cmd/girb.startRepl": 27,
-    "evaluator.Eval": 14,
+    "evaluator.Eval": 18,
     "evaluator.IsError": 3,
-    "evaluator.TestArrayIndexExpressions": 19,
-    "evaluator.TestArrayLiterals": 19,
+    "evaluator.TestArrayIndexExpressions": 20,
+    "evaluator.TestArrayLiterals": 20,
     "evaluator.TestAssignment": 25,
-    "evaluator.TestBangOperator": 19,
+    "evaluator.TestBangOperator": 20,
     "evaluator.TestClassObject": 25,
-    "evaluator.TestConditionalExpression": 19,
-    "evaluator.TestErrorHandling": 19,
-    "evaluator.TestEvalBooleanExpression": 19,
-    "evaluator.TestEvalComment": 19,
+    "evaluator.TestConditionalExpression": 20,
+    "evaluator.TestErrorHandling": 20,
+    "evaluator.TestEvalBooleanExpression": 20,
+    "evaluator.TestEvalComment": 20,
     "evaluator.TestEvalIntegerExpression": 25,
     "evaluator.TestExceptionHandlingBlock": 25,
-    "evaluator.TestFunctionApplication": 19,
+    "evaluator.TestFunctionApplication": 20,
     "evaluator.TestFunctionObject": 25,
-    "evaluator.TestGlobalAssignmentExpression": 19,
-    "evaluator.TestGlobalLiteral": 19,
-    "evaluator.TestHashIndexExpressions": 19,
+    "evaluator.TestGlobalAssignmentExpression": 20,
+    "evaluator.TestGlobalLiteral": 20,
+    "evaluator.TestHashIndexExpressions": 20,
     "evaluator.TestHashLiteral": 25,
     "evaluator.TestInstanceVariable": 25,
-    "evaluator.TestKeyword__File__": 18,
-    "evaluator.TestMethodCalls": 19,
-    "evaluator.TestModuleObject": 19,
+    "evaluator.TestKeyword__File__": 19,
+    "evaluator.TestMethodCalls": 20,
+    "evaluator.TestModuleObject": 20,
     "evaluator.TestMultiAssignment": 25,
-    "evaluator.TestNilExpression": 19,
-    "evaluator.TestReturnStatements": 19,
+    "evaluator.TestNilExpression": 20,
+    "evaluator.TestReturnStatements": 20,
     "evaluator.TestScopedIdentifierExpression": 25,
     "evaluator.TestSelfExpression": 25,
-    "evaluator.TestStringConcatenation": 19,
-    "evaluator.TestStringLiteral": 19,
-    "evaluator.TestSymbolLiteral": 19,
+    "evaluator.TestStringConcatenation": 20,
+    "evaluator.TestStringLiteral": 20,
+    "evaluator.TestSymbolLiteral": 20,
     "evaluator._runtime": 2,
     "evaluator._runtime.String": 3,
     "evaluator._runtime.addFile": 3,
     "evaluator._runtime.popFromStack": 3,
     "evaluator._runtime.pushToStack": 3,
     "evaluator.callContext": 3,
-    "evaluator.callContext.Eval": 14,
+    "evaluator.callContext.Eval": 18,
     "evaluator.checkError": 0,
     "evaluator.evalArrayIndexExpression": 5,
     "evaluator.evalBangOperatorExpression": 5,
-    "evaluator.evalBlockStatement": 14,
-    "evaluator.evalConditionalExpression": 14,
-    "evaluator.evalExpressions": 14,
+    "evaluator.evalBlockStatement": 18,
+    "evaluator.evalConditionalExpression": 18,
+    "evaluator.evalExpressions": 18,
     "evaluator.evalHashIndexExpression": 6,
-    "evaluator.evalIdentifier": 14,
+    "evaluator.evalIdentifier": 18,
     "evaluator.evalIndexExpression": 7,
     "evaluator.evalIndexExpressionAssignment": 7,
     "evaluator.evalMinusPrefixOperatorExpression": 5,
     "evaluator.evalPrefixExpression": 6,
-    "evaluator.evalProgram": 14,
+    "evaluator.evalProgram": 18,
     "evaluator.executionContext": 1,
     "evaluator.executionContext.String": 2,
     "evaluator.executionContext.addStackFrame": 2,
@@ -57186,7 +58134,7 @@
     "evaluator.frame": 0,
     "evaluator.frame.String": 1,
     "evaluator.getAncestors": 4,
-    "evaluator.handleException": 14,
+    "evaluator.handleException": 18,
     "evaluator.isTruthy": 5,
     "evaluator.mustGet": 3,
     "evaluator.nativeBoolToBooleanObject": 5,
@@ -57202,7 +58150,7 @@
     "evaluator.stackError.buildStack": 10,
     "evaluator.testArrayObject": 4,
     "evaluator.testBooleanObject": 4,
-    "evaluator.testEval": 18,
+    "evaluator.testEval": 19,
     "evaluator.testExceptionObject": 4,
     "evaluator.testHashObject": 6,
     "evaluator.testIntegerObject": 4,
@@ -57223,7 +58171,7 @@
     "interpreter.TestMethodBlockLeakage": 26,
     "interpreter.TestModuleInEnv": 26,
     "interpreter.interpreter": 4,
-    "interpreter.interpreter.Interpret": 18,
+    "interpreter.interpreter.Interpret": 19,
     "lexer.LexStartFn": 6,
     "lexer.Lexer": 2,
     "lexer.Lexer.HasNext": 3,
@@ -57293,7 +58241,7 @@
     "object.File.Inspect": 4,
     "object.File.Type": 4,
     "object.Function": 4,
-    "object.Function.Call": 14,
+    "object.Function.Call": 18,
     "object.Function.String": 5,
     "object.Function.Visibility": 5,
     "object.Function.extendFunctionEnv": 6,
@@ -57333,7 +58281,7 @@
     "object.MethodSet": 2,
     "object.MethodVisibility": 1,
     "object.Module": 6,
-    "object.Module.Class": 11,
+    "object.Module.Class": 19,
     "object.Module.Inspect": 7,
     "object.Module.Type": 7,
     "object.Module.addMethod": 7,
@@ -57350,7 +58298,7 @@
     "object.NewArgumentError": 4,
     "object.NewArray": 4,
     "object.NewCallContext": 4,
-    "object.NewClass": 13,
+    "object.NewClass": 18,
     "object.NewCoercionTypeError": 4,
     "object.NewEnclosedEnvironment": 4,
     "object.NewEnvironment": 4,
@@ -57359,7 +58307,7 @@
     "object.NewInteger": 4,
     "object.NewMainEnvironment": 24,
     "object.NewMethodSet": 5,
-    "object.NewModule": 12,
+    "object.NewModule": 18,
     "object.NewNoBlockGivenLocalJumpError": 4,
     "object.NewNoMethodError": 4,
     "object.NewNoSuchFileLoadError": 4,
@@ -57396,7 +58344,7 @@
     "object.PROTECTED_METHOD": 0,
     "object.PUBLIC_METHOD": 2,
     "object.Proc": 4,
-    "object.Proc.Call": 14,
+    "object.Proc.Call": 18,
     "object.Proc.Class": 23,
     "object.Proc.Inspect": 5,
     "object.Proc.Type": 5,
@@ -57428,7 +58376,7 @@
     "object.Self": 5,
     "object.Self.Inspect": 6,
     "object.Self.Type": 6,
-    "object.Send": 6,
+    "object.Send": 18,
     "object.SettableMethodSet": 3,
     "object.StandardError": 3,
     "object.StandardError.Class": 24,
@@ -57457,18 +58405,18 @@
     "object.TestAddMethod": 22,
     "object.TestArrayPush": 5,
     "object.TestArrayUnshift": 5,
-    "object.TestBasicObjectInitialize": 15,
+    "object.TestBasicObjectInitialize": 21,
     "object.TestBasicObjectMethodMissing": 6,
     "object.TestBooleanEq": 6,
     "object.TestBooleanNeq": 6,
     "object.TestBoolean_hashKey": 6,
-    "object.TestClassClass": 13,
+    "object.TestClassClass": 20,
     "object.TestClassInitialize": 6,
     "object.TestClassInspect": 7,
     "object.TestClassInstanceInspect": 6,
     "object.TestClassMethods": 7,
     "object.TestClassNew": 22,
-    "object.TestClassSuperClass": 15,
+    "object.TestClassSuperClass": 21,
     "object.TestClassSuperclass": 22,
     "object.TestClassType": 7,
     "object.TestClass_hashKey": 8,
@@ -57508,19 +58456,19 @@
     "object.TestKernelMethods": 8,
     "object.TestKernelRaise": 25,
     "object.TestKernelRequire": 25,
-    "object.TestKernelTap": 16,
+    "object.TestKernelTap": 19,
     "object.TestKernelToS": 7,
     "object.TestModuleAncestors": 22,
     "object.TestModuleAppendFeatures": 22,
-    "object.TestModuleInclude": 13,
+    "object.TestModuleInclude": 19,
     "object.TestModuleIncludedModules": 21,
     "object.TestModuleInstanceMethods": 6,
-    "object.TestModuleToS": 11,
+    "object.TestModuleToS": 19,
     "object.TestModule_hashKey": 9,
     "object.TestNewClass": 23,
     "object.TestNilIsNil": 6,
-    "object.TestProcCall": 15,
-    "object.TestSend": 15,
+    "object.TestProcCall": 19,
+    "object.TestSend": 21,
     "object.TestStringAdd": 6,
     "object.TestString_hashKey": 6,
     "object.TestSymbolToS": 5,
@@ -57555,10 +58503,10 @@
     "object.arrayPush": 4,
     "object.arrayUnshift": 4,
     "object.basicObject": 3,
-    "object.basicObject.Class": 15,
+    "object.basicObject.Class": 21,
     "object.basicObject.Inspect": 4,
     "object.basicObject.Type": 4,
-    "object.basicObjectClass": 14,
+    "object.basicObjectClass": 20,
     "object.basicObjectClassMethods": 3,
     "object.basicObjectInitialize": 3,
     "object.basicObjectMethodMissing": 5,
@@ -57569,12 +58517,12 @@
     "object.booleanTrueMethods": 6,
     "object.callContext": 3,
     "object.callContext.Env": 4,
-    "object.callContext.Eval": 4,
+    "object.callContext.Eval": 19,
     "object.callContext.Receiver": 4,
     "object.checkError": 0,
     "object.checkResult": 4,
     "object.class": 5,
-    "object.class.Class": 12,
+    "object.class.Class": 19,
     "object.class.Inspect": 6,
     "object.class.Methods": 6,
     "object.class.Name": 6,
@@ -57583,26 +58531,26 @@
     "object.class.Type": 6,
     "object.class.addMethod": 6,
     "object.class.hashKey": 7,
-    "object.classClass": 11,
+    "object.classClass": 18,
     "object.classClassMethods": 3,
     "object.classInitialize": 3,
     "object.classInstance": 4,
     "object.classInstance.Class": 5,
     "object.classInstance.Inspect": 5,
     "object.classInstance.Type": 5,
-    "object.classInstanceMethods": 9,
-    "object.classNew": 7,
+    "object.classInstanceMethods": 18,
+    "object.classNew": 18,
     "object.classSuperclass": 8,
     "object.classes": 5,
     "object.comparableMethodSet": 3,
-    "object.comparableModule": 12,
+    "object.comparableModule": 19,
     "object.defaultBuilder": 5,
     "object.eigenclass": 5,
-    "object.eigenclass.Class": 12,
+    "object.eigenclass.Class": 19,
     "object.eigenclass.Inspect": 6,
     "object.eigenclass.Methods": 6,
     "object.eigenclass.Name": 6,
-    "object.eigenclass.New": 6,
+    "object.eigenclass.New": 7,
     "object.eigenclass.SuperClass": 22,
     "object.eigenclass.Type": 6,
     "object.eigenclass.addMethod": 6,
@@ -57622,11 +58570,11 @@
     "object.environment.clone": 4,
     "object.exception": 0,
     "object.exceptionClass": 22,
-    "object.exceptionClassException": 8,
-    "object.exceptionClassMethods": 9,
-    "object.exceptionException": 8,
-    "object.exceptionInitialize": 8,
-    "object.exceptionMethods": 9,
+    "object.exceptionClassException": 18,
+    "object.exceptionClassMethods": 19,
+    "object.exceptionException": 18,
+    "object.exceptionInitialize": 18,
+    "object.exceptionMethods": 19,
     "object.exceptionToS": 4,
     "object.extendable": 3,
     "object.extendableRubyObject": 4,
@@ -57656,10 +58604,10 @@
     "object.hashPair": 3,
     "object.hashable": 2,
     "object.init#object/array.go:16": 23,
-    "object.init#object/basic_object.go:15": 15,
+    "object.init#object/basic_object.go:15": 21,
     "object.init#object/boolean.go:14": 23,
-    "object.init#object/class.go:22": 12,
-    "object.init#object/comparable.go:5": 13,
+    "object.init#object/class.go:22": 19,
+    "object.init#object/comparable.go:5": 20,
     "object.init#object/exception.go:128": 26,
     "object.init#object/file.go:17": 23,
     "object.init#object/hash.go:19": 23,
@@ -57688,7 +58636,7 @@
     "object.integerSpaceship": 5,
     "object.integerSub": 5,
     "object.kernelBlockGiven": 6,
-    "object.kernelClass": 12,
+    "object.kernelClass": 18,
     "object.kernelExtend": 9,
     "object.kernelIsNil": 5,
     "object.kernelMethodSet": 19,
@@ -57698,9 +58646,9 @@
     "object.kernelProtectedMethods": 5,
     "object.kernelPublicMethods": 5,
     "object.kernelPuts": 5,
-    "object.kernelRaise": 7,
+    "object.kernelRaise": 18,
     "object.kernelRequire": 18,
-    "object.kernelTap": 15,
+    "object.kernelTap": 18,
     "object.kernelToS": 6,
     "object.loadErrorClass": 24,
     "object.localJumpErrorClass": 24,
@@ -57716,30 +58664,30 @@
     "object.method": 3,
     "object.method.Call": 4,
     "object.method.Visibility": 4,
-    "object.methodMissing": 5,
+    "object.methodMissing": 18,
     "object.methodSet": 4,
     "object.methodSet.Get": 5,
     "object.methodSet.GetAll": 5,
     "object.methodSet.Set": 5,
     "object.mixin": 7,
-    "object.mixin.Methods": 12,
+    "object.mixin.Methods": 20,
     "object.moduleAncestors": 8,
     "object.moduleAppendFeatures": 8,
-    "object.moduleClass": 10,
-    "object.moduleInclude": 7,
+    "object.moduleClass": 18,
+    "object.moduleInclude": 18,
     "object.moduleIncludedModules": 8,
-    "object.moduleMethods": 9,
+    "object.moduleMethods": 18,
     "object.modulePrivateInstanceMethods": 5,
     "object.moduleProtectedInstanceMethods": 5,
     "object.modulePublicInstanceMethods": 5,
     "object.moduleToS": 6,
     "object.mustCall": 3,
     "object.nameErrorClass": 24,
-    "object.newClass": 13,
-    "object.newClassWithEnv": 12,
+    "object.newClass": 19,
+    "object.newClassWithEnv": 18,
     "object.newEigenclass": 6,
     "object.newMixin": 8,
-    "object.newModule": 11,
+    "object.newModule": 18,
     "object.nilClass": 22,
     "object.nilClassMethods": 3,
     "object.nilIsNil": 5,
@@ -57771,7 +58719,7 @@
     "object.stringInitialize": 6,
     "object.stringMethods": 7,
     "object.stringToS": 4,
-    "object.stringify": 7,
+    "object.stringify": 18,
     "object.symbolClass": 22,
     "object.symbolClassMethods": 3,
     "object.symbolMethods": 6,
@@ -71952,7 +72900,8 @@
     "cmd/girb",
     "evaluator",
     "interpreter",
-    "lexer"
+    "lexer",
+    "object"
   ],
   "sccs": [
     [
@@ -71972,7 +72921,27 @@
       "evaluator.evalProgram",
       "evaluator.handleException",
       "object.Function.Call",
-      "object.Proc.Call"
+      "object.NewClass",
+      "object.NewModule",
+      "object.Proc.Call",
+      "object.Send",
+      "object.classClass",
+      "object.classInstanceMethods",
+      "object.classNew",
+      "object.exceptionClassException",
+      "object.exceptionException",
+      "object.exceptionInitialize",
+      "object.kernelClass",
+      "object.kernelRaise",
+      "object.kernelRequire",
+      "object.kernelTap",
+      "object.methodMissing",
+      "object.moduleClass",
+      "object.moduleInclude",
+      "object.moduleMethods",
+      "object.newClassWithEnv",
+      "object.newModule",
+      "object.stringify"
     ],
     [
       "lexer.Lexer",
