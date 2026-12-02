@@ -32,7 +32,7 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
         res = call_agent(text, session, step, attempt, tools)
         session = res.get("session_id") or session
         info.update(session=session, answer=str(res.get("result", "")), attempts=attempt)
-        info["cost_usd"] += res.get("total_cost_usd") or 0
+        info["cost_usd"] += res.get("call_cost_usd") or 0
         passed, feedback = check(res)
         log({"phase": "check", "step": step, "attempt": attempt, "passed": passed,
              "output_tail": feedback[-1500:]})
