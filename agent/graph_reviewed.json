@@ -56434,11 +56434,11 @@
       "evidence": {
         "file": "main.go",
         "line": 32,
-        "text": "flag.Var(&onelineScripts, \"e\""
+        "text": "flag.Var(&onelineScripts, \"e\", \"one line of script. Several -e's allowed. Omit [programfile]\")"
       },
       "from": "..main",
       "kind": "callback",
-      "reason": "flag.Var registers onelineScripts as a flag.Value; flag.Parse calls its Set method for every -e argument",
+      "reason": "main registers onelineScripts as a flag.Value; flag.Parse() then calls its Set method for each -e argument to collect the scripts",
       "source": "agent",
       "to": "..multiString.Set"
     },
@@ -56446,49 +56446,37 @@
       "evidence": {
         "file": "main.go",
         "line": 32,
-        "text": "flag.Var(&onelineScripts, \"e\""
+        "text": "flag.Var(&onelineScripts, \"e\", \"one line of script. Several -e's allowed. Omit [programfile]\")"
       },
       "from": "..main",
       "kind": "callback",
-      "reason": "the flag package calls String on the registered flag.Value for default values and usage output",
+      "reason": "the flag package calls the registered flag.Value's String method to show the default value in usage output",
       "source": "agent",
       "to": "..multiString.String"
     },
     {
       "evidence": {
-        "file": "main.go",
-        "line": 37,
-        "text": "interpreter.Interpret(\"\", input)"
-      },
-      "from": "..main",
-      "kind": "runtime_dispatch",
-      "reason": "Interpret is called on the Interpreter interface returned by interpreter.New, which at runtime is the concrete *interpreter type",
-      "source": "agent",
-      "to": "interpreter.interpreter.Interpret"
-    },
-    {
-      "evidence": {
         "file": "ast/walk.go",
         "line": 143,
         "text": "if v = v.Visit(node); v == nil {"
       },
       "from": "ast.Walk",
       "kind": "runtime_dispatch",
-      "reason": "Walk calls Visit through the Visitor interface; at runtime that is VisitorFunc.Visit when the walk was started by WalkEmit (and so by compareTrees, treeToLinkedList, Path, Parent)",
-      "source": "agent",
-      "to": "ast.VisitorFunc.Visit"
-    },
-    {
-      "evidence": {
-        "file": "ast/walk.go",
-        "line": 143,
-        "text": "if v = v.Visit(node); v == nil {"
-      },
-      "from": "ast.Walk",
-      "kind": "runtime_dispatch",
-      "reason": "Walk calls Visit through the Visitor interface; at runtime that is inspector.Visit when the walk was started by Inspect (and so by Contains)",
+      "reason": "Walk calls Visit through the Visitor interface; when reached via Inspect the concrete visitor is an inspector",
       "source": "agent",
       "to": "ast.inspector.Visit"
+    },
+    {
+      "evidence": {
+        "file": "ast/walk.go",
+        "line": 143,
+        "text": "if v = v.Visit(node); v == nil {"
+      },
+      "from": "ast.Walk",
+      "kind": "runtime_dispatch",
+      "reason": "Walk calls Visit through the Visitor interface; when reached via WalkEmit the concrete visitor is a VisitorFunc",
+      "source": "agent",
+      "to": "ast.VisitorFunc.Visit"
     },
     {
       "evidence": {
@@ -56498,7 +56486,7 @@
       },
       "from": "ast.Inspect",
       "kind": "callback",
-      "reason": "Inspect wraps f as an inspector and passes it to Walk, which calls inspector.Visit (and through it f) for every node",
+      "reason": "Inspect wraps f as an inspector whose Visit method Walk invokes for every node",
       "source": "agent",
       "to": "ast.inspector.Visit"
     },
@@ -56510,7 +56498,7 @@
       },
       "from": "ast.WalkEmit",
       "kind": "callback",
-      "reason": "WalkEmit wraps its emitting closure as a VisitorFunc; Walk calls VisitorFunc.Visit, which runs the closure that sends each node to the channel",
+      "reason": "WalkEmit passes a VisitorFunc to Walk, which calls its Visit method to emit each node",
       "source": "agent",
       "to": "ast.VisitorFunc.Visit"
     },
@@ -56522,7 +56510,7 @@
       },
       "from": "repl.repl.Start",
       "kind": "runtime_dispatch",
-      "reason": "ignoreInterrupt is passed as the repl.Input interface; repl.Start calls r.input.Readline(), which dispatches to ignoreInterrupt.Readline",
+      "reason": "ignoreInterrupt is stored as the repl's Input; repl.Start calls r.input.Readline(), which dispatches to ignoreInterrupt.Readline at runtime",
       "source": "agent",
       "to": "cmd/girb.ignoreInterrupt.Readline"
     },
@@ -56534,67 +56522,19 @@
       },
       "from": "repl.PromptFunc.SetPrompt",
       "kind": "callback",
-      "reason": "discardPrompt is wrapped as a PromptFunc and is called back through PromptFunc.SetPrompt (f(prompt)) whenever the repl sets its prompt",
+      "reason": "discardPrompt is wrapped as a PromptFunc, and PromptFunc.SetPrompt calls f(prompt), so it runs discardPrompt",
       "source": "agent",
       "to": "cmd/girb.discardPrompt"
     },
     {
       "evidence": {
-        "file": "evaluator/evaluator.go",
-        "line": 339,
-        "text": "callContext := &callContext{object.NewCallContext(env, context)}"
-      },
-      "from": "evaluator.Eval",
-      "kind": "callback",
-      "reason": "Eval hands a callContext to object.Send; invoked methods/procs call back into callContext.Eval to evaluate their bodies",
-      "source": "agent",
-      "to": "evaluator.callContext.Eval"
-    },
-    {
-      "evidence": {
-        "file": "evaluator/evaluator.go",
-        "line": 340,
-        "text": "return object.Send(callContext, node.Function.Value, args...)"
-      },
-      "from": "evaluator.Eval",
-      "kind": "runtime_dispatch",
-      "reason": "method calls are resolved by name in the class method set at runtime and run the user-defined object.Function stored by AddMethod",
-      "source": "agent",
-      "to": "object.Function.Call"
-    },
-    {
-      "evidence": {
-        "file": "evaluator/evaluator.go",
-        "line": 622,
-        "text": "context := &callContext{object.NewCallContext(env, self)}"
-      },
-      "from": "evaluator.evalIdentifier",
-      "kind": "callback",
-      "reason": "identifier-as-method-call passes a callContext to object.Send, which calls back into callContext.Eval for the method body",
-      "source": "agent",
-      "to": "evaluator.callContext.Eval"
-    },
-    {
-      "evidence": {
-        "file": "evaluator/evaluator.go",
-        "line": 623,
-        "text": "val, err := object.Send(context, node.Value)"
-      },
-      "from": "evaluator.evalIdentifier",
-      "kind": "runtime_dispatch",
-      "reason": "bare identifiers not found in env are dispatched by name to a user-defined method (object.Function) at runtime",
-      "source": "agent",
-      "to": "object.Function.Call"
-    },
-    {
-      "evidence": {
         "file": "object/ruby_object.go",
         "line": 193,
-        "text": "evaluated, err := context.Eval(f.Body, extendedEnv)"
+        "text": "context.Eval(f.Body, extendedEnv)"
       },
       "from": "object.Function.Call",
-      "kind": "callback",
-      "reason": "function bodies are evaluated through the CallContext interface, implemented only by evaluator.callContext",
+      "kind": "runtime_dispatch",
+      "reason": "Function bodies are evaluated via the CallContext interface, which at runtime is the evaluator's callContext whose Eval runs evaluator.Eval",
       "source": "agent",
       "to": "evaluator.callContext.Eval"
     },
@@ -56602,11 +56542,11 @@
       "evidence": {
         "file": "object/proc.go",
         "line": 68,
-        "text": "evaluated, err := context.Eval(p.Body, extendedEnv)"
+        "text": "context.Eval(p.Body, extendedEnv)"
       },
       "from": "object.Proc.Call",
-      "kind": "callback",
-      "reason": "proc/block bodies are evaluated through the CallContext interface, implemented only by evaluator.callContext",
+      "kind": "runtime_dispatch",
+      "reason": "Proc/block bodies are evaluated through CallContext.Eval, dispatched at runtime to evaluator.callContext.Eval",
       "source": "agent",
       "to": "evaluator.callContext.Eval"
     },
@@ -56614,13 +56554,25 @@
       "evidence": {
         "file": "object/kernel.go",
         "line": 190,
-        "text": "_, err = context.Eval(prog, WithScopedLocalVariables(context.Env()))"
+        "text": "context.Eval(prog, WithScopedLocalVariables(context.Env()))"
       },
       "from": "object.kernelRequire",
-      "kind": "callback",
-      "reason": "require evaluates the parsed file via CallContext.Eval, implemented only by evaluator.callContext",
+      "kind": "runtime_dispatch",
+      "reason": "require evaluates the parsed file via CallContext.Eval, which at runtime is the evaluator's callContext implementation",
       "source": "agent",
       "to": "evaluator.callContext.Eval"
+    },
+    {
+      "evidence": {
+        "file": "main.go",
+        "line": 37,
+        "text": "interpreter.Interpret(\"\", input)"
+      },
+      "from": "..main",
+      "kind": "runtime_dispatch",
+      "reason": "main calls Interpret on the Interpreter interface returned by New, whose only implementation is *interpreter",
+      "source": "agent",
+      "to": "interpreter.interpreter.Interpret"
     },
     {
       "evidence": {
@@ -56630,7 +56582,7 @@
       },
       "from": "interpreter.TestInterpreterInterpret",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56642,7 +56594,7 @@
       },
       "from": "interpreter.TestModuleInEnv",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56654,7 +56606,7 @@
       },
       "from": "interpreter.TestInterpretModules",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56666,7 +56618,7 @@
       },
       "from": "interpreter.TestInterpretClasses",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56678,7 +56630,7 @@
       },
       "from": "interpreter.TestLoadPath",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56690,7 +56642,7 @@
       },
       "from": "interpreter.TestMainMethodCalls",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56702,7 +56654,7 @@
       },
       "from": "interpreter.TestMethodBlockLeakage",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
@@ -56714,33 +56666,9 @@
       },
       "from": "interpreter.TestKernelTap",
       "kind": "runtime_dispatch",
-      "reason": "Interpret is called via the Interpreter interface whose runtime value from New() is *interpreter",
+      "reason": "calls Interpret through the Interpreter interface; the concrete value from New is *interpreter",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
-    },
-    {
-      "evidence": {
-        "file": "interpreter/interpreter.go",
-        "line": 26,
-        "text": "env.Get(\"$:\")"
-      },
-      "from": "interpreter.New",
-      "kind": "runtime_dispatch",
-      "reason": "env is an object.Environment interface; NewMainEnvironment returns a *environment (classes.Clone()), so Get dispatches to environment.Get",
-      "source": "agent",
-      "to": "object.environment.Get"
-    },
-    {
-      "evidence": {
-        "file": "interpreter/interpreter.go",
-        "line": 29,
-        "text": "env.SetGlobal(\"$:\", loadPathArr)"
-      },
-      "from": "interpreter.New",
-      "kind": "runtime_dispatch",
-      "reason": "env is an object.Environment interface backed by *environment at runtime, so SetGlobal dispatches to environment.SetGlobal",
-      "source": "agent",
-      "to": "object.environment.SetGlobal"
     },
     {
       "evidence": {
@@ -56750,7 +56678,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "NextToken runs the state function in l.state; New sets it to startLexer and every state function returns startLexer",
+      "reason": "NextToken invokes the stored state function; New stores startLexer as the initial state and every state returns to it",
       "source": "agent",
       "to": "lexer.startLexer"
     },
@@ -56762,7 +56690,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexGlobal, which is stored in l.state and run by NextToken",
+      "reason": "lexGlobal is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexGlobal"
     },
@@ -56774,7 +56702,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexSingleQuoteString, which is stored in l.state and run by NextToken",
+      "reason": "lexSingleQuoteString is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexSingleQuoteString"
     },
@@ -56786,7 +56714,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexString, which is stored in l.state and run by NextToken",
+      "reason": "lexString is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexString"
     },
@@ -56798,7 +56726,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexCharacterLiteral, which is stored in l.state and run by NextToken",
+      "reason": "lexCharacterLiteral is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexCharacterLiteral"
     },
@@ -56810,7 +56738,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns commentLexer, which is stored in l.state and run by NextToken",
+      "reason": "commentLexer is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.commentLexer"
     },
@@ -56822,7 +56750,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexDigit, which is stored in l.state and run by NextToken",
+      "reason": "lexDigit is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexDigit"
     },
@@ -56834,7 +56762,7 @@
       },
       "from": "lexer.Lexer.NextToken",
       "kind": "callback",
-      "reason": "startLexer returns lexIdentifier, which is stored in l.state and run by NextToken",
+      "reason": "lexIdentifier is returned by startLexer as next state and invoked through l.state by NextToken",
       "source": "agent",
       "to": "lexer.lexIdentifier"
     },
@@ -56846,7 +56774,7 @@
       },
       "from": "object.Send",
       "kind": "runtime_dispatch",
-      "reason": "methods found by name in a class method set are built-in *method values whose Call runs the wrapped Go function",
+      "reason": "Send calls the RubyMethod found in the class method set; builtin methods are *method values",
       "source": "agent",
       "to": "object.method.Call"
     },
@@ -56858,21 +56786,9 @@
       },
       "from": "object.Send",
       "kind": "runtime_dispatch",
-      "reason": "user-defined methods stored by AddMethod are *Function values invoked via RubyMethod.Call",
+      "reason": "user-defined methods added via AddMethod are *Function values invoked through the RubyMethod interface",
       "source": "agent",
       "to": "object.Function.Call"
-    },
-    {
-      "evidence": {
-        "file": "object/basic_object.go",
-        "line": 40,
-        "text": "\"method_missing\": privateMethod(basicObjectMethodMissing),"
-      },
-      "from": "object.methodMissing",
-      "kind": "runtime_dispatch",
-      "reason": "methodMissing looks up \"method_missing\" by name, which resolves to basicObjectMethodMissing by default",
-      "source": "agent",
-      "to": "object.basicObjectMethodMissing"
     },
     {
       "evidence": {
@@ -56882,7 +56798,7 @@
       },
       "from": "object.methodMissing",
       "kind": "runtime_dispatch",
-      "reason": "the method_missing found by name is a built-in *method invoked through RubyMethod.Call",
+      "reason": "methodMissing calls the method_missing RubyMethod via interface",
       "source": "agent",
       "to": "object.method.Call"
     },
@@ -56894,9 +56810,21 @@
       },
       "from": "object.methodMissing",
       "kind": "runtime_dispatch",
-      "reason": "a user-defined method_missing (*Function) is invoked through RubyMethod.Call",
+      "reason": "a user-defined method_missing is a *Function called through the interface",
       "source": "agent",
       "to": "object.Function.Call"
+    },
+    {
+      "evidence": {
+        "file": "object/send.go",
+        "line": 63,
+        "text": "fn, ok := class.Methods().Get(\"method_missing\")"
+      },
+      "from": "object.methodMissing",
+      "kind": "runtime_dispatch",
+      "reason": "looks up method_missing by name, which resolves to BasicObject's builtin",
+      "source": "agent",
+      "to": "object.basicObjectMethodMissing"
     },
     {
       "evidence": {
@@ -56906,693 +56834,9 @@
       },
       "from": "object.withArity",
       "kind": "callback",
-      "reason": "the arity-checking closure calls the wrapped RubyMethod, always a *method from publicMethod/privateMethod",
+      "reason": "arity wrapper closure calls the wrapped RubyMethod (a *method) at runtime",
       "source": "agent",
       "to": "object.method.Call"
-    },
-    {
-      "evidence": {
-        "file": "object/array.go",
-        "line": 60,
-        "text": "\"push\":    publicMethod(arrayPush),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"push\" by name from the Array method table",
-      "source": "agent",
-      "to": "object.arrayPush"
-    },
-    {
-      "evidence": {
-        "file": "object/array.go",
-        "line": 61,
-        "text": "\"unshift\": publicMethod(arrayUnshift),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"unshift\" by name from the Array method table",
-      "source": "agent",
-      "to": "object.arrayUnshift"
-    },
-    {
-      "evidence": {
-        "file": "object/basic_object.go",
-        "line": 39,
-        "text": "\"initialize\":     privateMethod(basicObjectInitialize),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"initialize\" by name from the BasicObject method table",
-      "source": "agent",
-      "to": "object.basicObjectInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/boolean.go",
-        "line": 49,
-        "text": "\"==\": withArity(1, publicMethod(booleanEq)),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"==\" by name on booleans",
-      "source": "agent",
-      "to": "object.booleanEq"
-    },
-    {
-      "evidence": {
-        "file": "object/boolean.go",
-        "line": 50,
-        "text": "\"!=\": withArity(1, publicMethod(booleanNeq)),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"!=\" by name on booleans",
-      "source": "agent",
-      "to": "object.booleanNeq"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 117,
-        "text": "\"superclass\": withArity(0, publicMethod(classSuperclass)),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"superclass\" by name from the Class method table",
-      "source": "agent",
-      "to": "object.classSuperclass"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 118,
-        "text": "\"new\":        publicMethod(classNew),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"new\" by name from the Class method table",
-      "source": "agent",
-      "to": "object.classNew"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 119,
-        "text": "\"initialize\": privateMethod(classInitialize),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"initialize\" by name from the Class method table",
-      "source": "agent",
-      "to": "object.classInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/exception.go",
-        "line": 177,
-        "text": "\"exception\": publicMethod(exceptionClassException),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"exception\" by name on exception classes",
-      "source": "agent",
-      "to": "object.exceptionClassException"
-    },
-    {
-      "evidence": {
-        "file": "object/exception.go",
-        "line": 181,
-        "text": "\"initialize\": privateMethod(exceptionInitialize),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"initialize\" by name on exceptions",
-      "source": "agent",
-      "to": "object.exceptionInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/exception.go",
-        "line": 182,
-        "text": "\"exception\":  publicMethod(exceptionException),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"exception\" by name on exception instances",
-      "source": "agent",
-      "to": "object.exceptionException"
-    },
-    {
-      "evidence": {
-        "file": "object/exception.go",
-        "line": 183,
-        "text": "\"to_s\":       withArity(0, publicMethod(exceptionToS)),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"to_s\" by name on exceptions",
-      "source": "agent",
-      "to": "object.exceptionToS"
-    },
-    {
-      "evidence": {
-        "file": "object/file.go",
-        "line": 39,
-        "text": "\"expand_path\": publicMethod(fileExpandPath),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"expand_path\" by name on File",
-      "source": "agent",
-      "to": "object.fileExpandPath"
-    },
-    {
-      "evidence": {
-        "file": "object/file.go",
-        "line": 40,
-        "text": "\"dirname\":     publicMethod(fileDirname),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"dirname\" by name on File",
-      "source": "agent",
-      "to": "object.fileDirname"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 39,
-        "text": "\"div\": withArity(1, publicMethod(integerDiv)),"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"div\" and \"/\" by name on integers",
-      "source": "agent",
-      "to": "object.integerDiv"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 41,
-        "text": "publicMethod(integerMul)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"*\" by name on integers",
-      "source": "agent",
-      "to": "object.integerMul"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 42,
-        "text": "publicMethod(integerAdd)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"+\" by name on integers",
-      "source": "agent",
-      "to": "object.integerAdd"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 43,
-        "text": "publicMethod(integerSub)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"-\" by name on integers",
-      "source": "agent",
-      "to": "object.integerSub"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 44,
-        "text": "publicMethod(integerModulo)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"%\" by name on integers",
-      "source": "agent",
-      "to": "object.integerModulo"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 45,
-        "text": "publicMethod(integerLt)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"<\" by name on integers",
-      "source": "agent",
-      "to": "object.integerLt"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 46,
-        "text": "publicMethod(integerGt)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \">\" by name on integers",
-      "source": "agent",
-      "to": "object.integerGt"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 47,
-        "text": "publicMethod(integerEq)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"==\" by name on integers",
-      "source": "agent",
-      "to": "object.integerEq"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 48,
-        "text": "publicMethod(integerNeq)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"!=\" by name on integers",
-      "source": "agent",
-      "to": "object.integerNeq"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 49,
-        "text": "publicMethod(integerGte)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \">=\" by name on integers",
-      "source": "agent",
-      "to": "object.integerGte"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 50,
-        "text": "publicMethod(integerLte)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"<=\" by name on integers",
-      "source": "agent",
-      "to": "object.integerLte"
-    },
-    {
-      "evidence": {
-        "file": "object/integer.go",
-        "line": 51,
-        "text": "publicMethod(integerSpaceship)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"<=>\" by name on integers",
-      "source": "agent",
-      "to": "object.integerSpaceship"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 23,
-        "text": "publicMethod(kernelToS)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"to_s\" by name via the Kernel module",
-      "source": "agent",
-      "to": "object.kernelToS"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 24,
-        "text": "publicMethod(kernelIsNil)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"nil?\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelIsNil"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 25,
-        "text": "publicMethod(kernelMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"methods\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 26,
-        "text": "publicMethod(kernelPublicMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"public_methods\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelPublicMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 27,
-        "text": "publicMethod(kernelProtectedMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"protected_methods\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelProtectedMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 28,
-        "text": "publicMethod(kernelPrivateMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"private_methods\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelPrivateMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 29,
-        "text": "publicMethod(kernelClass)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"class\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelClass"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 30,
-        "text": "privateMethod(kernelPuts)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"puts\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelPuts"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 31,
-        "text": "privateMethod(kernelRequire)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"require\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelRequire"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 32,
-        "text": "publicMethod(kernelExtend)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"extend\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelExtend"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 33,
-        "text": "privateMethod(kernelBlockGiven)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"block_given?\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelBlockGiven"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 34,
-        "text": "publicMethod(kernelTap)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"tap\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelTap"
-    },
-    {
-      "evidence": {
-        "file": "object/kernel.go",
-        "line": 35,
-        "text": "privateMethod(kernelRaise)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"raise\" by name via Kernel",
-      "source": "agent",
-      "to": "object.kernelRaise"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 72,
-        "text": "publicMethod(moduleAncestors)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"ancestors\" by name on modules/classes",
-      "source": "agent",
-      "to": "object.moduleAncestors"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 73,
-        "text": "publicMethod(moduleIncludedModules)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"included_modules\" by name",
-      "source": "agent",
-      "to": "object.moduleIncludedModules"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 74,
-        "text": "publicMethod(modulePublicInstanceMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"instance_methods\"/\"public_instance_methods\" by name",
-      "source": "agent",
-      "to": "object.modulePublicInstanceMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 76,
-        "text": "publicMethod(moduleProtectedInstanceMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"protected_instance_methods\" by name",
-      "source": "agent",
-      "to": "object.moduleProtectedInstanceMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 77,
-        "text": "publicMethod(modulePrivateInstanceMethods)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"private_instance_methods\" by name",
-      "source": "agent",
-      "to": "object.modulePrivateInstanceMethods"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 78,
-        "text": "publicMethod(moduleInclude)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"include\" by name",
-      "source": "agent",
-      "to": "object.moduleInclude"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 79,
-        "text": "privateMethod(moduleAppendFeatures)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"append_features\" by name",
-      "source": "agent",
-      "to": "object.moduleAppendFeatures"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 80,
-        "text": "publicMethod(moduleToS)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"to_s\"/\"inspect\" by name on modules",
-      "source": "agent",
-      "to": "object.moduleToS"
-    },
-    {
-      "evidence": {
-        "file": "object/nil.go",
-        "line": 24,
-        "text": "publicMethod(nilIsNil)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"nil?\" by name on nil",
-      "source": "agent",
-      "to": "object.nilIsNil"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 70,
-        "text": "privateMethod(stringInitialize)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"initialize\" by name on strings",
-      "source": "agent",
-      "to": "object.stringInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 71,
-        "text": "publicMethod(stringToS)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"to_s\" by name on strings",
-      "source": "agent",
-      "to": "object.stringToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 72,
-        "text": "publicMethod(stringAdd)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"+\" by name on strings",
-      "source": "agent",
-      "to": "object.stringAdd"
-    },
-    {
-      "evidence": {
-        "file": "object/symbol.go",
-        "line": 42,
-        "text": "publicMethod(symbolToS)"
-      },
-      "from": "object.Send",
-      "kind": "runtime_dispatch",
-      "reason": "Send dispatches \"to_s\" by name on symbols",
-      "source": "agent",
-      "to": "object.symbolToS"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 154,
-        "text": "_, err = Send(callContext, \"initialize\", args...)"
-      },
-      "from": "object.classNew",
-      "kind": "runtime_dispatch",
-      "reason": "new sends \"initialize\" by name, resolving to BasicObject#initialize by default",
-      "source": "agent",
-      "to": "object.basicObjectInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 154,
-        "text": "_, err = Send(callContext, \"initialize\", args...)"
-      },
-      "from": "object.classNew",
-      "kind": "runtime_dispatch",
-      "reason": "new on exception classes sends \"initialize\", resolving to Exception#initialize",
-      "source": "agent",
-      "to": "object.exceptionInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 154,
-        "text": "_, err = Send(callContext, \"initialize\", args...)"
-      },
-      "from": "object.classNew",
-      "kind": "runtime_dispatch",
-      "reason": "String.new sends \"initialize\", resolving to String#initialize",
-      "source": "agent",
-      "to": "object.stringInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 154,
-        "text": "_, err = Send(callContext, \"initialize\", args...)"
-      },
-      "from": "object.classNew",
-      "kind": "runtime_dispatch",
-      "reason": "Class.new sends \"initialize\", resolving to Class#initialize",
-      "source": "agent",
-      "to": "object.classInitialize"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 154,
-        "text": "_, err = Send(callContext, \"initialize\", args...)"
-      },
-      "from": "object.classNew",
-      "kind": "runtime_dispatch",
-      "reason": "user classes define initialize as a *Function, invoked by name from new",
-      "source": "agent",
-      "to": "object.Function.Call"
     },
     {
       "evidence": {
@@ -57602,21 +56846,9 @@
       },
       "from": "object.classNew",
       "kind": "runtime_dispatch",
-      "reason": "New is called through the RubyClassObject interface; the concrete receiver is *class",
+      "reason": "New called through RubyClassObject interface resolves to *class.New",
       "source": "agent",
       "to": "object.class.New"
-    },
-    {
-      "evidence": {
-        "file": "object/class.go",
-        "line": 152,
-        "text": "context.Eval"
-      },
-      "from": "object.callContext.Eval",
-      "kind": "callback",
-      "reason": "classNew stores the caller's Eval method value in callContext.eval, which callContext.Eval invokes",
-      "source": "agent",
-      "to": "evaluator.callContext.Eval"
     },
     {
       "evidence": {
@@ -57626,141 +56858,57 @@
       },
       "from": "object.class.New",
       "kind": "callback",
-      "reason": "class.New invokes the stored builder func, defaultBuilder for Class and user classes",
+      "reason": "class.New invokes the stored builder function, defaultBuilder for most classes",
       "source": "agent",
       "to": "object.defaultBuilder"
     },
     {
       "evidence": {
         "file": "object/class.go",
-        "line": 110,
-        "text": "return c.builder(c)"
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
       },
-      "from": "object.class.New",
-      "kind": "callback",
-      "reason": "class.New invokes the stored builder func, notInstantiatable for Integer/nil/booleans",
+      "from": "object.classNew",
+      "kind": "runtime_dispatch",
+      "reason": "sends initialize by name, resolving to BasicObject#initialize",
       "source": "agent",
-      "to": "object.notInstantiatable"
+      "to": "object.basicObjectInitialize"
     },
     {
       "evidence": {
-        "file": "object/eigenclass.go",
-        "line": 38,
-        "text": "return e.wrappedClass.New(args...)"
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
       },
-      "from": "object.eigenclass.New",
+      "from": "object.classNew",
       "kind": "runtime_dispatch",
-      "reason": "eigenclass delegates New through the RubyClassObject interface to the wrapped *class",
+      "reason": "sends initialize by name, resolving to Class#initialize",
       "source": "agent",
-      "to": "object.class.New"
+      "to": "object.classInitialize"
     },
     {
       "evidence": {
-        "file": "object/exception.go",
-        "line": 211,
-        "text": "receiver, _ = class.New()"
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
       },
-      "from": "object.exceptionClassException",
+      "from": "object.classNew",
       "kind": "runtime_dispatch",
-      "reason": "New called via RubyClass interface on an exception *class",
+      "reason": "sends initialize by name, resolving to Exception#initialize",
       "source": "agent",
-      "to": "object.class.New"
+      "to": "object.exceptionInitialize"
     },
     {
       "evidence": {
-        "file": "object/exception.go",
-        "line": 249,
-        "text": "exc, err := class.New()"
+        "file": "object/class.go",
+        "line": 154,
+        "text": "_, err = Send(callContext, \"initialize\", args...)"
       },
-      "from": "object.exceptionException",
+      "from": "object.classNew",
       "kind": "runtime_dispatch",
-      "reason": "New called via RubyClass interface on the receiver's exception *class",
+      "reason": "sends initialize by name, resolving to String#initialize",
       "source": "agent",
-      "to": "object.class.New"
-    },
-    {
-      "evidence": {
-        "file": "object/module.go",
-        "line": 196,
-        "text": "_, err := Send(context, \"append_features\", m)"
-      },
-      "from": "object.moduleInclude",
-      "kind": "runtime_dispatch",
-      "reason": "include sends \"append_features\" by name, resolving to moduleAppendFeatures",
-      "source": "agent",
-      "to": "object.moduleAppendFeatures"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "stringify sends \"to_s\" by name; default implementation is Kernel#to_s",
-      "source": "agent",
-      "to": "object.kernelToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "\"to_s\" on exceptions resolves to exceptionToS",
-      "source": "agent",
-      "to": "object.exceptionToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "\"to_s\" on modules/classes resolves to moduleToS",
-      "source": "agent",
-      "to": "object.moduleToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "\"to_s\" on strings resolves to stringToS",
-      "source": "agent",
-      "to": "object.stringToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "\"to_s\" on symbols resolves to symbolToS",
-      "source": "agent",
-      "to": "object.symbolToS"
-    },
-    {
-      "evidence": {
-        "file": "object/string.go",
-        "line": 44,
-        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
-      },
-      "from": "object.stringify",
-      "kind": "runtime_dispatch",
-      "reason": "user-defined to_s (*Function) is invoked by name",
-      "source": "agent",
-      "to": "object.Function.Call"
+      "to": "object.stringInitialize"
     },
     {
       "evidence": {
@@ -57770,7 +56918,7 @@
       },
       "from": "object.kernelRaise",
       "kind": "runtime_dispatch",
-      "reason": "raise with a class sends \"exception\" by name, resolving to Exception.exception",
+      "reason": "raise sends exception by name to an exception class",
       "source": "agent",
       "to": "object.exceptionClassException"
     },
@@ -57782,9 +56930,717 @@
       },
       "from": "object.kernelRaise",
       "kind": "runtime_dispatch",
-      "reason": "raise with an exception instance sends \"exception\" by name, resolving to Exception#exception",
+      "reason": "raise sends exception by name to an exception instance",
       "source": "agent",
       "to": "object.exceptionException"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 196,
+        "text": "_, err := Send(context, \"append_features\", m)"
+      },
+      "from": "object.moduleInclude",
+      "kind": "runtime_dispatch",
+      "reason": "include sends append_features by name",
+      "source": "agent",
+      "to": "object.moduleAppendFeatures"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "sends to_s by name, default Kernel#to_s",
+      "source": "agent",
+      "to": "object.kernelToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "sends to_s by name, String#to_s",
+      "source": "agent",
+      "to": "object.stringToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "sends to_s by name, Exception#to_s",
+      "source": "agent",
+      "to": "object.exceptionToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "sends to_s by name, Module#to_s",
+      "source": "agent",
+      "to": "object.moduleToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 44,
+        "text": "stringObj, err := Send(NewCallContext(nil, obj), \"to_s\")"
+      },
+      "from": "object.stringify",
+      "kind": "runtime_dispatch",
+      "reason": "sends to_s by name, Symbol#to_s",
+      "source": "agent",
+      "to": "object.symbolToS"
+    },
+    {
+      "evidence": {
+        "file": "object/array.go",
+        "line": 60,
+        "text": "\"push\":    publicMethod(arrayPush),"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.arrayPush"
+    },
+    {
+      "evidence": {
+        "file": "object/array.go",
+        "line": 61,
+        "text": "\"unshift\": publicMethod(arrayUnshift),"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.arrayUnshift"
+    },
+    {
+      "evidence": {
+        "file": "object/basic_object.go",
+        "line": 39,
+        "text": "privateMethod(basicObjectInitialize)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.basicObjectInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/basic_object.go",
+        "line": 40,
+        "text": "privateMethod(basicObjectMethodMissing)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.basicObjectMethodMissing"
+    },
+    {
+      "evidence": {
+        "file": "object/boolean.go",
+        "line": 49,
+        "text": "publicMethod(booleanEq)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.booleanEq"
+    },
+    {
+      "evidence": {
+        "file": "object/boolean.go",
+        "line": 50,
+        "text": "publicMethod(booleanNeq)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.booleanNeq"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 117,
+        "text": "publicMethod(classSuperclass)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.classSuperclass"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 118,
+        "text": "publicMethod(classNew)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.classNew"
+    },
+    {
+      "evidence": {
+        "file": "object/class.go",
+        "line": 119,
+        "text": "privateMethod(classInitialize)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.classInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 177,
+        "text": "publicMethod(exceptionClassException)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.exceptionClassException"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 181,
+        "text": "privateMethod(exceptionInitialize)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.exceptionInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 182,
+        "text": "publicMethod(exceptionException)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.exceptionException"
+    },
+    {
+      "evidence": {
+        "file": "object/exception.go",
+        "line": 183,
+        "text": "publicMethod(exceptionToS)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.exceptionToS"
+    },
+    {
+      "evidence": {
+        "file": "object/file.go",
+        "line": 39,
+        "text": "publicMethod(fileExpandPath)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.fileExpandPath"
+    },
+    {
+      "evidence": {
+        "file": "object/file.go",
+        "line": 40,
+        "text": "publicMethod(fileDirname)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.fileDirname"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 39,
+        "text": "publicMethod(integerDiv)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerDiv"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 41,
+        "text": "publicMethod(integerMul)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerMul"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 42,
+        "text": "publicMethod(integerAdd)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerAdd"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 43,
+        "text": "publicMethod(integerSub)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerSub"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 44,
+        "text": "publicMethod(integerModulo)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerModulo"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 45,
+        "text": "publicMethod(integerLt)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerLt"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 46,
+        "text": "publicMethod(integerGt)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerGt"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 47,
+        "text": "publicMethod(integerEq)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerEq"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 48,
+        "text": "publicMethod(integerNeq)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerNeq"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 49,
+        "text": "publicMethod(integerGte)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerGte"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 50,
+        "text": "publicMethod(integerLte)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerLte"
+    },
+    {
+      "evidence": {
+        "file": "object/integer.go",
+        "line": 51,
+        "text": "publicMethod(integerSpaceship)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.integerSpaceship"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 23,
+        "text": "publicMethod(kernelToS)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelToS"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 24,
+        "text": "publicMethod(kernelIsNil)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelIsNil"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 25,
+        "text": "publicMethod(kernelMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 26,
+        "text": "publicMethod(kernelPublicMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelPublicMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 27,
+        "text": "publicMethod(kernelProtectedMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelProtectedMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 28,
+        "text": "publicMethod(kernelPrivateMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelPrivateMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 29,
+        "text": "publicMethod(kernelClass)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelClass"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 30,
+        "text": "privateMethod(kernelPuts)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelPuts"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 31,
+        "text": "privateMethod(kernelRequire)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelRequire"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 32,
+        "text": "publicMethod(kernelExtend)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelExtend"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 33,
+        "text": "privateMethod(kernelBlockGiven)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelBlockGiven"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 34,
+        "text": "publicMethod(kernelTap)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelTap"
+    },
+    {
+      "evidence": {
+        "file": "object/kernel.go",
+        "line": 35,
+        "text": "privateMethod(kernelRaise)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.kernelRaise"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 72,
+        "text": "publicMethod(moduleAncestors)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleAncestors"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 73,
+        "text": "publicMethod(moduleIncludedModules)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleIncludedModules"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 74,
+        "text": "publicMethod(modulePublicInstanceMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.modulePublicInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 76,
+        "text": "publicMethod(moduleProtectedInstanceMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleProtectedInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 77,
+        "text": "publicMethod(modulePrivateInstanceMethods)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.modulePrivateInstanceMethods"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 78,
+        "text": "publicMethod(moduleInclude)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleInclude"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 79,
+        "text": "privateMethod(moduleAppendFeatures)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleAppendFeatures"
+    },
+    {
+      "evidence": {
+        "file": "object/module.go",
+        "line": 80,
+        "text": "publicMethod(moduleToS)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.moduleToS"
+    },
+    {
+      "evidence": {
+        "file": "object/nil.go",
+        "line": 24,
+        "text": "publicMethod(nilIsNil)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.nilIsNil"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 70,
+        "text": "privateMethod(stringInitialize)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.stringInitialize"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 71,
+        "text": "publicMethod(stringToS)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.stringToS"
+    },
+    {
+      "evidence": {
+        "file": "object/string.go",
+        "line": 72,
+        "text": "publicMethod(stringAdd)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.stringAdd"
+    },
+    {
+      "evidence": {
+        "file": "object/symbol.go",
+        "line": 42,
+        "text": "publicMethod(symbolToS)"
+      },
+      "from": "object.method.Call",
+      "kind": "callback",
+      "reason": "method.Call invokes the stored fn registered here",
+      "source": "agent",
+      "to": "object.symbolToS"
     },
     {
       "evidence": {
@@ -57794,7 +57650,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for IDENT/CONST; parseExpression looks it up by token type and calls it",
+      "reason": "parseExpression calls prefixParseFns[token] which holds parseIdentifier for IDENT/CONST",
       "source": "agent",
       "to": "parser.parser.parseIdentifier"
     },
@@ -57806,7 +57662,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for AT; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseInstanceVariable"
     },
@@ -57818,7 +57674,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for INT; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseIntegerLiteral"
     },
@@ -57830,7 +57686,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for STRING; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseStringLiteral"
     },
@@ -57842,7 +57698,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for BANG/MINUS; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parsePrefixExpression"
     },
@@ -57854,7 +57710,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for TRUE/FALSE; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseBoolean"
     },
@@ -57866,7 +57722,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for LPAREN; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseGroupedExpression"
     },
@@ -57878,7 +57734,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for IF/UNLESS; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseIfExpression"
     },
@@ -57890,7 +57746,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for WHILE; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseLoopExpression"
     },
@@ -57902,7 +57758,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for DEF; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseFunctionLiteral"
     },
@@ -57914,7 +57770,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for SYMBEG; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseSymbolLiteral"
     },
@@ -57926,7 +57782,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for LBRACKET; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseArrayLiteral"
     },
@@ -57938,7 +57794,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for NIL; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseNilLiteral"
     },
@@ -57950,7 +57806,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for SELF; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseSelf"
     },
@@ -57962,7 +57818,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for MODULE; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseModule"
     },
@@ -57974,7 +57830,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for CLASS; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseClass"
     },
@@ -57986,7 +57842,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for LBRACE; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseHash"
     },
@@ -57998,7 +57854,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for DO; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseBlock"
     },
@@ -58010,7 +57866,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for YIELD; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseYield"
     },
@@ -58022,7 +57878,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for GLOBAL; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseGlobal"
     },
@@ -58034,7 +57890,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for KEYWORD__FILE__; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseKeyword__FILE__"
     },
@@ -58046,7 +57902,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for BEGIN; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseExceptionHandlingBlock"
     },
@@ -58058,7 +57914,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in prefixParseFns for CAPTURE; parseExpression looks it up by token type and calls it",
+      "reason": "dispatched via prefixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseBlockCapture"
     },
@@ -58070,7 +57926,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for operator tokens; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseInfixExpression"
     },
@@ -58082,7 +57938,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for ASSIGN; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseAssignment"
     },
@@ -58094,7 +57950,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for compound-assign tokens; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseAssignmentOperator"
     },
@@ -58106,7 +57962,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for IF/UNLESS; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseModifierConditionalExpression"
     },
@@ -58118,7 +57974,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for QMARK; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseTenaryIfExpression"
     },
@@ -58130,7 +57986,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for LPAREN; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseCallExpressionWithParens"
     },
@@ -58142,7 +57998,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for IDENT/CONST/INT/etc.; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseCallArgument"
     },
@@ -58154,7 +58010,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for LBRACE/DO; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseCallBlock"
     },
@@ -58166,7 +58022,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for DOT; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseMethodCall"
     },
@@ -58178,7 +58034,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for COMMA; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseExpressions"
     },
@@ -58190,7 +58046,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for LBRACKET; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseIndexExpression"
     },
@@ -58202,7 +58058,7 @@
       },
       "from": "parser.parser.parseExpression",
       "kind": "runtime_dispatch",
-      "reason": "Stored in infixParseFns for SCOPE; parseExpression looks it up by peek token type and calls it",
+      "reason": "dispatched via infixParseFns lookup in parseExpression",
       "source": "agent",
       "to": "parser.parser.parseScopedIdentifierExpression"
     },
@@ -58214,7 +58070,7 @@
       },
       "from": "repl.repl.Start",
       "kind": "runtime_dispatch",
-      "reason": "Start calls SetPrompt through the Prompt interface; with --noprompt girb passes a repl.PromptFunc, so the call dispatches to PromptFunc.SetPrompt",
+      "reason": "r.prompt is a Prompt interface; with --noprompt girb passes a repl.PromptFunc, so Start dispatches to PromptFunc.SetPrompt at runtime",
       "source": "agent",
       "to": "repl.PromptFunc.SetPrompt"
     },
@@ -58226,19 +58082,19 @@
       },
       "from": "repl.bufferedInterpreter.interpretLine",
       "kind": "runtime_dispatch",
-      "reason": "interpretLine calls Interpret on the interpreter.Interpreter interface, which New fills with interpreter.New(), the concrete *interpreter",
+      "reason": "b.interpreter is the interpreter.Interpreter interface, always filled by interpreter.New() in repl.New, so the call runs interpreter.interpreter.Interpret",
       "source": "agent",
       "to": "interpreter.interpreter.Interpret"
     },
     {
       "evidence": {
         "file": "token/token.go",
-        "line": 208,
-        "text": "keywords[tokens[i]] = i"
+        "line": 215,
+        "text": "if tok, ok := keywords[ident]; ok {"
       },
       "from": "token.LookupIdent",
       "kind": "runtime_other",
-      "reason": "LookupIdent reads the keywords map, which is only filled at runtime by the package init function; without init every keyword would be returned as IDENT",
+      "reason": "LookupIdent reads the keywords map, which is only populated by the package init() function at program start.",
       "source": "agent",
       "to": "token.init"
     },
@@ -58250,7 +58106,7 @@
       },
       "from": "parser.parser.noPrefixParseFnError",
       "kind": "runtime_dispatch",
-      "reason": "fmt formats the token.Type value with %s and calls its String() method through the fmt.Stringer interface at runtime",
+      "reason": "fmt formats the token.Type value t with %s, invoking its String() method via the fmt.Stringer interface at runtime.",
       "source": "agent",
       "to": "token.Type.String"
     },
@@ -58262,7 +58118,7 @@
       },
       "from": "parser.parser.parseIfExpression",
       "kind": "runtime_dispatch",
-      "reason": "p.peekToken.Type is passed to fmt.Sprintf for a %s verb, so fmt calls token.Type.String through the Stringer interface at runtime",
+      "reason": "p.peekToken.Type is formatted with %s by fmt.Sprintf, which calls token.Type.String through fmt.Stringer.",
       "source": "agent",
       "to": "token.Type.String"
     },
@@ -58274,7 +58130,7 @@
       },
       "from": "parser.unexpectedTokenError.Error",
       "kind": "runtime_dispatch",
-      "reason": "actualToken (token.Type) is formatted with %s in fmt.Sprintf, so fmt calls its String() method through the Stringer interface at runtime",
+      "reason": "The token.Type actualToken is formatted with %s by fmt.Sprintf, which dispatches to token.Type.String at runtime.",
       "source": "agent",
       "to": "token.Type.String"
     }
@@ -58965,7 +58821,7 @@
     "object.TestString_hashKey": 6,
     "object.TestSymbolToS": 5,
     "object.TestSymbol_hashKey": 6,
-    "object.TestWithArity": 6,
+    "object.TestWithArity": 14,
     "object.TestWithScopedLocalVariables": 6,
     "object.Test_hash": 6,
     "object.Test_localVariableGuardClone": 6,
@@ -59004,12 +58860,12 @@
     "object.basicObjectMethodMissing": 5,
     "object.basicObjectMethods": 6,
     "object.booleanEq": 5,
-    "object.booleanFalseMethods": 6,
+    "object.booleanFalseMethods": 14,
     "object.booleanNeq": 5,
-    "object.booleanTrueMethods": 6,
+    "object.booleanTrueMethods": 14,
     "object.callContext": 3,
     "object.callContext.Env": 4,
-    "object.callContext.Eval": 14,
+    "object.callContext.Eval": 4,
     "object.callContext.Receiver": 4,
     "object.checkError": 0,
     "object.checkResult": 4,
@@ -59042,7 +58898,7 @@
     "object.eigenclass.Inspect": 6,
     "object.eigenclass.Methods": 6,
     "object.eigenclass.Name": 6,
-    "object.eigenclass.New": 7,
+    "object.eigenclass.New": 6,
     "object.eigenclass.SuperClass": 17,
     "object.eigenclass.Type": 6,
     "object.eigenclass.addMethod": 6,
@@ -59121,7 +58977,7 @@
     "object.integerGte": 5,
     "object.integerLt": 5,
     "object.integerLte": 5,
-    "object.integerMethods": 6,
+    "object.integerMethods": 14,
     "object.integerModulo": 5,
     "object.integerMul": 5,
     "object.integerNeq": 5,
@@ -59154,7 +59010,7 @@
     "object.mainObj": 4,
     "object.mainObject": 18,
     "object.method": 3,
-    "object.method.Call": 4,
+    "object.method.Call": 13,
     "object.method.Visibility": 4,
     "object.methodMissing": 13,
     "object.methodSet": 4,
@@ -59183,7 +59039,7 @@
     "object.nilClass": 17,
     "object.nilClassMethods": 3,
     "object.nilIsNil": 5,
-    "object.nilMethods": 6,
+    "object.nilMethods": 14,
     "object.nilObject": 3,
     "object.nilObject.Class": 18,
     "object.nilObject.Inspect": 4,
@@ -59209,12 +59065,12 @@
     "object.stringClass": 17,
     "object.stringClassMethods": 3,
     "object.stringInitialize": 6,
-    "object.stringMethods": 7,
+    "object.stringMethods": 14,
     "object.stringToS": 4,
     "object.stringify": 13,
     "object.symbolClass": 17,
     "object.symbolClassMethods": 3,
-    "object.symbolMethods": 6,
+    "object.symbolMethods": 14,
     "object.symbolToS": 4,
     "object.syntaxErrorClass": 19,
     "object.testRubyObject": 4,
@@ -59225,7 +59081,7 @@
     "object.trueClass": 17,
     "object.typeErrorClass": 19,
     "object.visibility": 0,
-    "object.withArity": 5,
+    "object.withArity": 13,
     "object.zeroDivisionErrorClass": 19,
     "parser.AllErrors": 0,
     "parser.Errors": 0,
@@ -73430,13 +73286,15 @@
       "object.kernelRaise",
       "object.kernelRequire",
       "object.kernelTap",
+      "object.method.Call",
       "object.methodMissing",
       "object.moduleClass",
       "object.moduleInclude",
       "object.moduleMethods",
       "object.newClassWithEnv",
       "object.newModule",
-      "object.stringify"
+      "object.stringify",
+      "object.withArity"
     ],
     [
       "lexer.Lexer",

@@ -20,8 +20,10 @@ CONFIG = {
 
     # agent calls
     "prompts": Path("agent/prompts"),
-    "model": None,                       # e.g. "sonnet"; None = Claude Code default
-    "allowed_tools": "Read,Glob,Grep",  # analyse: the agent only reads; code writes
+    "model": "sonnet",                   # pinned: Claude Code's default differs per machine
+                                         # (Windows: Opus, container: Sonnet). Sonnet while
+                                         # developing; "opus" for the real runs.
+    "analyse_tools": "Read,Glob,Grep",  # analyse: the agent only reads; code writes
     "skeleton_tools": "Read,Glob,Grep,Write,Edit,Bash",  # build setup + skeleton: write translated/, run the build
     "max_attempts": 3,
 

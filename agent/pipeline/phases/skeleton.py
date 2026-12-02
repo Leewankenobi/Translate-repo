@@ -1,22 +1,21 @@
 """skeleton: target-language frame of every package, no logic yet -> translated/.
 
-0. build setup (once, if translated/build.json is missing): an agent picks the
-   build tool, adds it via its wrapper and writes translated/build.json with
-   the compile and test commands. Check: the compile command succeeds.
-1. One agent job per package, in package-level order (token first). The agent
-reads the original source at the graph's line ranges and writes stubs:
-signatures, fields and constants; every body throws "TODO: <go id>". Each Go
-id is marked once as `// go: <id>`, which later doubles as the Go -> Java map.
+0. build setup (phases/build_setup.py), once, if translated/build.json is missing.
+1. Writer: one agent job per package, in package-level order (token first). It
+   reads the original source at the graph's line ranges and writes stubs:
+   declarations with real names and signatures, all logic stopping with
+   "TODO: <id>". Each id is marked once as `<comment> go: <id>`, which later
+   doubles as the original -> translation map.
+2. Reviewer: one reviewer agent for the whole skeleton (the same conversation
+   continues from package to package within a run) checks each new package
+   against the original and CONVENTIONS.md and fixes what it finds. If its
+   check fails, translated/ is restored to how the writer left it.
 
 Check (no AI), after every job:
   a. everything in translated/ compiles (the "compile" command in build.json)
-  b. every non-test graph id of the package appears exactly once as // go: <id>
-  c. no two paths in translated/ differ only in upper/lowercase
-2. Review: one reviewer agent for the whole skeleton (the same conversation
-   continues from package to package within a run) checks each new package
-   against the original and CONVENTIONS.md, fixes what it finds, and the
-   check runs again over every package written so far. If the review fails
-   its check, translated/ is restored to how the writer left it.
+  b. every non-test graph id appears exactly once as a marker (writer: its
+     package; reviewer: every package written so far)
+  c. no two source paths differ only in upper/lowercase
 Packages whose ids are already all there are skipped, so a rerun continues
 where the last one stopped. Nothing is committed.
 
@@ -25,27 +24,23 @@ summary, reviewer findings, CONVENTIONS.md changes, attempts, cost, time).
 """
 from __future__ import annotations
 
-import difflib
-import json
 import re
 import sys
 from collections import Counter, defaultdict
 
 from ..config import CONFIG
 from ..graphs import decl_nodes, load_graph
+from ..report import append_section, diff, step_line
 from ..step import run_step
-from ..util import context, now, prompt_file, sh
+from ..util import context, prompt_file
+from .build_setup import ensure_build_setup, run_build
 
 # `<line comment> go: <id>`, whatever the comment syntax (//, #, --, ;)
 MARKER = re.compile(r"^\s*(?://|#|--|;;?)\s*" + re.escape(CONFIG["marker"]) + r"\s*(\S+)", re.M)
 
 
-def package_order(g: dict) -> list[str]:
-    return [p.removeprefix("pkg:") for p, lvl in
-            sorted(g["package_levels"].items(), key=lambda kv: (kv[1], kv[0]))]
-
-
-def java_files() -> list:
+# ------------------------------------------------------------------ checks --
+def source_files() -> list:
     """Target-language source files in translated/ (CONFIG['target_ext'])."""
     if not CONFIG["translated"].exists():
         return []
@@ -53,9 +48,9 @@ def java_files() -> list:
 
 
 def markers() -> Counter:
-    """How often each `// go: <id>` appears in translated/."""
+    """How often each marker id appears in translated/."""
     c = Counter()
-    for f in java_files():
+    for f in source_files():
         c.update(MARKER.findall(f.read_text(encoding="utf-8", errors="replace")))
     return c
 
@@ -64,51 +59,10 @@ def missing_ids(ids: list[str], seen: Counter) -> list[str]:
     return [i for i in ids if seen[i] == 0]
 
 
-def build_commands() -> tuple[dict | None, str]:
-    """translated/build.json, written by the build-setup agent."""
-    p = CONFIG["translated"] / "build.json"
-    if not p.exists():
-        return None, f"{p} does not exist."
-    try:
-        b = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        return None, f"{p} is not valid JSON: {e}"
-    if not isinstance(b, dict):
-        return None, f"{p} must be a JSON object."
-    bad = [k for k in ("tool", "compile", "test") if not isinstance(b.get(k), str) or not b[k].strip()]
-    if bad:
-        return None, f"{p} needs non-empty strings for: {', '.join(bad)}"
-    return b, ""
-
-
-def compile_all() -> tuple[bool, str]:
-    b, problem = build_commands()
-    if not b:
-        return False, problem
-    return sh(["sh", "-c", b["compile"]], cwd=CONFIG["translated"])
-
-
-def check_build_setup(_res) -> tuple[bool, str]:
-    b, problem = build_commands()
-    if not b:
-        return False, problem
-    ok, out = compile_all()
-    return ok, "" if ok else f"The compile command `{b['compile']}` failed:\n{out[-4000:]}"
-
-
-def build_setup() -> bool:
-    print(f"  agent sets up the build tool ({CONFIG['translated']}/build.json)")
-    prompt = prompt_file("build_setup") + "\n\n" + context(
-        original_project=f"`{CONFIG['original']}`",
-        target_folder=f"`{CONFIG['translated']}`",
-    )
-    return run_step("build setup", prompt, check_build_setup, tools=CONFIG["skeleton_tools"])
-
-
 def case_clashes() -> list[str]:
     """Source files and their folders whose paths differ only in upper/lowercase."""
     paths = set()
-    for f in java_files():
+    for f in source_files():
         rel = f.relative_to(CONFIG["translated"])
         paths.add(rel.as_posix())
         paths.update(p.as_posix() for p in rel.parents if p.as_posix() != ".")
@@ -120,7 +74,7 @@ def case_clashes() -> list[str]:
 
 def check_package(ids: list[str], all_ids: set[str]) -> tuple[bool, str]:
     problems = []
-    ok, out = compile_all()
+    ok, out = run_build("compile")
     if not ok:
         problems.append("a. the compile command failed:\n" + out[-4000:])
     seen = markers()
@@ -140,10 +94,10 @@ def check_package(ids: list[str], all_ids: set[str]) -> tuple[bool, str]:
     return not problems, "\n\n".join(problems)
 
 
-def fill(prompt: str) -> str:
-    return (prompt.replace("{source}", CONFIG["source_language"])
-            .replace("{target}", CONFIG["target_language"])
-            .replace("{marker}", CONFIG["marker"]))
+# ----------------------------------------------------------------- helpers --
+def package_order(g: dict) -> list[str]:
+    return [p.removeprefix("pkg:") for p, lvl in
+            sorted(g["package_levels"].items(), key=lambda kv: (kv[1], kv[0]))]
 
 
 def conventions_text() -> str:
@@ -153,12 +107,12 @@ def conventions_text() -> str:
 
 def snapshot() -> dict:
     """Source files + CONVENTIONS.md, to undo a review that breaks the check."""
-    files = java_files() + [CONFIG["translated"] / "CONVENTIONS.md"]
+    files = source_files() + [CONFIG["translated"] / "CONVENTIONS.md"]
     return {f: f.read_bytes() for f in files if f.exists()}
 
 
 def restore(snap: dict) -> None:
-    for f in java_files():
+    for f in source_files():
         if f not in snap:
             f.unlink()
     for f, data in snap.items():
@@ -166,41 +120,25 @@ def restore(snap: dict) -> None:
         f.write_bytes(data)
 
 
-def diff(before: str, after: str) -> str:
-    d = "".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True),
-                                     "CONVENTIONS.md before", "CONVENTIONS.md after"))
-    return d or "(no changes)"
-
-
 def report(pkg: str, n_ids: int, writer: dict, conv_writer: str,
-           reviewer: dict | None, conv_review: str | None) -> None:
-    """Append one readable section per package to the skeleton report."""
-    def step_line(name: str, i: dict) -> str:
-        return (f"- **{name}:** {'PASS' if i.get('passed') else 'FAILED'} after "
-                f"{i.get('attempts', 0)} attempt(s), ${i.get('cost_usd', 0):.2f}, "
-                f"{i.get('duration_s', 0)} s")
-    parts = [f"\n## {pkg} ({n_ids} ids), {now()}\n", step_line("Writer", writer)]
-    if reviewer is not None:
-        parts.append(step_line("Reviewer", reviewer)
-                     + ("" if reviewer.get("passed") else " (review undone)"))
-    parts.append(f"\n### Writer summary\n\n{writer.get('answer', '').strip() or '(none)'}\n")
+           reviewer: dict | None = None, conv_review: str = "") -> None:
+    summary = [step_line("Writer", writer)]
+    blocks = [("Writer summary", writer.get("answer", ""))]
     if not writer.get("passed"):
-        parts.append(f"### Last check output\n\n```\n{writer.get('last_check', '')}\n```\n")
-    parts.append(f"### CONVENTIONS.md changes by the writer\n\n```diff\n{conv_writer}\n```\n")
+        blocks.append(("Last check output", f"```\n{writer.get('last_check', '')}\n```"))
+    blocks.append(("CONVENTIONS.md changes by the writer", f"```diff\n{conv_writer}\n```"))
     if reviewer is not None:
-        parts.append(f"### Reviewer findings\n\n{reviewer.get('answer', '').strip() or '(none)'}\n")
+        summary.append(step_line("Reviewer", reviewer)
+                       + ("" if reviewer.get("passed") else " (review undone)"))
+        blocks.append(("Reviewer findings", reviewer.get("answer", "")))
         if not reviewer.get("passed"):
-            parts.append(f"### Last check output\n\n```\n{reviewer.get('last_check', '')}\n```\n")
-        parts.append(f"### CONVENTIONS.md changes by the reviewer\n\n```diff\n{conv_review}\n```\n")
-    path = CONFIG["skeleton_report"]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists():
-        path.write_text("# Skeleton report\n\nOne section per package, newest last. "
-                        "Written by `agent/run.py skeleton`.\n", encoding="utf-8")
-    with path.open("a", encoding="utf-8") as f:
-        f.write("\n".join(parts))
+            blocks.append(("Last check output", f"```\n{reviewer.get('last_check', '')}\n```"))
+        blocks.append(("CONVENTIONS.md changes by the reviewer", f"```diff\n{conv_review}\n```"))
+    append_section(CONFIG["skeleton_report"], "Skeleton report", f"{pkg} ({n_ids} ids)",
+                   summary, blocks)
 
 
+# -------------------------------------------------------------------- main --
 def cmd_skeleton(args) -> None:
     g = load_graph()
     order = package_order(g)
@@ -216,13 +154,15 @@ def cmd_skeleton(args) -> None:
     for e in g["edges"]:
         if e["kind"] == "imports":
             imports[e["from"].removeprefix("pkg:")].append(e["to"].removeprefix("pkg:"))
-    instructions = fill(prompt_file("skeleton"))
-    review_instructions = fill(prompt_file("skeleton_review"))
-    CONFIG["translated"].mkdir(parents=True, exist_ok=True)
-    if not (CONFIG["translated"] / "build.json").exists():
-        if not build_setup():
-            print(f"    build setup failed; see {CONFIG['needs_human']}. Stopping.")
-            return
+    instructions = prompt_file("skeleton")
+    review_instructions = prompt_file("skeleton_review")
+    if not ensure_build_setup():
+        print("Stopping.")
+        return
+
+    def written() -> list[str]:
+        seen = markers()
+        return [p for p in order if pkg_ids[p] and not missing_ids(pkg_ids[p], seen)]
 
     done, failed = [], []
     reviewer_session = None   # one reviewer conversation for the whole run
@@ -235,25 +175,26 @@ def cmd_skeleton(args) -> None:
             print(f"  {pkg}: already there, skipped")
             done.append(pkg)
             continue
+        built = [p for p in written() if p != pkg]
         deps = sorted(set(imports[pkg]))
-        built = [p for p in order if p != pkg and pkg_ids[p] and not missing_ids(pkg_ids[p], markers())]
         not_built = [d for d in deps if d not in built]
         if not_built:
             print(f"  {pkg}: note, depends on packages without a skeleton yet: {', '.join(not_built)}")
-        listing = "\n".join(f"- `{n['id']}` ({n['kind']}) {n['file']}:{n['line']}-{n['end_line']}"
-                            for n in pkg_nodes)
+        package = (f"`{pkg}` (original source in `{CONFIG['original'] / pkg}`; "
+                   f"file paths below are relative to `{CONFIG['original']}`)")
+        listing = f"{len(ids)} ids:\n" + "\n".join(
+            f"- `{n['id']}` ({n['kind']}) {n['file']}:{n['line']}-{n['end_line']}" for n in pkg_nodes)
+
+        # 1. writer
         prompt = instructions + "\n\n" + context(
-            package=f"`{pkg}` (original source in `{CONFIG['original'] / pkg}`; "
-                    f"file paths below are relative to `{CONFIG['original']}`)",
-            ids_to_write=f"{len(ids)} ids:\n{listing}",
+            package=package,
+            ids_to_write=listing,
             depends_on=", ".join(f"`{d}`" for d in deps) or "nothing (no project imports)",
             already_built="Packages with a skeleton in `translated/`: "
                           + (", ".join(f"`{p}`" for p in built) or "none yet; you are the first")
                           + ". Read `translated/CONVENTIONS.md` and the code of the packages "
                             "you depend on, and use their exact names.",
         )
-
-        # 1. writer
         conv0 = conventions_text()
         writer: dict = {}
         print(f"  agent writes skeleton of {pkg} ({len(ids)} ids)")
@@ -261,20 +202,18 @@ def cmd_skeleton(args) -> None:
                       tools=CONFIG["skeleton_tools"], info=writer)
         conv1 = conventions_text()
         if not ok:
-            report(pkg, len(ids), writer, diff(conv0, conv1), None, None)
+            report(pkg, len(ids), writer, diff(conv0, conv1, "CONVENTIONS.md"))
             failed.append(pkg)
             print(f"    {pkg} failed; see {CONFIG['needs_human']} and {CONFIG['skeleton_report']}. "
                   "Stopping: later packages build on it.")
             break
 
         # 2. reviewer (same conversation for every package in this run)
-        written = [p for p in order if pkg_ids[p] and not missing_ids(pkg_ids[p], markers())]
-        written_ids = [i for p in written for i in pkg_ids[p]]
+        now_written = written()
+        written_ids = [i for p in now_written for i in pkg_ids[p]]
         review_context = context(
-            package_to_review=f"`{pkg}` (original source in `{CONFIG['original'] / pkg}`; "
-                              f"file paths below are relative to `{CONFIG['original']}`)\n\n"
-                              f"{len(ids)} ids:\n{listing}",
-            packages_written_so_far=", ".join(f"`{p}`" for p in written),
+            package_to_review=f"{package}\n\n{listing}",
+            packages_written_so_far=", ".join(f"`{p}`" for p in now_written),
             writer_summary=writer.get("answer", "").strip() or "(none)",
         )
         review_prompt = (review_instructions + "\n\n" + review_context if reviewer_session is None
@@ -287,7 +226,8 @@ def cmd_skeleton(args) -> None:
                  lambda _res: check_package(written_ids, all_ids), on_fail=lambda: restore(snap),
                  tools=CONFIG["skeleton_tools"], session=reviewer_session, info=reviewer)
         reviewer_session = reviewer.get("session") or reviewer_session
-        report(pkg, len(ids), writer, diff(conv0, conv1), reviewer, diff(conv1, conventions_text()))
+        report(pkg, len(ids), writer, diff(conv0, conv1, "CONVENTIONS.md"),
+               reviewer, diff(conv1, conventions_text(), "CONVENTIONS.md"))
         if not reviewer.get("passed"):
             print(f"    review of {pkg} failed its check; review undone, writer's version kept.")
         done.append(pkg)

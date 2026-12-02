@@ -131,7 +131,7 @@ def review(g: dict) -> None:
             return not problems, "\n".join(problems[:40])
 
         print(f"  agent reviews package {pkg}")
-        if run_step(f"graph review {pkg}", prompt, check):
+        if run_step(f"graph review {pkg}", prompt, check, tools=CONFIG["analyse_tools"]):
             for e in accepted:
                 e["source"] = "agent"
             g["edges"] += accepted

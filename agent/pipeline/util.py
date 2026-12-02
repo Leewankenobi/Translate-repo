@@ -1,4 +1,4 @@
-"""Small shared helpers: time, the call log, prompts, shell, git."""
+"""Small shared helpers: time, the call log, prompts, shell."""
 from __future__ import annotations
 
 import datetime as dt
@@ -26,10 +26,15 @@ def log(entry: dict) -> None:
 
 
 def prompt_file(name: str) -> str:
+    """A prompt from agent/prompts/, with {source}, {target} and {marker} filled
+    in from the config, so prompts stay language-neutral."""
     p = CONFIG["prompts"] / f"{name}.md"
     if not p.exists():
         sys.exit(f"Missing prompt file {p}.")
-    return p.read_text(encoding="utf-8")
+    return (p.read_text(encoding="utf-8")
+            .replace("{source}", CONFIG["source_language"])
+            .replace("{target}", CONFIG["target_language"])
+            .replace("{marker}", CONFIG["marker"]))
 
 
 def context(**sections: str) -> str:
@@ -42,6 +47,3 @@ def sh(cmd: list[str], cwd: Path | None = None) -> tuple[bool, str]:
                        errors="replace")
     return r.returncode == 0, (r.stdout + r.stderr)
 
-
-def git(*a: str) -> tuple[bool, str]:
-    return sh(["git", *a])

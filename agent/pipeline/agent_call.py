@@ -15,13 +15,13 @@ from .util import UsageLimit, log
 def call_agent(prompt: str, session: str | None, step: str, attempt: int,
                tools: str | None = None) -> dict:
     """One agent call. With `session`, it continues that conversation (used for
-    retries, so the agent remembers what it tried). `tools` overrides
-    CONFIG['allowed_tools']. Every call is logged."""
+    retries, so the agent remembers what it tried). `tools` are the
+    agent's allowed tools (default: read-only, CONFIG['analyse_tools']). Every call is logged."""
     claude = shutil.which("claude")
     if not claude:
         sys.exit("'claude' CLI not found on PATH")
     cmd = [claude, "-p", prompt, "--output-format", "json",
-           "--allowedTools", tools or CONFIG["allowed_tools"], "--permission-mode", "acceptEdits"]
+           "--allowedTools", tools or CONFIG["analyse_tools"], "--permission-mode", "acceptEdits"]
     if CONFIG["model"]:
         cmd += ["--model", CONFIG["model"]]
     if session:

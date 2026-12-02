@@ -16,5 +16,5 @@ ENV PATH=/usr/local/go/bin:$PATH
 
 # 5. The folder we'll work in inside the container
 WORKDIR /work
-# 6. Let git (and the agent's commits) work on the mounted repo
+# 6. Let git work on the mounted repo
 RUN git config --system --add safe.directory /work

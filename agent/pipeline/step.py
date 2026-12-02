@@ -15,7 +15,7 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
     check(res) -> (passed, feedback): no AI, decides whether the result is kept;
                 `res` is the agent's reply (its final answer is res['result']).
     on_fail  -> optional cleanup when every attempt failed.
-    tools    -> the agent's allowed tools (default CONFIG['allowed_tools']).
+    tools    -> the agent's allowed tools (default: read-only, CONFIG['analyse_tools']).
     session  -> continue this earlier agent conversation instead of starting a new one.
     info     -> optional dict, filled with what happened: session, answer (the
                 agent's last final answer), attempts, passed, cost_usd, duration_s.

@@ -12,11 +12,13 @@ Run from the repository root:
 
 Code layout (agent/pipeline/):
     config.py        project settings (paths, model, attempts)
-    util.py          call log, prompts, shell, git
+    util.py          call log, prompts (language placeholders filled in), shell
     agent_call.py    calling Claude Code (claude -p), logged
     step.py          agent -> check -> retry with the error (max 3) -> needs_human.md
     graphs.py        cycles, levels, translation units (any language)
-    phases/          one module per subcommand
+    report.py        readable reports in agent/reports/ (committed)
+    phases/          one module per subcommand; build_setup.py is shared by
+                     skeleton and later phases
 The graph tool itself (agent/graph.py, agent/frontends/) was written by hand
 with Claude's help, outside the pipeline, and is verified by
 agent/checks/check_graph.py (no AI).
