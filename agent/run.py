@@ -7,6 +7,8 @@ Run from the repository root:
     python3 agent/run.py analyse --no-agent  static graph only (no AI)
     python3 agent/run.py analyse --fresh     forget earlier agent additions, review all again
     python3 agent/run.py plan                print the order the graph implies (no AI)
+    python3 agent/run.py skeleton            Java stubs of every package -> translated/
+    python3 agent/run.py skeleton --package token   one package only
 
 Code layout (agent/pipeline/):
     config.py        project settings (paths, model, attempts)
@@ -29,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pipeline.phases.analyse import cmd_analyse  # noqa: E402
 from pipeline.phases.plan import cmd_plan  # noqa: E402
+from pipeline.phases.skeleton import cmd_skeleton  # noqa: E402
 from pipeline.util import UsageLimit  # noqa: E402
 
 
@@ -40,9 +43,11 @@ def main() -> int:
     a.add_argument("--no-agent", action="store_true", help="static graph only")
     a.add_argument("--fresh", action="store_true", help="review every package again")
     sub.add_parser("plan", help="print the order the graph implies")
+    s = sub.add_parser("skeleton", help="Java stubs of every package -> translated/")
+    s.add_argument("--package", help="only this package (e.g. token)")
     args = ap.parse_args()
     try:
-        {"analyse": cmd_analyse, "plan": cmd_plan}[args.cmd](args)
+        {"analyse": cmd_analyse, "plan": cmd_plan, "skeleton": cmd_skeleton}[args.cmd](args)
     except UsageLimit as e:
         print(f"\nUsage limit reached; accepted work is saved. Rerun later to continue.\n{e}")
         return 3
