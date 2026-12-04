@@ -26,8 +26,12 @@ suits this project best and add it to `translated/`, so every later step
 7. Write `translated/build.json`, which the pipeline reads to build and test:
 
    ```json
-   {"tool": "<name>", "compile": "<command>", "test": "<command>"}
+   {"tool": "<name>", "compile": "<command>", "test": "<command>",
+    "test_reports": "<glob>"}
    ```
+
+   `test_reports` is a glob, relative to `translated/`, of the JUnit XML files
+   the `test` command writes (enable that output if it is not on by default).
 
    Commands run from inside `translated/` with `sh -c`, for example
    `"./<wrapper> <compile task>"`. `compile` must succeed on a project with

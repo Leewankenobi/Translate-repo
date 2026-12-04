@@ -19,7 +19,15 @@ def extract(original: Path, import_path: str) -> dict:
 - **nodes**: one per package and per top-level declaration, including test
   files. Required keys: `id`, `kind` (`package`, `func`, `method`, `type`,
   `var`, `const`), `package`, `file`, `line`, `end_line`, `loc`, `test`.
-  Optional: `receiver`, `signature`. Ids are `<package>.<Name>` or
+  Optional: `receiver`, `signature`, and for funcs/methods `body_line` /
+  `body_end_line`: the lines that hold the body's statements, without the
+  signature (a one-line function: its line; left out if the body is empty).
+  The pipeline lets the mutator change only these lines (and const/var
+  declarations). `test` must be true for all test code, shared test helpers
+  included; test code is never shown to the mutator. For packages, optional
+  `external_imports`: the import paths from outside the project (standard
+  library and third-party) that the package's non-test files import; the
+  back-translator is told them, so it uses the right libraries. Ids are `<package>.<Name>` or
   `<package>.<Receiver>.<Name>`, `pkg:<package>` for packages, with
   `#<file>:<line>` appended when names clash.
 - **edges**: `from` depends on `to`. Kinds: `imports` (package level),

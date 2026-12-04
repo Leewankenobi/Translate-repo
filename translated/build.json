@@ -1,1 +1,6 @@
-{"tool": "maven", "compile": "./mvnw -B -q compile", "test": "./mvnw -B test"}
+{
+  "tool": "maven",
+  "compile": "./mvnw -B -q compile",
+  "test": "./mvnw -B test",
+  "test_reports": "target/surefire-reports/TEST-*.xml"
+}

@@ -59376,6 +59376,8 @@
   },
   "nodes": [
     {
+      "body_end_line": 59,
+      "body_line": 32,
       "end_line": 60,
       "file": "main.go",
       "id": "..main",
@@ -59397,6 +59399,8 @@
       "test": false
     },
     {
+      "body_end_line": 26,
+      "body_line": 25,
       "end_line": 27,
       "file": "main.go",
       "id": "..multiString.Set",
@@ -59409,6 +59413,8 @@
       "test": false
     },
     {
+      "body_end_line": 22,
+      "body_line": 18,
       "end_line": 23,
       "file": "main.go",
       "id": "..multiString.String",
@@ -59441,6 +59447,8 @@
       "test": false
     },
     {
+      "body_end_line": 703,
+      "body_line": 703,
       "end_line": 704,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.End",
@@ -59453,6 +59461,8 @@
       "test": false
     },
     {
+      "body_end_line": 699,
+      "body_line": 699,
       "end_line": 699,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.Pos",
@@ -59465,6 +59475,8 @@
       "test": false
     },
     {
+      "body_end_line": 717,
+      "body_line": 709,
       "end_line": 718,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.String",
@@ -59477,6 +59489,8 @@
       "test": false
     },
     {
+      "body_end_line": 707,
+      "body_line": 707,
       "end_line": 707,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.TokenLiteral",
@@ -59489,6 +59503,8 @@
       "test": false
     },
     {
+      "body_end_line": 695,
+      "body_line": 695,
       "end_line": 695,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.expressionNode",
@@ -59501,6 +59517,8 @@
       "test": false
     },
     {
+      "body_end_line": 696,
+      "body_line": 696,
       "end_line": 696,
       "file": "ast/ast.go",
       "id": "ast.ArrayLiteral.literalNode",
@@ -59523,6 +59541,8 @@
       "test": false
     },
     {
+      "body_end_line": 255,
+      "body_line": 255,
       "end_line": 255,
       "file": "ast/ast.go",
       "id": "ast.Assignment.End",
@@ -59535,6 +59555,8 @@
       "test": false
     },
     {
+      "body_end_line": 252,
+      "body_line": 252,
       "end_line": 252,
       "file": "ast/ast.go",
       "id": "ast.Assignment.Pos",
@@ -59547,6 +59569,8 @@
       "test": false
     },
     {
+      "body_end_line": 247,
+      "body_line": 243,
       "end_line": 248,
       "file": "ast/ast.go",
       "id": "ast.Assignment.String",
@@ -59559,6 +59583,8 @@
       "test": false
     },
     {
+      "body_end_line": 258,
+      "body_line": 258,
       "end_line": 258,
       "file": "ast/ast.go",
       "id": "ast.Assignment.TokenLiteral",
@@ -59571,6 +59597,8 @@
       "test": false
     },
     {
+      "body_end_line": 249,
+      "body_line": 249,
       "end_line": 249,
       "file": "ast/ast.go",
       "id": "ast.Assignment.expressionNode",
@@ -59593,6 +59621,8 @@
       "test": false
     },
     {
+      "body_end_line": 763,
+      "body_line": 763,
       "end_line": 763,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.End",
@@ -59605,6 +59635,8 @@
       "test": false
     },
     {
+      "body_end_line": 760,
+      "body_line": 760,
       "end_line": 760,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.Pos",
@@ -59617,6 +59649,8 @@
       "test": false
     },
     {
+      "body_end_line": 765,
+      "body_line": 765,
       "end_line": 766,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.String",
@@ -59629,6 +59663,8 @@
       "test": false
     },
     {
+      "body_end_line": 769,
+      "body_line": 769,
       "end_line": 769,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.TokenLiteral",
@@ -59641,6 +59677,8 @@
       "test": false
     },
     {
+      "body_end_line": 756,
+      "body_line": 756,
       "end_line": 756,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.expressionNode",
@@ -59653,6 +59691,8 @@
       "test": false
     },
     {
+      "body_end_line": 757,
+      "body_line": 757,
       "end_line": 757,
       "file": "ast/ast.go",
       "id": "ast.BlockCapture.literalNode",
@@ -59675,6 +59715,8 @@
       "test": false
     },
     {
+      "body_end_line": 954,
+      "body_line": 954,
       "end_line": 954,
       "file": "ast/ast.go",
       "id": "ast.BlockExpression.End",
@@ -59687,6 +59729,8 @@
       "test": false
     },
     {
+      "body_end_line": 951,
+      "body_line": 951,
       "end_line": 951,
       "file": "ast/ast.go",
       "id": "ast.BlockExpression.Pos",
@@ -59699,6 +59743,8 @@
       "test": false
     },
     {
+      "body_end_line": 980,
+      "body_line": 961,
       "end_line": 981,
       "file": "ast/ast.go",
       "id": "ast.BlockExpression.String",
@@ -59711,6 +59757,8 @@
       "test": false
     },
     {
+      "body_end_line": 957,
+      "body_line": 957,
       "end_line": 957,
       "file": "ast/ast.go",
       "id": "ast.BlockExpression.TokenLiteral",
@@ -59723,6 +59771,8 @@
       "test": false
     },
     {
+      "body_end_line": 948,
+      "body_line": 948,
       "end_line": 948,
       "file": "ast/ast.go",
       "id": "ast.BlockExpression.expressionNode",
@@ -59745,6 +59795,8 @@
       "test": false
     },
     {
+      "body_end_line": 152,
+      "body_line": 152,
       "end_line": 152,
       "file": "ast/ast.go",
       "id": "ast.BlockStatement.End",
@@ -59757,6 +59809,8 @@
       "test": false
     },
     {
+      "body_end_line": 149,
+      "body_line": 149,
       "end_line": 149,
       "file": "ast/ast.go",
       "id": "ast.BlockStatement.Pos",
@@ -59769,6 +59823,8 @@
       "test": false
     },
     {
+      "body_end_line": 163,
+      "body_line": 157,
       "end_line": 164,
       "file": "ast/ast.go",
       "id": "ast.BlockStatement.String",
@@ -59781,6 +59837,8 @@
       "test": false
     },
     {
+      "body_end_line": 155,
+      "body_line": 155,
       "end_line": 155,
       "file": "ast/ast.go",
       "id": "ast.BlockStatement.TokenLiteral",
@@ -59793,6 +59851,8 @@
       "test": false
     },
     {
+      "body_end_line": 146,
+      "body_line": 146,
       "end_line": 146,
       "file": "ast/ast.go",
       "id": "ast.BlockStatement.statementNode",
@@ -59815,6 +59875,8 @@
       "test": false
     },
     {
+      "body_end_line": 506,
+      "body_line": 506,
       "end_line": 506,
       "file": "ast/ast.go",
       "id": "ast.Boolean.End",
@@ -59827,6 +59889,8 @@
       "test": false
     },
     {
+      "body_end_line": 503,
+      "body_line": 503,
       "end_line": 503,
       "file": "ast/ast.go",
       "id": "ast.Boolean.Pos",
@@ -59839,6 +59903,8 @@
       "test": false
     },
     {
+      "body_end_line": 510,
+      "body_line": 510,
       "end_line": 510,
       "file": "ast/ast.go",
       "id": "ast.Boolean.String",
@@ -59851,6 +59917,8 @@
       "test": false
     },
     {
+      "body_end_line": 509,
+      "body_line": 509,
       "end_line": 509,
       "file": "ast/ast.go",
       "id": "ast.Boolean.TokenLiteral",
@@ -59863,6 +59931,8 @@
       "test": false
     },
     {
+      "body_end_line": 499,
+      "body_line": 499,
       "end_line": 499,
       "file": "ast/ast.go",
       "id": "ast.Boolean.expressionNode",
@@ -59875,6 +59945,8 @@
       "test": false
     },
     {
+      "body_end_line": 500,
+      "body_line": 500,
       "end_line": 500,
       "file": "ast/ast.go",
       "id": "ast.Boolean.literalNode",
@@ -59897,6 +59969,8 @@
       "test": false
     },
     {
+      "body_end_line": 1028,
+      "body_line": 1028,
       "end_line": 1028,
       "file": "ast/ast.go",
       "id": "ast.ClassExpression.End",
@@ -59909,6 +59983,8 @@
       "test": false
     },
     {
+      "body_end_line": 1025,
+      "body_line": 1025,
       "end_line": 1025,
       "file": "ast/ast.go",
       "id": "ast.ClassExpression.Pos",
@@ -59921,6 +59997,8 @@
       "test": false
     },
     {
+      "body_end_line": 1047,
+      "body_line": 1033,
       "end_line": 1048,
       "file": "ast/ast.go",
       "id": "ast.ClassExpression.String",
@@ -59933,6 +60011,8 @@
       "test": false
     },
     {
+      "body_end_line": 1031,
+      "body_line": 1031,
       "end_line": 1031,
       "file": "ast/ast.go",
       "id": "ast.ClassExpression.TokenLiteral",
@@ -59945,6 +60025,8 @@
       "test": false
     },
     {
+      "body_end_line": 1022,
+      "body_line": 1022,
       "end_line": 1022,
       "file": "ast/ast.go",
       "id": "ast.ClassExpression.expressionNode",
@@ -59967,6 +60049,8 @@
       "test": false
     },
     {
+      "body_end_line": 544,
+      "body_line": 544,
       "end_line": 544,
       "file": "ast/ast.go",
       "id": "ast.Comment.End",
@@ -59979,6 +60063,8 @@
       "test": false
     },
     {
+      "body_end_line": 541,
+      "body_line": 541,
       "end_line": 541,
       "file": "ast/ast.go",
       "id": "ast.Comment.Pos",
@@ -59991,6 +60077,8 @@
       "test": false
     },
     {
+      "body_end_line": 548,
+      "body_line": 548,
       "end_line": 548,
       "file": "ast/ast.go",
       "id": "ast.Comment.String",
@@ -60003,6 +60091,8 @@
       "test": false
     },
     {
+      "body_end_line": 547,
+      "body_line": 547,
       "end_line": 547,
       "file": "ast/ast.go",
       "id": "ast.Comment.TokenLiteral",
@@ -60015,6 +60105,8 @@
       "test": false
     },
     {
+      "body_end_line": 538,
+      "body_line": 538,
       "end_line": 538,
       "file": "ast/ast.go",
       "id": "ast.Comment.literalNode",
@@ -60027,6 +60119,8 @@
       "test": false
     },
     {
+      "body_end_line": 537,
+      "body_line": 537,
       "end_line": 537,
       "file": "ast/ast.go",
       "id": "ast.Comment.statementNode",
@@ -60049,6 +60143,8 @@
       "test": false
     },
     {
+      "body_end_line": 598,
+      "body_line": 595,
       "end_line": 599,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.End",
@@ -60061,6 +60157,8 @@
       "test": false
     },
     {
+      "body_end_line": 580,
+      "body_line": 580,
       "end_line": 581,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.IsNegated",
@@ -60073,6 +60171,8 @@
       "test": false
     },
     {
+      "body_end_line": 590,
+      "body_line": 587,
       "end_line": 591,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.Pos",
@@ -60085,6 +60185,8 @@
       "test": false
     },
     {
+      "body_end_line": 614,
+      "body_line": 604,
       "end_line": 615,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.String",
@@ -60097,6 +60199,8 @@
       "test": false
     },
     {
+      "body_end_line": 602,
+      "body_line": 602,
       "end_line": 602,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.TokenLiteral",
@@ -60109,6 +60213,8 @@
       "test": false
     },
     {
+      "body_end_line": 583,
+      "body_line": 583,
       "end_line": 583,
       "file": "ast/ast.go",
       "id": "ast.ConditionalExpression.expressionNode",
@@ -60121,6 +60227,8 @@
       "test": false
     },
     {
+      "body_end_line": 91,
+      "body_line": 83,
       "end_line": 92,
       "file": "ast/walk.go",
       "id": "ast.Contains",
@@ -60142,6 +60250,8 @@
       "test": false
     },
     {
+      "body_end_line": 914,
+      "body_line": 908,
       "end_line": 915,
       "file": "ast/ast.go",
       "id": "ast.ContextCallExpression.End",
@@ -60154,6 +60264,8 @@
       "test": false
     },
     {
+      "body_end_line": 901,
+      "body_line": 898,
       "end_line": 902,
       "file": "ast/ast.go",
       "id": "ast.ContextCallExpression.Pos",
@@ -60166,6 +60278,8 @@
       "test": false
     },
     {
+      "body_end_line": 937,
+      "body_line": 920,
       "end_line": 938,
       "file": "ast/ast.go",
       "id": "ast.ContextCallExpression.String",
@@ -60178,6 +60292,8 @@
       "test": false
     },
     {
+      "body_end_line": 918,
+      "body_line": 918,
       "end_line": 918,
       "file": "ast/ast.go",
       "id": "ast.ContextCallExpression.TokenLiteral",
@@ -60190,6 +60306,8 @@
       "test": false
     },
     {
+      "body_end_line": 894,
+      "body_line": 894,
       "end_line": 894,
       "file": "ast/ast.go",
       "id": "ast.ContextCallExpression.expressionNode",
@@ -60202,6 +60320,8 @@
       "test": false
     },
     {
+      "body_end_line": 23,
+      "body_line": 9,
       "end_line": 24,
       "file": "ast/equal.go",
       "id": "ast.Equal",
@@ -60223,6 +60343,8 @@
       "test": false
     },
     {
+      "body_end_line": 180,
+      "body_line": 180,
       "end_line": 180,
       "file": "ast/ast.go",
       "id": "ast.ExceptionHandlingBlock.End",
@@ -60235,6 +60357,8 @@
       "test": false
     },
     {
+      "body_end_line": 177,
+      "body_line": 177,
       "end_line": 177,
       "file": "ast/ast.go",
       "id": "ast.ExceptionHandlingBlock.Pos",
@@ -60247,6 +60371,8 @@
       "test": false
     },
     {
+      "body_end_line": 194,
+      "body_line": 185,
       "end_line": 195,
       "file": "ast/ast.go",
       "id": "ast.ExceptionHandlingBlock.String",
@@ -60259,6 +60385,8 @@
       "test": false
     },
     {
+      "body_end_line": 183,
+      "body_line": 183,
       "end_line": 183,
       "file": "ast/ast.go",
       "id": "ast.ExceptionHandlingBlock.TokenLiteral",
@@ -60271,6 +60399,8 @@
       "test": false
     },
     {
+      "body_end_line": 174,
+      "body_line": 174,
       "end_line": 174,
       "file": "ast/ast.go",
       "id": "ast.ExceptionHandlingBlock.expressionNode",
@@ -60303,6 +60433,8 @@
       "test": false
     },
     {
+      "body_end_line": 668,
+      "body_line": 665,
       "end_line": 669,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.End",
@@ -60315,6 +60447,8 @@
       "test": false
     },
     {
+      "body_end_line": 660,
+      "body_line": 657,
       "end_line": 661,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.Pos",
@@ -60327,6 +60461,8 @@
       "test": false
     },
     {
+      "body_end_line": 685,
+      "body_line": 679,
       "end_line": 686,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.String",
@@ -60339,6 +60475,8 @@
       "test": false
     },
     {
+      "body_end_line": 676,
+      "body_line": 673,
       "end_line": 677,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.TokenLiteral",
@@ -60351,6 +60489,8 @@
       "test": false
     },
     {
+      "body_end_line": 652,
+      "body_line": 652,
       "end_line": 652,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.expressionNode",
@@ -60363,6 +60503,8 @@
       "test": false
     },
     {
+      "body_end_line": 653,
+      "body_line": 653,
       "end_line": 653,
       "file": "ast/ast.go",
       "id": "ast.ExpressionList.literalNode",
@@ -60385,6 +60527,8 @@
       "test": false
     },
     {
+      "body_end_line": 133,
+      "body_line": 133,
       "end_line": 133,
       "file": "ast/ast.go",
       "id": "ast.ExpressionStatement.End",
@@ -60397,6 +60541,8 @@
       "test": false
     },
     {
+      "body_end_line": 130,
+      "body_line": 130,
       "end_line": 130,
       "file": "ast/ast.go",
       "id": "ast.ExpressionStatement.Pos",
@@ -60409,6 +60555,8 @@
       "test": false
     },
     {
+      "body_end_line": 125,
+      "body_line": 122,
       "end_line": 126,
       "file": "ast/ast.go",
       "id": "ast.ExpressionStatement.String",
@@ -60421,6 +60569,8 @@
       "test": false
     },
     {
+      "body_end_line": 136,
+      "body_line": 136,
       "end_line": 136,
       "file": "ast/ast.go",
       "id": "ast.ExpressionStatement.TokenLiteral",
@@ -60433,6 +60583,8 @@
       "test": false
     },
     {
+      "body_end_line": 127,
+      "body_line": 127,
       "end_line": 127,
       "file": "ast/ast.go",
       "id": "ast.ExpressionStatement.statementNode",
@@ -60455,6 +60607,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 28,
       "end_line": 29,
       "file": "ast/print.go",
       "id": "ast.Fprint",
@@ -60476,6 +60630,8 @@
       "test": false
     },
     {
+      "body_end_line": 790,
+      "body_line": 790,
       "end_line": 790,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.End",
@@ -60488,6 +60644,8 @@
       "test": false
     },
     {
+      "body_end_line": 787,
+      "body_line": 787,
       "end_line": 787,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.Pos",
@@ -60500,6 +60658,8 @@
       "test": false
     },
     {
+      "body_end_line": 819,
+      "body_line": 795,
       "end_line": 820,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.String",
@@ -60512,6 +60672,8 @@
       "test": false
     },
     {
+      "body_end_line": 793,
+      "body_line": 793,
       "end_line": 793,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.TokenLiteral",
@@ -60524,6 +60686,8 @@
       "test": false
     },
     {
+      "body_end_line": 783,
+      "body_line": 783,
       "end_line": 783,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.expressionNode",
@@ -60536,6 +60700,8 @@
       "test": false
     },
     {
+      "body_end_line": 784,
+      "body_line": 784,
       "end_line": 784,
       "file": "ast/ast.go",
       "id": "ast.FunctionLiteral.literalNode",
@@ -60558,6 +60724,8 @@
       "test": false
     },
     {
+      "body_end_line": 838,
+      "body_line": 835,
       "end_line": 839,
       "file": "ast/ast.go",
       "id": "ast.FunctionParameter.End",
@@ -60570,6 +60738,8 @@
       "test": false
     },
     {
+      "body_end_line": 831,
+      "body_line": 831,
       "end_line": 831,
       "file": "ast/ast.go",
       "id": "ast.FunctionParameter.Pos",
@@ -60582,6 +60752,8 @@
       "test": false
     },
     {
+      "body_end_line": 850,
+      "body_line": 844,
       "end_line": 851,
       "file": "ast/ast.go",
       "id": "ast.FunctionParameter.String",
@@ -60594,6 +60766,8 @@
       "test": false
     },
     {
+      "body_end_line": 842,
+      "body_line": 842,
       "end_line": 842,
       "file": "ast/ast.go",
       "id": "ast.FunctionParameter.TokenLiteral",
@@ -60606,6 +60780,8 @@
       "test": false
     },
     {
+      "body_end_line": 828,
+      "body_line": 828,
       "end_line": 828,
       "file": "ast/ast.go",
       "id": "ast.FunctionParameter.expressionNode",
@@ -60628,6 +60804,8 @@
       "test": false
     },
     {
+      "body_end_line": 424,
+      "body_line": 424,
       "end_line": 424,
       "file": "ast/ast.go",
       "id": "ast.Global.End",
@@ -60640,6 +60818,8 @@
       "test": false
     },
     {
+      "body_end_line": 421,
+      "body_line": 421,
       "end_line": 421,
       "file": "ast/ast.go",
       "id": "ast.Global.Pos",
@@ -60652,6 +60832,8 @@
       "test": false
     },
     {
+      "body_end_line": 417,
+      "body_line": 417,
       "end_line": 417,
       "file": "ast/ast.go",
       "id": "ast.Global.String",
@@ -60664,6 +60846,8 @@
       "test": false
     },
     {
+      "body_end_line": 428,
+      "body_line": 428,
       "end_line": 428,
       "file": "ast/ast.go",
       "id": "ast.Global.TokenLiteral",
@@ -60676,6 +60860,8 @@
       "test": false
     },
     {
+      "body_end_line": 418,
+      "body_line": 418,
       "end_line": 418,
       "file": "ast/ast.go",
       "id": "ast.Global.expressionNode",
@@ -60688,6 +60874,8 @@
       "test": false
     },
     {
+      "body_end_line": 425,
+      "body_line": 425,
       "end_line": 425,
       "file": "ast/ast.go",
       "id": "ast.Global.literalNode",
@@ -60710,6 +60898,8 @@
       "test": false
     },
     {
+      "body_end_line": 734,
+      "body_line": 734,
       "end_line": 734,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.End",
@@ -60722,6 +60912,8 @@
       "test": false
     },
     {
+      "body_end_line": 731,
+      "body_line": 731,
       "end_line": 731,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.Pos",
@@ -60734,6 +60926,8 @@
       "test": false
     },
     {
+      "body_end_line": 747,
+      "body_line": 739,
       "end_line": 748,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.String",
@@ -60746,6 +60940,8 @@
       "test": false
     },
     {
+      "body_end_line": 737,
+      "body_line": 737,
       "end_line": 737,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.TokenLiteral",
@@ -60758,6 +60954,8 @@
       "test": false
     },
     {
+      "body_end_line": 727,
+      "body_line": 727,
       "end_line": 727,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.expressionNode",
@@ -60770,6 +60968,8 @@
       "test": false
     },
     {
+      "body_end_line": 728,
+      "body_line": 728,
       "end_line": 728,
       "file": "ast/ast.go",
       "id": "ast.HashLiteral.literalNode",
@@ -60792,6 +60992,8 @@
       "test": false
     },
     {
+      "body_end_line": 403,
+      "body_line": 403,
       "end_line": 403,
       "file": "ast/ast.go",
       "id": "ast.Identifier.End",
@@ -60804,6 +61006,8 @@
       "test": false
     },
     {
+      "body_end_line": 406,
+      "body_line": 406,
       "end_line": 406,
       "file": "ast/ast.go",
       "id": "ast.Identifier.IsConstant",
@@ -60816,6 +61020,8 @@
       "test": false
     },
     {
+      "body_end_line": 400,
+      "body_line": 400,
       "end_line": 400,
       "file": "ast/ast.go",
       "id": "ast.Identifier.Pos",
@@ -60828,6 +61034,8 @@
       "test": false
     },
     {
+      "body_end_line": 395,
+      "body_line": 395,
       "end_line": 395,
       "file": "ast/ast.go",
       "id": "ast.Identifier.String",
@@ -60840,6 +61048,8 @@
       "test": false
     },
     {
+      "body_end_line": 409,
+      "body_line": 409,
       "end_line": 409,
       "file": "ast/ast.go",
       "id": "ast.Identifier.TokenLiteral",
@@ -60852,6 +61062,8 @@
       "test": false
     },
     {
+      "body_end_line": 396,
+      "body_line": 396,
       "end_line": 396,
       "file": "ast/ast.go",
       "id": "ast.Identifier.expressionNode",
@@ -60864,6 +61076,8 @@
       "test": false
     },
     {
+      "body_end_line": 397,
+      "body_line": 397,
       "end_line": 397,
       "file": "ast/ast.go",
       "id": "ast.Identifier.literalNode",
@@ -60886,6 +61100,8 @@
       "test": false
     },
     {
+      "body_end_line": 867,
+      "body_line": 867,
       "end_line": 867,
       "file": "ast/ast.go",
       "id": "ast.IndexExpression.End",
@@ -60898,6 +61114,8 @@
       "test": false
     },
     {
+      "body_end_line": 864,
+      "body_line": 864,
       "end_line": 864,
       "file": "ast/ast.go",
       "id": "ast.IndexExpression.Pos",
@@ -60910,6 +61128,8 @@
       "test": false
     },
     {
+      "body_end_line": 882,
+      "body_line": 872,
       "end_line": 883,
       "file": "ast/ast.go",
       "id": "ast.IndexExpression.String",
@@ -60922,6 +61142,8 @@
       "test": false
     },
     {
+      "body_end_line": 870,
+      "body_line": 870,
       "end_line": 870,
       "file": "ast/ast.go",
       "id": "ast.IndexExpression.TokenLiteral",
@@ -60934,6 +61156,8 @@
       "test": false
     },
     {
+      "body_end_line": 861,
+      "body_line": 861,
       "end_line": 861,
       "file": "ast/ast.go",
       "id": "ast.IndexExpression.expressionNode",
@@ -60956,6 +61180,8 @@
       "test": false
     },
     {
+      "body_end_line": 1102,
+      "body_line": 1102,
       "end_line": 1102,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.End",
@@ -60968,6 +61194,8 @@
       "test": false
     },
     {
+      "body_end_line": 1093,
+      "body_line": 1093,
       "end_line": 1094,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.IsControlExpression",
@@ -60980,6 +61208,8 @@
       "test": false
     },
     {
+      "body_end_line": 1087,
+      "body_line": 1087,
       "end_line": 1088,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.MustEvaluateRight",
@@ -60992,6 +61222,8 @@
       "test": false
     },
     {
+      "body_end_line": 1099,
+      "body_line": 1099,
       "end_line": 1099,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.Pos",
@@ -61004,6 +61236,8 @@
       "test": false
     },
     {
+      "body_end_line": 1113,
+      "body_line": 1107,
       "end_line": 1114,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.String",
@@ -61016,6 +61250,8 @@
       "test": false
     },
     {
+      "body_end_line": 1105,
+      "body_line": 1105,
       "end_line": 1105,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.TokenLiteral",
@@ -61028,6 +61264,8 @@
       "test": false
     },
     {
+      "body_end_line": 1096,
+      "body_line": 1096,
       "end_line": 1096,
       "file": "ast/ast.go",
       "id": "ast.InfixExpression.expressionNode",
@@ -61040,6 +61278,8 @@
       "test": false
     },
     {
+      "body_end_line": 316,
+      "body_line": 316,
       "end_line": 317,
       "file": "ast/walk.go",
       "id": "ast.Inspect",
@@ -61061,6 +61301,8 @@
       "test": false
     },
     {
+      "body_end_line": 279,
+      "body_line": 279,
       "end_line": 279,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.End",
@@ -61073,6 +61315,8 @@
       "test": false
     },
     {
+      "body_end_line": 276,
+      "body_line": 276,
       "end_line": 276,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.Pos",
@@ -61085,6 +61329,8 @@
       "test": false
     },
     {
+      "body_end_line": 270,
+      "body_line": 267,
       "end_line": 271,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.String",
@@ -61097,6 +61343,8 @@
       "test": false
     },
     {
+      "body_end_line": 282,
+      "body_line": 282,
       "end_line": 282,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.TokenLiteral",
@@ -61109,6 +61357,8 @@
       "test": false
     },
     {
+      "body_end_line": 273,
+      "body_line": 273,
       "end_line": 273,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.expressionNode",
@@ -61121,6 +61371,8 @@
       "test": false
     },
     {
+      "body_end_line": 272,
+      "body_line": 272,
       "end_line": 272,
       "file": "ast/ast.go",
       "id": "ast.InstanceVariable.literalNode",
@@ -61143,6 +61395,8 @@
       "test": false
     },
     {
+      "body_end_line": 469,
+      "body_line": 469,
       "end_line": 469,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.End",
@@ -61155,6 +61409,8 @@
       "test": false
     },
     {
+      "body_end_line": 466,
+      "body_line": 466,
       "end_line": 466,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.Pos",
@@ -61167,6 +61423,8 @@
       "test": false
     },
     {
+      "body_end_line": 473,
+      "body_line": 473,
       "end_line": 473,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.String",
@@ -61179,6 +61437,8 @@
       "test": false
     },
     {
+      "body_end_line": 472,
+      "body_line": 472,
       "end_line": 472,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.TokenLiteral",
@@ -61191,6 +61451,8 @@
       "test": false
     },
     {
+      "body_end_line": 462,
+      "body_line": 462,
       "end_line": 462,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.expressionNode",
@@ -61203,6 +61465,8 @@
       "test": false
     },
     {
+      "body_end_line": 463,
+      "body_line": 463,
       "end_line": 463,
       "file": "ast/ast.go",
       "id": "ast.IntegerLiteral.literalNode",
@@ -61215,6 +61479,8 @@
       "test": false
     },
     {
+      "body_end_line": 51,
+      "body_line": 50,
       "end_line": 52,
       "file": "ast/ast.go",
       "id": "ast.IsLiteral",
@@ -61236,6 +61502,8 @@
       "test": false
     },
     {
+      "body_end_line": 384,
+      "body_line": 384,
       "end_line": 384,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.End",
@@ -61248,6 +61516,8 @@
       "test": false
     },
     {
+      "body_end_line": 381,
+      "body_line": 381,
       "end_line": 381,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.Pos",
@@ -61260,6 +61530,8 @@
       "test": false
     },
     {
+      "body_end_line": 376,
+      "body_line": 376,
       "end_line": 376,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.String",
@@ -61272,6 +61544,8 @@
       "test": false
     },
     {
+      "body_end_line": 387,
+      "body_line": 387,
       "end_line": 387,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.TokenLiteral",
@@ -61284,6 +61558,8 @@
       "test": false
     },
     {
+      "body_end_line": 377,
+      "body_line": 377,
       "end_line": 377,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.expressionNode",
@@ -61296,6 +61572,8 @@
       "test": false
     },
     {
+      "body_end_line": 378,
+      "body_line": 378,
       "end_line": 378,
       "file": "ast/ast.go",
       "id": "ast.Keyword__FILE__.literalNode",
@@ -61318,6 +61596,8 @@
       "test": false
     },
     {
+      "body_end_line": 634,
+      "body_line": 634,
       "end_line": 635,
       "file": "ast/ast.go",
       "id": "ast.LoopExpression.End",
@@ -61330,6 +61610,8 @@
       "test": false
     },
     {
+      "body_end_line": 629,
+      "body_line": 629,
       "end_line": 630,
       "file": "ast/ast.go",
       "id": "ast.LoopExpression.Pos",
@@ -61342,6 +61624,8 @@
       "test": false
     },
     {
+      "body_end_line": 646,
+      "body_line": 640,
       "end_line": 647,
       "file": "ast/ast.go",
       "id": "ast.LoopExpression.String",
@@ -61354,6 +61638,8 @@
       "test": false
     },
     {
+      "body_end_line": 638,
+      "body_line": 638,
       "end_line": 638,
       "file": "ast/ast.go",
       "id": "ast.LoopExpression.TokenLiteral",
@@ -61366,6 +61652,8 @@
       "test": false
     },
     {
+      "body_end_line": 625,
+      "body_line": 625,
       "end_line": 625,
       "file": "ast/ast.go",
       "id": "ast.LoopExpression.expressionNode",
@@ -61388,6 +61676,8 @@
       "test": false
     },
     {
+      "body_end_line": 997,
+      "body_line": 997,
       "end_line": 997,
       "file": "ast/ast.go",
       "id": "ast.ModuleExpression.End",
@@ -61400,6 +61690,8 @@
       "test": false
     },
     {
+      "body_end_line": 994,
+      "body_line": 994,
       "end_line": 994,
       "file": "ast/ast.go",
       "id": "ast.ModuleExpression.Pos",
@@ -61412,6 +61704,8 @@
       "test": false
     },
     {
+      "body_end_line": 1010,
+      "body_line": 1002,
       "end_line": 1011,
       "file": "ast/ast.go",
       "id": "ast.ModuleExpression.String",
@@ -61424,6 +61718,8 @@
       "test": false
     },
     {
+      "body_end_line": 1000,
+      "body_line": 1000,
       "end_line": 1000,
       "file": "ast/ast.go",
       "id": "ast.ModuleExpression.TokenLiteral",
@@ -61436,6 +61732,8 @@
       "test": false
     },
     {
+      "body_end_line": 991,
+      "body_line": 991,
       "end_line": 991,
       "file": "ast/ast.go",
       "id": "ast.ModuleExpression.expressionNode",
@@ -61458,6 +61756,8 @@
       "test": false
     },
     {
+      "body_end_line": 311,
+      "body_line": 311,
       "end_line": 311,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.End",
@@ -61470,6 +61770,8 @@
       "test": false
     },
     {
+      "body_end_line": 308,
+      "body_line": 308,
       "end_line": 308,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.Pos",
@@ -61482,6 +61784,8 @@
       "test": false
     },
     {
+      "body_end_line": 303,
+      "body_line": 291,
       "end_line": 304,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.String",
@@ -61494,6 +61798,8 @@
       "test": false
     },
     {
+      "body_end_line": 315,
+      "body_line": 315,
       "end_line": 315,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.TokenLiteral",
@@ -61506,6 +61812,8 @@
       "test": false
     },
     {
+      "body_end_line": 312,
+      "body_line": 312,
       "end_line": 312,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.expressionNode",
@@ -61518,6 +61826,8 @@
       "test": false
     },
     {
+      "body_end_line": 305,
+      "body_line": 305,
       "end_line": 305,
       "file": "ast/ast.go",
       "id": "ast.MultiAssignment.literalNode",
@@ -61540,6 +61850,8 @@
       "test": false
     },
     {
+      "body_end_line": 487,
+      "body_line": 487,
       "end_line": 487,
       "file": "ast/ast.go",
       "id": "ast.Nil.End",
@@ -61552,6 +61864,8 @@
       "test": false
     },
     {
+      "body_end_line": 484,
+      "body_line": 484,
       "end_line": 484,
       "file": "ast/ast.go",
       "id": "ast.Nil.Pos",
@@ -61564,6 +61878,8 @@
       "test": false
     },
     {
+      "body_end_line": 491,
+      "body_line": 491,
       "end_line": 491,
       "file": "ast/ast.go",
       "id": "ast.Nil.String",
@@ -61576,6 +61892,8 @@
       "test": false
     },
     {
+      "body_end_line": 490,
+      "body_line": 490,
       "end_line": 490,
       "file": "ast/ast.go",
       "id": "ast.Nil.TokenLiteral",
@@ -61588,6 +61906,8 @@
       "test": false
     },
     {
+      "body_end_line": 480,
+      "body_line": 480,
       "end_line": 480,
       "file": "ast/ast.go",
       "id": "ast.Nil.expressionNode",
@@ -61600,6 +61920,8 @@
       "test": false
     },
     {
+      "body_end_line": 481,
+      "body_line": 481,
       "end_line": 481,
       "file": "ast/ast.go",
       "id": "ast.Nil.literalNode",
@@ -61622,6 +61944,8 @@
       "test": false
     },
     {
+      "body_end_line": 19,
+      "body_line": 15,
       "end_line": 20,
       "file": "ast/print.go",
       "id": "ast.NotNilFilter",
@@ -61633,6 +61957,8 @@
       "test": false
     },
     {
+      "body_end_line": 46,
+      "body_line": 28,
       "end_line": 47,
       "file": "ast/walk.go",
       "id": "ast.Parent",
@@ -61644,6 +61970,8 @@
       "test": false
     },
     {
+      "body_end_line": 67,
+      "body_line": 53,
       "end_line": 68,
       "file": "ast/walk.go",
       "id": "ast.Path",
@@ -61665,6 +61993,8 @@
       "test": false
     },
     {
+      "body_end_line": 1063,
+      "body_line": 1063,
       "end_line": 1063,
       "file": "ast/ast.go",
       "id": "ast.PrefixExpression.End",
@@ -61677,6 +62007,8 @@
       "test": false
     },
     {
+      "body_end_line": 1060,
+      "body_line": 1060,
       "end_line": 1060,
       "file": "ast/ast.go",
       "id": "ast.PrefixExpression.Pos",
@@ -61689,6 +62021,8 @@
       "test": false
     },
     {
+      "body_end_line": 1073,
+      "body_line": 1068,
       "end_line": 1074,
       "file": "ast/ast.go",
       "id": "ast.PrefixExpression.String",
@@ -61701,6 +62035,8 @@
       "test": false
     },
     {
+      "body_end_line": 1066,
+      "body_line": 1066,
       "end_line": 1066,
       "file": "ast/ast.go",
       "id": "ast.PrefixExpression.TokenLiteral",
@@ -61713,6 +62049,8 @@
       "test": false
     },
     {
+      "body_end_line": 1057,
+      "body_line": 1057,
       "end_line": 1057,
       "file": "ast/ast.go",
       "id": "ast.PrefixExpression.expressionNode",
@@ -61725,6 +62063,8 @@
       "test": false
     },
     {
+      "body_end_line": 34,
+      "body_line": 34,
       "end_line": 35,
       "file": "ast/print.go",
       "id": "ast.Print",
@@ -61746,6 +62086,8 @@
       "test": false
     },
     {
+      "body_end_line": 69,
+      "body_line": 66,
       "end_line": 70,
       "file": "ast/ast.go",
       "id": "ast.Program.End",
@@ -61758,6 +62100,8 @@
       "test": false
     },
     {
+      "body_end_line": 62,
+      "body_line": 62,
       "end_line": 62,
       "file": "ast/ast.go",
       "id": "ast.Program.Pos",
@@ -61770,6 +62114,8 @@
       "test": false
     },
     {
+      "body_end_line": 78,
+      "body_line": 72,
       "end_line": 79,
       "file": "ast/ast.go",
       "id": "ast.Program.String",
@@ -61782,6 +62128,8 @@
       "test": false
     },
     {
+      "body_end_line": 87,
+      "body_line": 84,
       "end_line": 88,
       "file": "ast/ast.go",
       "id": "ast.Program.TokenLiteral",
@@ -61804,6 +62152,8 @@
       "test": false
     },
     {
+      "body_end_line": 211,
+      "body_line": 211,
       "end_line": 211,
       "file": "ast/ast.go",
       "id": "ast.RescueBlock.End",
@@ -61816,6 +62166,8 @@
       "test": false
     },
     {
+      "body_end_line": 208,
+      "body_line": 208,
       "end_line": 208,
       "file": "ast/ast.go",
       "id": "ast.RescueBlock.Pos",
@@ -61828,6 +62180,8 @@
       "test": false
     },
     {
+      "body_end_line": 232,
+      "body_line": 216,
       "end_line": 233,
       "file": "ast/ast.go",
       "id": "ast.RescueBlock.String",
@@ -61840,6 +62194,8 @@
       "test": false
     },
     {
+      "body_end_line": 214,
+      "body_line": 214,
       "end_line": 214,
       "file": "ast/ast.go",
       "id": "ast.RescueBlock.TokenLiteral",
@@ -61852,6 +62208,8 @@
       "test": false
     },
     {
+      "body_end_line": 205,
+      "body_line": 205,
       "end_line": 205,
       "file": "ast/ast.go",
       "id": "ast.RescueBlock.expressionNode",
@@ -61874,6 +62232,8 @@
       "test": false
     },
     {
+      "body_end_line": 113,
+      "body_line": 113,
       "end_line": 113,
       "file": "ast/ast.go",
       "id": "ast.ReturnStatement.End",
@@ -61886,6 +62246,8 @@
       "test": false
     },
     {
+      "body_end_line": 110,
+      "body_line": 110,
       "end_line": 110,
       "file": "ast/ast.go",
       "id": "ast.ReturnStatement.Pos",
@@ -61898,6 +62260,8 @@
       "test": false
     },
     {
+      "body_end_line": 102,
+      "body_line": 97,
       "end_line": 103,
       "file": "ast/ast.go",
       "id": "ast.ReturnStatement.String",
@@ -61910,6 +62274,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 107,
       "end_line": 107,
       "file": "ast/ast.go",
       "id": "ast.ReturnStatement.TokenLiteral",
@@ -61922,6 +62288,8 @@
       "test": false
     },
     {
+      "body_end_line": 104,
+      "body_line": 104,
       "end_line": 104,
       "file": "ast/ast.go",
       "id": "ast.ReturnStatement.statementNode",
@@ -61944,6 +62312,8 @@
       "test": false
     },
     {
+      "body_end_line": 451,
+      "body_line": 451,
       "end_line": 451,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.End",
@@ -61956,6 +62326,8 @@
       "test": false
     },
     {
+      "body_end_line": 448,
+      "body_line": 448,
       "end_line": 448,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.Pos",
@@ -61968,6 +62340,8 @@
       "test": false
     },
     {
+      "body_end_line": 442,
+      "body_line": 438,
       "end_line": 443,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.String",
@@ -61980,6 +62354,8 @@
       "test": false
     },
     {
+      "body_end_line": 454,
+      "body_line": 454,
       "end_line": 454,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.TokenLiteral",
@@ -61992,6 +62368,8 @@
       "test": false
     },
     {
+      "body_end_line": 444,
+      "body_line": 444,
       "end_line": 444,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.expressionNode",
@@ -62004,6 +62382,8 @@
       "test": false
     },
     {
+      "body_end_line": 445,
+      "body_line": 445,
       "end_line": 445,
       "file": "ast/ast.go",
       "id": "ast.ScopedIdentifier.literalNode",
@@ -62026,6 +62406,8 @@
       "test": false
     },
     {
+      "body_end_line": 330,
+      "body_line": 330,
       "end_line": 330,
       "file": "ast/ast.go",
       "id": "ast.Self.End",
@@ -62038,6 +62420,8 @@
       "test": false
     },
     {
+      "body_end_line": 327,
+      "body_line": 327,
       "end_line": 327,
       "file": "ast/ast.go",
       "id": "ast.Self.Pos",
@@ -62050,6 +62434,8 @@
       "test": false
     },
     {
+      "body_end_line": 322,
+      "body_line": 322,
       "end_line": 322,
       "file": "ast/ast.go",
       "id": "ast.Self.String",
@@ -62062,6 +62448,8 @@
       "test": false
     },
     {
+      "body_end_line": 333,
+      "body_line": 333,
       "end_line": 333,
       "file": "ast/ast.go",
       "id": "ast.Self.TokenLiteral",
@@ -62074,6 +62462,8 @@
       "test": false
     },
     {
+      "body_end_line": 323,
+      "body_line": 323,
       "end_line": 323,
       "file": "ast/ast.go",
       "id": "ast.Self.expressionNode",
@@ -62086,6 +62476,8 @@
       "test": false
     },
     {
+      "body_end_line": 324,
+      "body_line": 324,
       "end_line": 324,
       "file": "ast/ast.go",
       "id": "ast.Self.literalNode",
@@ -62118,6 +62510,8 @@
       "test": false
     },
     {
+      "body_end_line": 525,
+      "body_line": 525,
       "end_line": 525,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.End",
@@ -62130,6 +62524,8 @@
       "test": false
     },
     {
+      "body_end_line": 522,
+      "body_line": 522,
       "end_line": 522,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.Pos",
@@ -62142,6 +62538,8 @@
       "test": false
     },
     {
+      "body_end_line": 529,
+      "body_line": 529,
       "end_line": 529,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.String",
@@ -62154,6 +62552,8 @@
       "test": false
     },
     {
+      "body_end_line": 528,
+      "body_line": 528,
       "end_line": 528,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.TokenLiteral",
@@ -62166,6 +62566,8 @@
       "test": false
     },
     {
+      "body_end_line": 518,
+      "body_line": 518,
       "end_line": 518,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.expressionNode",
@@ -62178,6 +62580,8 @@
       "test": false
     },
     {
+      "body_end_line": 519,
+      "body_line": 519,
       "end_line": 519,
       "file": "ast/ast.go",
       "id": "ast.StringLiteral.literalNode",
@@ -62200,6 +62604,8 @@
       "test": false
     },
     {
+      "body_end_line": 563,
+      "body_line": 563,
       "end_line": 563,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.End",
@@ -62212,6 +62618,8 @@
       "test": false
     },
     {
+      "body_end_line": 560,
+      "body_line": 560,
       "end_line": 560,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.Pos",
@@ -62224,6 +62632,8 @@
       "test": false
     },
     {
+      "body_end_line": 567,
+      "body_line": 567,
       "end_line": 567,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.String",
@@ -62236,6 +62646,8 @@
       "test": false
     },
     {
+      "body_end_line": 566,
+      "body_line": 566,
       "end_line": 566,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.TokenLiteral",
@@ -62248,6 +62660,8 @@
       "test": false
     },
     {
+      "body_end_line": 556,
+      "body_line": 556,
       "end_line": 556,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.expressionNode",
@@ -62260,6 +62674,8 @@
       "test": false
     },
     {
+      "body_end_line": 557,
+      "body_line": 557,
       "end_line": 557,
       "file": "ast/ast.go",
       "id": "ast.SymbolLiteral.literalNode",
@@ -62272,6 +62688,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 10,
       "end_line": 29,
       "file": "ast/ast_test.go",
       "id": "ast.TestString",
@@ -62283,6 +62701,8 @@
       "test": true
     },
     {
+      "body_end_line": 219,
+      "body_line": 178,
       "end_line": 220,
       "file": "ast/walk_test.go",
       "id": "ast.Test_Contains",
@@ -62294,6 +62714,8 @@
       "test": true
     },
     {
+      "body_end_line": 151,
+      "body_line": 10,
       "end_line": 152,
       "file": "ast/equal_test.go",
       "id": "ast.Test_Equal",
@@ -62305,6 +62727,8 @@
       "test": true
     },
     {
+      "body_end_line": 74,
+      "body_line": 10,
       "end_line": 75,
       "file": "ast/walk_test.go",
       "id": "ast.Test_Parent",
@@ -62316,6 +62740,8 @@
       "test": true
     },
     {
+      "body_end_line": 132,
+      "body_line": 78,
       "end_line": 133,
       "file": "ast/walk_test.go",
       "id": "ast.Test_Path",
@@ -62327,6 +62753,8 @@
       "test": true
     },
     {
+      "body_end_line": 174,
+      "body_line": 136,
       "end_line": 175,
       "file": "ast/walk_test.go",
       "id": "ast.Test_treeToList",
@@ -62358,6 +62786,8 @@
       "test": false
     },
     {
+      "body_end_line": 22,
+      "body_line": 22,
       "end_line": 23,
       "file": "ast/walk.go",
       "id": "ast.VisitorFunc.Visit",
@@ -62370,6 +62800,8 @@
       "test": false
     },
     {
+      "body_end_line": 298,
+      "body_line": 143,
       "end_line": 299,
       "file": "ast/walk.go",
       "id": "ast.Walk",
@@ -62381,6 +62813,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 97,
       "end_line": 108,
       "file": "ast/walk.go",
       "id": "ast.WalkEmit",
@@ -62402,6 +62836,8 @@
       "test": false
     },
     {
+      "body_end_line": 364,
+      "body_line": 361,
       "end_line": 365,
       "file": "ast/ast.go",
       "id": "ast.YieldExpression.End",
@@ -62414,6 +62850,8 @@
       "test": false
     },
     {
+      "body_end_line": 357,
+      "body_line": 357,
       "end_line": 357,
       "file": "ast/ast.go",
       "id": "ast.YieldExpression.Pos",
@@ -62426,6 +62864,8 @@
       "test": false
     },
     {
+      "body_end_line": 352,
+      "body_line": 342,
       "end_line": 353,
       "file": "ast/ast.go",
       "id": "ast.YieldExpression.String",
@@ -62438,6 +62878,8 @@
       "test": false
     },
     {
+      "body_end_line": 368,
+      "body_line": 368,
       "end_line": 368,
       "file": "ast/ast.go",
       "id": "ast.YieldExpression.TokenLiteral",
@@ -62450,6 +62892,8 @@
       "test": false
     },
     {
+      "body_end_line": 354,
+      "body_line": 354,
       "end_line": 354,
       "file": "ast/ast.go",
       "id": "ast.YieldExpression.expressionNode",
@@ -62462,6 +62906,8 @@
       "test": false
     },
     {
+      "body_end_line": 71,
+      "body_line": 51,
       "end_line": 72,
       "file": "ast/equal.go",
       "id": "ast.compare",
@@ -62473,6 +62919,8 @@
       "test": false
     },
     {
+      "body_end_line": 47,
+      "body_line": 27,
       "end_line": 48,
       "file": "ast/equal.go",
       "id": "ast.compareTrees",
@@ -62484,6 +62932,8 @@
       "test": false
     },
     {
+      "body_end_line": 1123,
+      "body_line": 1117,
       "end_line": 1124,
       "file": "ast/ast.go",
       "id": "ast.encloseInParensIfNeeded",
@@ -62505,6 +62955,8 @@
       "test": false
     },
     {
+      "body_end_line": 307,
+      "body_line": 304,
       "end_line": 308,
       "file": "ast/walk.go",
       "id": "ast.inspector.Visit",
@@ -62527,6 +62979,8 @@
       "test": false
     },
     {
+      "body_end_line": 77,
+      "body_line": 71,
       "end_line": 78,
       "file": "ast/walk.go",
       "id": "ast.treeToLinkedList",
@@ -62538,6 +62992,8 @@
       "test": false
     },
     {
+      "body_end_line": 127,
+      "body_line": 125,
       "end_line": 128,
       "file": "ast/walk.go",
       "id": "ast.walkExprList",
@@ -62549,6 +63005,8 @@
       "test": false
     },
     {
+      "body_end_line": 121,
+      "body_line": 119,
       "end_line": 122,
       "file": "ast/walk.go",
       "id": "ast.walkIdentifierList",
@@ -62560,6 +63018,8 @@
       "test": false
     },
     {
+      "body_end_line": 115,
+      "body_line": 113,
       "end_line": 116,
       "file": "ast/walk.go",
       "id": "ast.walkParameterList",
@@ -62571,6 +63031,8 @@
       "test": false
     },
     {
+      "body_end_line": 133,
+      "body_line": 131,
       "end_line": 134,
       "file": "ast/walk.go",
       "id": "ast.walkStmtList",
@@ -62582,6 +63044,8 @@
       "test": false
     },
     {
+      "body_end_line": 65,
+      "body_line": 65,
       "end_line": 65,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.discardPrompt",
@@ -62603,6 +63067,8 @@
       "test": false
     },
     {
+      "body_end_line": 76,
+      "body_line": 72,
       "end_line": 77,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.ignoreInterrupt.Readline",
@@ -62615,6 +63081,8 @@
       "test": false
     },
     {
+      "body_end_line": 24,
+      "body_line": 20,
       "end_line": 25,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.main",
@@ -62656,6 +63124,8 @@
       "test": false
     },
     {
+      "body_end_line": 89,
+      "body_line": 88,
       "end_line": 90,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.rawMode.enter",
@@ -62668,6 +63138,8 @@
       "test": false
     },
     {
+      "body_end_line": 98,
+      "body_line": 94,
       "end_line": 99,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.rawMode.exit",
@@ -62680,6 +63152,8 @@
       "test": false
     },
     {
+      "body_end_line": 62,
+      "body_line": 29,
       "end_line": 63,
       "file": "cmd/girb/main.go",
       "id": "cmd/girb.startRepl",
@@ -62691,6 +63165,8 @@
       "test": false
     },
     {
+      "body_end_line": 428,
+      "body_line": 43,
       "end_line": 429,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.Eval",
@@ -62702,6 +63178,8 @@
       "test": false
     },
     {
+      "body_end_line": 717,
+      "body_line": 714,
       "end_line": 718,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.IsError",
@@ -62713,6 +63191,8 @@
       "test": false
     },
     {
+      "body_end_line": 1437,
+      "body_line": 1370,
       "end_line": 1438,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestArrayIndexExpressions",
@@ -62724,6 +63204,8 @@
       "test": true
     },
     {
+      "body_end_line": 1366,
+      "body_line": 1350,
       "end_line": 1367,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestArrayLiterals",
@@ -62735,6 +63217,8 @@
       "test": true
     },
     {
+      "body_end_line": 697,
+      "body_line": 528,
       "end_line": 698,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestAssignment",
@@ -62746,6 +63230,8 @@
       "test": true
     },
     {
+      "body_end_line": 108,
+      "body_line": 92,
       "end_line": 109,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestBangOperator",
@@ -62757,6 +63243,8 @@
       "test": true
     },
     {
+      "body_end_line": 1052,
+      "body_line": 960,
       "end_line": 1053,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestClassObject",
@@ -62768,6 +63256,8 @@
       "test": true
     },
     {
+      "body_end_line": 141,
+      "body_line": 112,
       "end_line": 142,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestConditionalExpression",
@@ -62779,6 +63269,8 @@
       "test": true
     },
     {
+      "body_end_line": 259,
+      "body_line": 169,
       "end_line": 260,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestErrorHandling",
@@ -62790,6 +63282,8 @@
       "test": true
     },
     {
+      "body_end_line": 88,
+      "body_line": 55,
       "end_line": 89,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestEvalBooleanExpression",
@@ -62801,6 +63295,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 15,
       "end_line": 22,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestEvalComment",
@@ -62812,6 +63308,8 @@
       "test": true
     },
     {
+      "body_end_line": 51,
+      "body_line": 25,
       "end_line": 52,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestEvalIntegerExpression",
@@ -62823,6 +63321,8 @@
       "test": true
     },
     {
+      "body_end_line": 387,
+      "body_line": 270,
       "end_line": 388,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestExceptionHandlingBlock",
@@ -62834,6 +63334,8 @@
       "test": true
     },
     {
+      "body_end_line": 1275,
+      "body_line": 1255,
       "end_line": 1276,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestFunctionApplication",
@@ -62845,6 +63347,8 @@
       "test": true
     },
     {
+      "body_end_line": 1251,
+      "body_line": 1056,
       "end_line": 1252,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestFunctionObject",
@@ -62856,6 +63360,8 @@
       "test": true
     },
     {
+      "body_end_line": 804,
+      "body_line": 766,
       "end_line": 805,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestGlobalAssignmentExpression",
@@ -62867,6 +63373,8 @@
       "test": true
     },
     {
+      "body_end_line": 1290,
+      "body_line": 1279,
       "end_line": 1291,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestGlobalLiteral",
@@ -62878,6 +63386,8 @@
       "test": true
     },
     {
+      "body_end_line": 1564,
+      "body_line": 1497,
       "end_line": 1565,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestHashIndexExpressions",
@@ -62889,6 +63399,8 @@
       "test": true
     },
     {
+      "body_end_line": 1493,
+      "body_line": 1465,
       "end_line": 1494,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestHashLiteral",
@@ -62900,6 +63412,8 @@
       "test": true
     },
     {
+      "body_end_line": 524,
+      "body_line": 499,
       "end_line": 525,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestInstanceVariable",
@@ -62911,6 +63425,8 @@
       "test": true
     },
     {
+      "body_end_line": 1587,
+      "body_line": 1568,
       "end_line": 1588,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestKeyword__File__",
@@ -62922,6 +63438,8 @@
       "test": true
     },
     {
+      "body_end_line": 1346,
+      "body_line": 1339,
       "end_line": 1347,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestMethodCalls",
@@ -62933,6 +63451,8 @@
       "test": true
     },
     {
+      "body_end_line": 956,
+      "body_line": 808,
       "end_line": 957,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestModuleObject",
@@ -62944,6 +63464,8 @@
       "test": true
     },
     {
+      "body_end_line": 762,
+      "body_line": 701,
       "end_line": 763,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestMultiAssignment",
@@ -62955,6 +63477,8 @@
       "test": true
     },
     {
+      "body_end_line": 1444,
+      "body_line": 1441,
       "end_line": 1445,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestNilExpression",
@@ -62966,6 +63490,8 @@
       "test": true
     },
     {
+      "body_end_line": 165,
+      "body_line": 145,
       "end_line": 166,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestReturnStatements",
@@ -62977,6 +63503,8 @@
       "test": true
     },
     {
+      "body_end_line": 495,
+      "body_line": 391,
       "end_line": 496,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestScopedIdentifierExpression",
@@ -62988,6 +63516,8 @@
       "test": true
     },
     {
+      "body_end_line": 1461,
+      "body_line": 1448,
       "end_line": 1462,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestSelfExpression",
@@ -62999,6 +63529,8 @@
       "test": true
     },
     {
+      "body_end_line": 1320,
+      "body_line": 1309,
       "end_line": 1321,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestStringConcatenation",
@@ -63010,6 +63542,8 @@
       "test": true
     },
     {
+      "body_end_line": 1305,
+      "body_line": 1294,
       "end_line": 1306,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestStringLiteral",
@@ -63021,6 +63555,8 @@
       "test": true
     },
     {
+      "body_end_line": 1335,
+      "body_line": 1324,
       "end_line": 1336,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.TestSymbolLiteral",
@@ -63042,6 +63578,8 @@
       "test": false
     },
     {
+      "body_end_line": 53,
+      "body_line": 49,
       "end_line": 54,
       "file": "evaluator/runtime.go",
       "id": "evaluator._runtime.String",
@@ -63054,6 +63592,8 @@
       "test": false
     },
     {
+      "body_end_line": 33,
+      "body_line": 27,
       "end_line": 34,
       "file": "evaluator/runtime.go",
       "id": "evaluator._runtime.addFile",
@@ -63066,6 +63606,8 @@
       "test": false
     },
     {
+      "body_end_line": 45,
+      "body_line": 44,
       "end_line": 46,
       "file": "evaluator/runtime.go",
       "id": "evaluator._runtime.popFromStack",
@@ -63078,6 +63620,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 37,
       "end_line": 41,
       "file": "evaluator/runtime.go",
       "id": "evaluator._runtime.pushToStack",
@@ -63100,6 +63644,8 @@
       "test": false
     },
     {
+      "body_end_line": 18,
+      "body_line": 18,
       "end_line": 19,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.callContext.Eval",
@@ -63112,6 +63658,8 @@
       "test": false
     },
     {
+      "body_end_line": 1631,
+      "body_line": 1627,
       "end_line": 1632,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.checkError",
@@ -63123,6 +63671,8 @@
       "test": true
     },
     {
+      "body_end_line": 575,
+      "body_line": 559,
       "end_line": 576,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalArrayIndexExpression",
@@ -63134,6 +63684,8 @@
       "test": false
     },
     {
+      "body_end_line": 487,
+      "body_line": 478,
       "end_line": 488,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalBangOperatorExpression",
@@ -63145,6 +63697,8 @@
       "test": false
     },
     {
+      "body_end_line": 605,
+      "body_line": 587,
       "end_line": 606,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalBlockStatement",
@@ -63156,6 +63710,8 @@
       "test": false
     },
     {
+      "body_end_line": 514,
+      "body_line": 500,
       "end_line": 515,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalConditionalExpression",
@@ -63167,6 +63723,8 @@
       "test": false
     },
     {
+      "body_end_line": 463,
+      "body_line": 454,
       "end_line": 464,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalExpressions",
@@ -63178,6 +63736,8 @@
       "test": false
     },
     {
+      "body_end_line": 583,
+      "body_line": 579,
       "end_line": 584,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalHashIndexExpression",
@@ -63189,6 +63749,8 @@
       "test": false
     },
     {
+      "body_end_line": 630,
+      "body_line": 609,
       "end_line": 631,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalIdentifier",
@@ -63200,6 +63762,8 @@
       "test": false
     },
     {
+      "body_end_line": 555,
+      "body_line": 548,
       "end_line": 556,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalIndexExpression",
@@ -63211,6 +63775,8 @@
       "test": false
     },
     {
+      "body_end_line": 544,
+      "body_line": 518,
       "end_line": 545,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalIndexExpressionAssignment",
@@ -63222,6 +63788,8 @@
       "test": false
     },
     {
+      "body_end_line": 496,
+      "body_line": 491,
       "end_line": 497,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalMinusPrefixOperatorExpression",
@@ -63233,6 +63801,8 @@
       "test": false
     },
     {
+      "body_end_line": 474,
+      "body_line": 467,
       "end_line": 475,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalPrefixExpression",
@@ -63244,6 +63814,8 @@
       "test": false
     },
     {
+      "body_end_line": 450,
+      "body_line": 432,
       "end_line": 451,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.evalProgram",
@@ -63265,6 +63837,8 @@
       "test": false
     },
     {
+      "body_end_line": 73,
+      "body_line": 71,
       "end_line": 74,
       "file": "evaluator/runtime.go",
       "id": "evaluator.executionContext.String",
@@ -63277,6 +63851,8 @@
       "test": false
     },
     {
+      "body_end_line": 67,
+      "body_line": 62,
       "end_line": 68,
       "file": "evaluator/runtime.go",
       "id": "evaluator.executionContext.addStackFrame",
@@ -63289,6 +63865,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 34,
       "end_line": 39,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.expandToArrayIfNeeded",
@@ -63310,6 +63888,8 @@
       "test": false
     },
     {
+      "body_end_line": 82,
+      "body_line": 82,
       "end_line": 83,
       "file": "evaluator/runtime.go",
       "id": "evaluator.frame.String",
@@ -63322,6 +63902,8 @@
       "test": false
     },
     {
+      "body_end_line": 695,
+      "body_line": 683,
       "end_line": 696,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.getAncestors",
@@ -63333,6 +63915,8 @@
       "test": false
     },
     {
+      "body_end_line": 679,
+      "body_line": 641,
       "end_line": 680,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.handleException",
@@ -63344,6 +63928,8 @@
       "test": false
     },
     {
+      "body_end_line": 708,
+      "body_line": 699,
       "end_line": 709,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.isTruthy",
@@ -63355,6 +63941,8 @@
       "test": false
     },
     {
+      "body_end_line": 266,
+      "body_line": 263,
       "end_line": 267,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.mustGet",
@@ -63366,6 +63954,8 @@
       "test": true
     },
     {
+      "body_end_line": 724,
+      "body_line": 721,
       "end_line": 725,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.nativeBoolToBooleanObject",
@@ -63377,6 +63967,8 @@
       "test": false
     },
     {
+      "body_end_line": 17,
+      "body_line": 17,
       "end_line": 18,
       "file": "evaluator/runtime.go",
       "id": "evaluator.newRuntime",
@@ -63398,6 +63990,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 31,
       "end_line": 31,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.rubyObjects.Class",
@@ -63410,6 +64004,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 24,
       "end_line": 29,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.rubyObjects.Inspect",
@@ -63422,6 +64018,8 @@
       "test": false
     },
     {
+      "body_end_line": 30,
+      "body_line": 30,
       "end_line": 30,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.rubyObjects.Type",
@@ -63454,6 +64052,8 @@
       "test": false
     },
     {
+      "body_end_line": 27,
+      "body_line": 27,
       "end_line": 28,
       "file": "evaluator/error.go",
       "id": "evaluator.stackError.Cause",
@@ -63466,6 +64066,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 31,
       "end_line": 32,
       "file": "evaluator/error.go",
       "id": "evaluator.stackError.Error",
@@ -63478,6 +64080,8 @@
       "test": false
     },
     {
+      "body_end_line": 45,
+      "body_line": 35,
       "end_line": 46,
       "file": "evaluator/error.go",
       "id": "evaluator.stackError.buildStack",
@@ -63490,6 +64094,8 @@
       "test": false
     },
     {
+      "body_end_line": 1796,
+      "body_line": 1774,
       "end_line": 1797,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testArrayObject",
@@ -63501,6 +64107,8 @@
       "test": true
     },
     {
+      "body_end_line": 1678,
+      "body_line": 1660,
       "end_line": 1679,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testBooleanObject",
@@ -63512,6 +64120,8 @@
       "test": true
     },
     {
+      "body_end_line": 1623,
+      "body_line": 1615,
       "end_line": 1624,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testEval",
@@ -63523,6 +64133,8 @@
       "test": true
     },
     {
+      "body_end_line": 1602,
+      "body_line": 1591,
       "end_line": 1603,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testExceptionObject",
@@ -63534,6 +64146,8 @@
       "test": true
     },
     {
+      "body_end_line": 1770,
+      "body_line": 1748,
       "end_line": 1771,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testHashObject",
@@ -63545,6 +64159,8 @@
       "test": true
     },
     {
+      "body_end_line": 1700,
+      "body_line": 1682,
       "end_line": 1701,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testIntegerObject",
@@ -63556,6 +64172,8 @@
       "test": true
     },
     {
+      "body_end_line": 1611,
+      "body_line": 1606,
       "end_line": 1612,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testNilObject",
@@ -63567,6 +64185,8 @@
       "test": true
     },
     {
+      "body_end_line": 1656,
+      "body_line": 1635,
       "end_line": 1657,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testObject",
@@ -63578,6 +64198,8 @@
       "test": true
     },
     {
+      "body_end_line": 1744,
+      "body_line": 1726,
       "end_line": 1745,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testStringObject",
@@ -63589,6 +64211,8 @@
       "test": true
     },
     {
+      "body_end_line": 1722,
+      "body_line": 1704,
       "end_line": 1723,
       "file": "evaluator/evaluator_test.go",
       "id": "evaluator.testSymbolObject",
@@ -63600,6 +64224,8 @@
       "test": true
     },
     {
+      "body_end_line": 637,
+      "body_line": 634,
       "end_line": 638,
       "file": "evaluator/evaluator.go",
       "id": "evaluator.unwrapReturnValue",
@@ -63611,6 +64237,8 @@
       "test": false
     },
     {
+      "body_end_line": 16,
+      "body_line": 11,
       "end_line": 17,
       "file": "evaluator/error.go",
       "id": "evaluator.wrapStack",
@@ -63632,6 +64260,8 @@
       "test": false
     },
     {
+      "body_end_line": 30,
+      "body_line": 21,
       "end_line": 31,
       "file": "interpreter/interpreter.go",
       "id": "interpreter.New",
@@ -63643,6 +64273,8 @@
       "test": false
     },
     {
+      "body_end_line": 405,
+      "body_line": 239,
       "end_line": 406,
       "file": "interpreter/interpreter_test.go",
       "id": "interpreter.TestInterpretClasses",
@@ -63654,6 +64286,8 @@
       "test": true
     },
     {
+      "body_end_line": 236,
+      "body_line": 70,
       "end_line": 237,
       "file": "interpreter/interpreter_test.go",
       "id": "interpreter.TestInterpretModules",
@@ -63665,6 +64299,8 @@
       "test": true
     },
     {
+      "body_end_line": 42,
+      "body_line": 11,
       "end_line": 43,
       "file": "interpreter/interpreter_test.go",
       "id": "interpreter.TestInterpreterInterpret",
@@ -63676,6 +64312,8 @@
       "test": true
     },
     {
+      "body_end_line": 156,
+      "body_line": 138,
       "end_line": 157,
       "file": "interpreter/method_calls_test.go",
       "id": "interpreter.TestKernelTap",
@@ -63687,6 +64325,8 @@
       "test": true
     },
     {
+      "body_end_line": 79,
+      "body_line": 17,
       "end_line": 80,
       "file": "interpreter/load_path_test.go",
       "id": "interpreter.TestLoadPath",
@@ -63698,6 +64338,8 @@
       "test": true
     },
     {
+      "body_end_line": 77,
+      "body_line": 13,
       "end_line": 78,
       "file": "interpreter/method_calls_test.go",
       "id": "interpreter.TestMainMethodCalls",
@@ -63709,6 +64351,8 @@
       "test": true
     },
     {
+      "body_end_line": 134,
+      "body_line": 81,
       "end_line": 135,
       "file": "interpreter/method_calls_test.go",
       "id": "interpreter.TestMethodBlockLeakage",
@@ -63720,6 +64364,8 @@
       "test": true
     },
     {
+      "body_end_line": 66,
+      "body_line": 46,
       "end_line": 67,
       "file": "interpreter/interpreter_test.go",
       "id": "interpreter.TestModuleInEnv",
@@ -63741,6 +64387,8 @@
       "test": false
     },
     {
+      "body_end_line": 42,
+      "body_line": 38,
       "end_line": 43,
       "file": "interpreter/interpreter.go",
       "id": "interpreter.interpreter.Interpret",
@@ -63773,6 +64421,8 @@
       "test": false
     },
     {
+      "body_end_line": 75,
+      "body_line": 75,
       "end_line": 76,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.HasNext",
@@ -63785,6 +64435,8 @@
       "test": false
     },
     {
+      "body_end_line": 70,
+      "body_line": 57,
       "end_line": 71,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.NextToken",
@@ -63797,6 +64449,8 @@
       "test": false
     },
     {
+      "body_end_line": 106,
+      "body_line": 106,
       "end_line": 107,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.backup",
@@ -63809,6 +64463,8 @@
       "test": false
     },
     {
+      "body_end_line": 83,
+      "body_line": 80,
       "end_line": 84,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.emit",
@@ -63821,6 +64477,8 @@
       "test": false
     },
     {
+      "body_end_line": 121,
+      "body_line": 120,
       "end_line": 122,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.errorf",
@@ -63833,6 +64491,8 @@
       "test": false
     },
     {
+      "body_end_line": 100,
+      "body_line": 100,
       "end_line": 101,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.ignore",
@@ -63845,6 +64505,8 @@
       "test": false
     },
     {
+      "body_end_line": 95,
+      "body_line": 88,
       "end_line": 96,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.next",
@@ -63857,6 +64519,8 @@
       "test": false
     },
     {
+      "body_end_line": 114,
+      "body_line": 112,
       "end_line": 115,
       "file": "lexer/lexer.go",
       "id": "lexer.Lexer.peek",
@@ -63869,6 +64533,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 33,
       "end_line": 39,
       "file": "lexer/lexer.go",
       "id": "lexer.New",
@@ -63890,6 +64556,8 @@
       "test": false
     },
     {
+      "body_end_line": 365,
+      "body_line": 10,
       "end_line": 366,
       "file": "lexer/lexer_test.go",
       "id": "lexer.TestLexerNextToken",
@@ -63901,6 +64569,8 @@
       "test": true
     },
     {
+      "body_end_line": 426,
+      "body_line": 418,
       "end_line": 427,
       "file": "lexer/lexer.go",
       "id": "lexer.commentLexer",
@@ -63922,6 +64592,8 @@
       "test": false
     },
     {
+      "body_end_line": 438,
+      "body_line": 438,
       "end_line": 439,
       "file": "lexer/lexer.go",
       "id": "lexer.isDigit",
@@ -63933,6 +64605,8 @@
       "test": false
     },
     {
+      "body_end_line": 442,
+      "body_line": 442,
       "end_line": 443,
       "file": "lexer/lexer.go",
       "id": "lexer.isDigitOrUnderscore",
@@ -63944,6 +64618,8 @@
       "test": false
     },
     {
+      "body_end_line": 446,
+      "body_line": 446,
       "end_line": 447,
       "file": "lexer/lexer.go",
       "id": "lexer.isExpressionDelimiter",
@@ -63955,6 +64631,8 @@
       "test": false
     },
     {
+      "body_end_line": 434,
+      "body_line": 434,
       "end_line": 435,
       "file": "lexer/lexer.go",
       "id": "lexer.isLetter",
@@ -63966,6 +64644,8 @@
       "test": false
     },
     {
+      "body_end_line": 430,
+      "body_line": 430,
       "end_line": 431,
       "file": "lexer/lexer.go",
       "id": "lexer.isWhitespace",
@@ -63977,6 +64657,8 @@
       "test": false
     },
     {
+      "body_end_line": 377,
+      "body_line": 365,
       "end_line": 378,
       "file": "lexer/lexer.go",
       "id": "lexer.lexCharacterLiteral",
@@ -63988,6 +64670,8 @@
       "test": false
     },
     {
+      "body_end_line": 347,
+      "body_line": 341,
       "end_line": 348,
       "file": "lexer/lexer.go",
       "id": "lexer.lexDigit",
@@ -63999,6 +64683,8 @@
       "test": false
     },
     {
+      "body_end_line": 414,
+      "body_line": 395,
       "end_line": 415,
       "file": "lexer/lexer.go",
       "id": "lexer.lexGlobal",
@@ -64010,6 +64696,8 @@
       "test": false
     },
     {
+      "body_end_line": 337,
+      "body_line": 322,
       "end_line": 338,
       "file": "lexer/lexer.go",
       "id": "lexer.lexIdentifier",
@@ -64021,6 +64709,8 @@
       "test": false
     },
     {
+      "body_end_line": 361,
+      "body_line": 351,
       "end_line": 362,
       "file": "lexer/lexer.go",
       "id": "lexer.lexSingleQuoteString",
@@ -64032,6 +64722,8 @@
       "test": false
     },
     {
+      "body_end_line": 391,
+      "body_line": 381,
       "end_line": 392,
       "file": "lexer/lexer.go",
       "id": "lexer.lexString",
@@ -64053,6 +64745,8 @@
       "test": false
     },
     {
+      "body_end_line": 318,
+      "body_line": 125,
       "end_line": 319,
       "file": "lexer/lexer.go",
       "id": "lexer.startLexer",
@@ -64074,6 +64768,8 @@
       "test": false
     },
     {
+      "body_end_line": 55,
+      "body_line": 37,
       "end_line": 56,
       "file": "object/send.go",
       "id": "object.AddMethod",
@@ -64095,6 +64791,8 @@
       "test": false
     },
     {
+      "body_end_line": 380,
+      "body_line": 380,
       "end_line": 380,
       "file": "object/exception.go",
       "id": "object.ArgumentError.Class",
@@ -64107,6 +64805,8 @@
       "test": false
     },
     {
+      "body_end_line": 373,
+      "body_line": 373,
       "end_line": 373,
       "file": "object/exception.go",
       "id": "object.ArgumentError.Error",
@@ -64119,6 +64819,8 @@
       "test": false
     },
     {
+      "body_end_line": 372,
+      "body_line": 372,
       "end_line": 372,
       "file": "object/exception.go",
       "id": "object.ArgumentError.Inspect",
@@ -64131,6 +64833,8 @@
       "test": false
     },
     {
+      "body_end_line": 369,
+      "body_line": 369,
       "end_line": 369,
       "file": "object/exception.go",
       "id": "object.ArgumentError.Type",
@@ -64143,6 +64847,8 @@
       "test": false
     },
     {
+      "body_end_line": 376,
+      "body_line": 376,
       "end_line": 377,
       "file": "object/exception.go",
       "id": "object.ArgumentError.setErrorMessage",
@@ -64165,6 +64871,8 @@
       "test": false
     },
     {
+      "body_end_line": 48,
+      "body_line": 48,
       "end_line": 48,
       "file": "object/array.go",
       "id": "object.Array.Class",
@@ -64177,6 +64885,8 @@
       "test": false
     },
     {
+      "body_end_line": 44,
+      "body_line": 40,
       "end_line": 45,
       "file": "object/array.go",
       "id": "object.Array.Inspect",
@@ -64189,6 +64899,8 @@
       "test": false
     },
     {
+      "body_end_line": 35,
+      "body_line": 35,
       "end_line": 35,
       "file": "object/array.go",
       "id": "object.Array.Type",
@@ -64201,6 +64913,8 @@
       "test": false
     },
     {
+      "body_end_line": 54,
+      "body_line": 50,
       "end_line": 55,
       "file": "object/array.go",
       "id": "object.Array.hashKey",
@@ -64243,6 +64957,8 @@
       "test": false
     },
     {
+      "body_end_line": 35,
+      "body_line": 32,
       "end_line": 36,
       "file": "object/boolean.go",
       "id": "object.Boolean.Class",
@@ -64255,6 +64971,8 @@
       "test": false
     },
     {
+      "body_end_line": 25,
+      "body_line": 25,
       "end_line": 25,
       "file": "object/boolean.go",
       "id": "object.Boolean.Inspect",
@@ -64267,6 +64985,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 28,
       "end_line": 28,
       "file": "object/boolean.go",
       "id": "object.Boolean.Type",
@@ -64279,6 +64999,8 @@
       "test": false
     },
     {
+      "body_end_line": 45,
+      "body_line": 39,
       "end_line": 46,
       "file": "object/boolean.go",
       "id": "object.Boolean.hashKey",
@@ -64351,6 +65073,8 @@
       "test": false
     },
     {
+      "body_end_line": 106,
+      "body_line": 92,
       "end_line": 107,
       "file": "object/environment.go",
       "id": "object.EnvStat",
@@ -64382,6 +65106,8 @@
       "test": false
     },
     {
+      "body_end_line": 174,
+      "body_line": 174,
       "end_line": 174,
       "file": "object/exception.go",
       "id": "object.Exception.Class",
@@ -64394,6 +65120,8 @@
       "test": false
     },
     {
+      "body_end_line": 167,
+      "body_line": 167,
       "end_line": 167,
       "file": "object/exception.go",
       "id": "object.Exception.Error",
@@ -64406,6 +65134,8 @@
       "test": false
     },
     {
+      "body_end_line": 166,
+      "body_line": 166,
       "end_line": 166,
       "file": "object/exception.go",
       "id": "object.Exception.Inspect",
@@ -64418,6 +65148,8 @@
       "test": false
     },
     {
+      "body_end_line": 163,
+      "body_line": 163,
       "end_line": 163,
       "file": "object/exception.go",
       "id": "object.Exception.Type",
@@ -64430,6 +65162,8 @@
       "test": false
     },
     {
+      "body_end_line": 170,
+      "body_line": 170,
       "end_line": 171,
       "file": "object/exception.go",
       "id": "object.Exception.setErrorMessage",
@@ -64472,6 +65206,8 @@
       "test": false
     },
     {
+      "body_end_line": 36,
+      "body_line": 36,
       "end_line": 36,
       "file": "object/file.go",
       "id": "object.File.Class",
@@ -64484,6 +65220,8 @@
       "test": false
     },
     {
+      "body_end_line": 32,
+      "body_line": 32,
       "end_line": 33,
       "file": "object/file.go",
       "id": "object.File.Inspect",
@@ -64496,6 +65234,8 @@
       "test": false
     },
     {
+      "body_end_line": 27,
+      "body_line": 27,
       "end_line": 27,
       "file": "object/file.go",
       "id": "object.File.Type",
@@ -64518,6 +65258,8 @@
       "test": false
     },
     {
+      "body_end_line": 197,
+      "body_line": 181,
       "end_line": 198,
       "file": "object/ruby_object.go",
       "id": "object.Function.Call",
@@ -64530,6 +65272,8 @@
       "test": false
     },
     {
+      "body_end_line": 176,
+      "body_line": 165,
       "end_line": 177,
       "file": "object/ruby_object.go",
       "id": "object.Function.String",
@@ -64542,6 +65286,8 @@
       "test": false
     },
     {
+      "body_end_line": 202,
+      "body_line": 202,
       "end_line": 203,
       "file": "object/ruby_object.go",
       "id": "object.Function.Visibility",
@@ -64554,6 +65300,8 @@
       "test": false
     },
     {
+      "body_end_line": 244,
+      "body_line": 237,
       "end_line": 245,
       "file": "object/ruby_object.go",
       "id": "object.Function.extendFunctionEnv",
@@ -64566,6 +65314,8 @@
       "test": false
     },
     {
+      "body_end_line": 233,
+      "body_line": 206,
       "end_line": 234,
       "file": "object/ruby_object.go",
       "id": "object.Function.populateParameters",
@@ -64578,6 +65328,8 @@
       "test": false
     },
     {
+      "body_end_line": 251,
+      "body_line": 248,
       "end_line": 252,
       "file": "object/ruby_object.go",
       "id": "object.Function.unwrapReturnValue",
@@ -64600,6 +65352,8 @@
       "test": false
     },
     {
+      "body_end_line": 152,
+      "body_line": 146,
       "end_line": 153,
       "file": "object/ruby_object.go",
       "id": "object.FunctionParameter.String",
@@ -64632,6 +65386,8 @@
       "test": false
     },
     {
+      "body_end_line": 97,
+      "body_line": 97,
       "end_line": 97,
       "file": "object/hash.go",
       "id": "object.Hash.Class",
@@ -64644,6 +65400,8 @@
       "test": false
     },
     {
+      "body_end_line": 71,
+      "body_line": 67,
       "end_line": 72,
       "file": "object/hash.go",
       "id": "object.Hash.Get",
@@ -64656,6 +65414,8 @@
       "test": false
     },
     {
+      "body_end_line": 93,
+      "body_line": 89,
       "end_line": 94,
       "file": "object/hash.go",
       "id": "object.Hash.Inspect",
@@ -64668,6 +65428,8 @@
       "test": false
     },
     {
+      "body_end_line": 80,
+      "body_line": 76,
       "end_line": 81,
       "file": "object/hash.go",
       "id": "object.Hash.Map",
@@ -64680,6 +65442,8 @@
       "test": false
     },
     {
+      "body_end_line": 62,
+      "body_line": 60,
       "end_line": 63,
       "file": "object/hash.go",
       "id": "object.Hash.Set",
@@ -64692,6 +65456,8 @@
       "test": false
     },
     {
+      "body_end_line": 84,
+      "body_line": 84,
       "end_line": 84,
       "file": "object/hash.go",
       "id": "object.Hash.Type",
@@ -64704,6 +65470,8 @@
       "test": false
     },
     {
+      "body_end_line": 104,
+      "body_line": 100,
       "end_line": 105,
       "file": "object/hash.go",
       "id": "object.Hash.hashKey",
@@ -64716,6 +65484,8 @@
       "test": false
     },
     {
+      "body_end_line": 55,
+      "body_line": 53,
       "end_line": 56,
       "file": "object/hash.go",
       "id": "object.Hash.init",
@@ -64748,6 +65518,8 @@
       "test": false
     },
     {
+      "body_end_line": 30,
+      "body_line": 30,
       "end_line": 30,
       "file": "object/integer.go",
       "id": "object.Integer.Class",
@@ -64760,6 +65532,8 @@
       "test": false
     },
     {
+      "body_end_line": 24,
+      "body_line": 24,
       "end_line": 24,
       "file": "object/integer.go",
       "id": "object.Integer.Inspect",
@@ -64772,6 +65546,8 @@
       "test": false
     },
     {
+      "body_end_line": 27,
+      "body_line": 27,
       "end_line": 27,
       "file": "object/integer.go",
       "id": "object.Integer.Type",
@@ -64784,6 +65560,8 @@
       "test": false
     },
     {
+      "body_end_line": 33,
+      "body_line": 33,
       "end_line": 34,
       "file": "object/integer.go",
       "id": "object.Integer.hashKey",
@@ -64806,6 +65584,8 @@
       "test": false
     },
     {
+      "body_end_line": 574,
+      "body_line": 574,
       "end_line": 574,
       "file": "object/exception.go",
       "id": "object.LoadError.Class",
@@ -64818,6 +65598,8 @@
       "test": false
     },
     {
+      "body_end_line": 567,
+      "body_line": 567,
       "end_line": 567,
       "file": "object/exception.go",
       "id": "object.LoadError.Error",
@@ -64830,6 +65612,8 @@
       "test": false
     },
     {
+      "body_end_line": 566,
+      "body_line": 566,
       "end_line": 566,
       "file": "object/exception.go",
       "id": "object.LoadError.Inspect",
@@ -64842,6 +65626,8 @@
       "test": false
     },
     {
+      "body_end_line": 563,
+      "body_line": 563,
       "end_line": 563,
       "file": "object/exception.go",
       "id": "object.LoadError.Type",
@@ -64854,6 +65640,8 @@
       "test": false
     },
     {
+      "body_end_line": 570,
+      "body_line": 570,
       "end_line": 571,
       "file": "object/exception.go",
       "id": "object.LoadError.setErrorMessage",
@@ -64876,6 +65664,8 @@
       "test": false
     },
     {
+      "body_end_line": 656,
+      "body_line": 656,
       "end_line": 656,
       "file": "object/exception.go",
       "id": "object.LocalJumpError.Class",
@@ -64888,6 +65678,8 @@
       "test": false
     },
     {
+      "body_end_line": 649,
+      "body_line": 649,
       "end_line": 649,
       "file": "object/exception.go",
       "id": "object.LocalJumpError.Error",
@@ -64900,6 +65692,8 @@
       "test": false
     },
     {
+      "body_end_line": 648,
+      "body_line": 648,
       "end_line": 648,
       "file": "object/exception.go",
       "id": "object.LocalJumpError.Inspect",
@@ -64912,6 +65706,8 @@
       "test": false
     },
     {
+      "body_end_line": 645,
+      "body_line": 645,
       "end_line": 645,
       "file": "object/exception.go",
       "id": "object.LocalJumpError.Type",
@@ -64924,6 +65720,8 @@
       "test": false
     },
     {
+      "body_end_line": 652,
+      "body_line": 652,
       "end_line": 653,
       "file": "object/exception.go",
       "id": "object.LocalJumpError.setErrorMessage",
@@ -64976,6 +65774,8 @@
       "test": false
     },
     {
+      "body_end_line": 59,
+      "body_line": 56,
       "end_line": 60,
       "file": "object/module.go",
       "id": "object.Module.Class",
@@ -64988,6 +65788,8 @@
       "test": false
     },
     {
+      "body_end_line": 49,
+      "body_line": 49,
       "end_line": 49,
       "file": "object/module.go",
       "id": "object.Module.Inspect",
@@ -65000,6 +65802,8 @@
       "test": false
     },
     {
+      "body_end_line": 52,
+      "body_line": 52,
       "end_line": 52,
       "file": "object/module.go",
       "id": "object.Module.Type",
@@ -65012,6 +65816,8 @@
       "test": false
     },
     {
+      "body_end_line": 68,
+      "body_line": 68,
       "end_line": 69,
       "file": "object/module.go",
       "id": "object.Module.addMethod",
@@ -65024,6 +65830,8 @@
       "test": false
     },
     {
+      "body_end_line": 64,
+      "body_line": 62,
       "end_line": 65,
       "file": "object/module.go",
       "id": "object.Module.hashKey",
@@ -65076,6 +65884,8 @@
       "test": false
     },
     {
+      "body_end_line": 421,
+      "body_line": 421,
       "end_line": 421,
       "file": "object/exception.go",
       "id": "object.NameError.Class",
@@ -65088,6 +65898,8 @@
       "test": false
     },
     {
+      "body_end_line": 414,
+      "body_line": 414,
       "end_line": 414,
       "file": "object/exception.go",
       "id": "object.NameError.Error",
@@ -65100,6 +65912,8 @@
       "test": false
     },
     {
+      "body_end_line": 413,
+      "body_line": 413,
       "end_line": 413,
       "file": "object/exception.go",
       "id": "object.NameError.Inspect",
@@ -65112,6 +65926,8 @@
       "test": false
     },
     {
+      "body_end_line": 410,
+      "body_line": 410,
       "end_line": 410,
       "file": "object/exception.go",
       "id": "object.NameError.Type",
@@ -65124,6 +65940,8 @@
       "test": false
     },
     {
+      "body_end_line": 417,
+      "body_line": 417,
       "end_line": 418,
       "file": "object/exception.go",
       "id": "object.NameError.setErrorMessage",
@@ -65136,6 +65954,8 @@
       "test": false
     },
     {
+      "body_end_line": 360,
+      "body_line": 358,
       "end_line": 361,
       "file": "object/exception.go",
       "id": "object.NewArgumentError",
@@ -65147,6 +65967,8 @@
       "test": false
     },
     {
+      "body_end_line": 26,
+      "body_line": 22,
       "end_line": 27,
       "file": "object/array.go",
       "id": "object.NewArray",
@@ -65158,6 +65980,8 @@
       "test": false
     },
     {
+      "body_end_line": 27,
+      "body_line": 23,
       "end_line": 28,
       "file": "object/call_context.go",
       "id": "object.NewCallContext",
@@ -65169,6 +65993,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 29,
       "end_line": 32,
       "file": "object/class.go",
       "id": "object.NewClass",
@@ -65180,6 +66006,8 @@
       "test": false
     },
     {
+      "body_end_line": 485,
+      "body_line": 479,
       "end_line": 486,
       "file": "object/exception.go",
       "id": "object.NewCoercionTypeError",
@@ -65191,6 +66019,8 @@
       "test": false
     },
     {
+      "body_end_line": 34,
+      "body_line": 31,
       "end_line": 35,
       "file": "object/environment.go",
       "id": "object.NewEnclosedEnvironment",
@@ -65202,6 +66032,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 39,
       "end_line": 41,
       "file": "object/environment.go",
       "id": "object.NewEnvironment",
@@ -65213,6 +66045,8 @@
       "test": false
     },
     {
+      "body_end_line": 154,
+      "body_line": 154,
       "end_line": 155,
       "file": "object/exception.go",
       "id": "object.NewException",
@@ -65224,6 +66058,8 @@
       "test": false
     },
     {
+      "body_end_line": 496,
+      "body_line": 490,
       "end_line": 497,
       "file": "object/exception.go",
       "id": "object.NewImplicitConversionTypeError",
@@ -65235,6 +66071,8 @@
       "test": false
     },
     {
+      "body_end_line": 15,
+      "body_line": 15,
       "end_line": 16,
       "file": "object/integer.go",
       "id": "object.NewInteger",
@@ -65246,6 +66084,8 @@
       "test": false
     },
     {
+      "body_end_line": 26,
+      "body_line": 20,
       "end_line": 27,
       "file": "object/environment.go",
       "id": "object.NewMainEnvironment",
@@ -65257,6 +66097,8 @@
       "test": false
     },
     {
+      "body_end_line": 79,
+      "body_line": 79,
       "end_line": 80,
       "file": "object/method_set.go",
       "id": "object.NewMethodSet",
@@ -65268,6 +66110,8 @@
       "test": false
     },
     {
+      "body_end_line": 26,
+      "body_line": 25,
       "end_line": 27,
       "file": "object/module.go",
       "id": "object.NewModule",
@@ -65279,6 +66123,8 @@
       "test": false
     },
     {
+      "body_end_line": 636,
+      "body_line": 636,
       "end_line": 637,
       "file": "object/exception.go",
       "id": "object.NewNoBlockGivenLocalJumpError",
@@ -65290,6 +66136,8 @@
       "test": false
     },
     {
+      "body_end_line": 432,
+      "body_line": 425,
       "end_line": 433,
       "file": "object/exception.go",
       "id": "object.NewNoMethodError",
@@ -65301,6 +66149,8 @@
       "test": false
     },
     {
+      "body_end_line": 554,
+      "body_line": 549,
       "end_line": 555,
       "file": "object/exception.go",
       "id": "object.NewNoSuchFileLoadError",
@@ -65312,6 +66162,8 @@
       "test": false
     },
     {
+      "body_end_line": 612,
+      "body_line": 612,
       "end_line": 613,
       "file": "object/exception.go",
       "id": "object.NewNotImplementedError",
@@ -65323,6 +66175,8 @@
       "test": false
     },
     {
+      "body_end_line": 444,
+      "body_line": 437,
       "end_line": 445,
       "file": "object/exception.go",
       "id": "object.NewPrivateNoMethodError",
@@ -65334,6 +66188,8 @@
       "test": false
     },
     {
+      "body_end_line": 297,
+      "body_line": 295,
       "end_line": 298,
       "file": "object/exception.go",
       "id": "object.NewRuntimeError",
@@ -65345,6 +66201,8 @@
       "test": false
     },
     {
+      "body_end_line": 525,
+      "body_line": 525,
       "end_line": 526,
       "file": "object/exception.go",
       "id": "object.NewScriptError",
@@ -65356,6 +66214,8 @@
       "test": false
     },
     {
+      "body_end_line": 271,
+      "body_line": 271,
       "end_line": 272,
       "file": "object/exception.go",
       "id": "object.NewStandardError",
@@ -65367,6 +66227,8 @@
       "test": false
     },
     {
+      "body_end_line": 584,
+      "body_line": 578,
       "end_line": 585,
       "file": "object/exception.go",
       "id": "object.NewSyntaxError",
@@ -65378,6 +66240,8 @@
       "test": false
     },
     {
+      "body_end_line": 501,
+      "body_line": 501,
       "end_line": 502,
       "file": "object/exception.go",
       "id": "object.NewTypeError",
@@ -65389,6 +66253,8 @@
       "test": false
     },
     {
+      "body_end_line": 401,
+      "body_line": 394,
       "end_line": 402,
       "file": "object/exception.go",
       "id": "object.NewUndefinedLocalVariableOrMethodNameError",
@@ -65400,6 +66266,8 @@
       "test": false
     },
     {
+      "body_end_line": 389,
+      "body_line": 384,
       "end_line": 390,
       "file": "object/exception.go",
       "id": "object.NewUninitializedConstantNameError",
@@ -65411,6 +66279,8 @@
       "test": false
     },
     {
+      "body_end_line": 474,
+      "body_line": 468,
       "end_line": 475,
       "file": "object/exception.go",
       "id": "object.NewWrongArgumentTypeError",
@@ -65422,6 +66292,8 @@
       "test": false
     },
     {
+      "body_end_line": 353,
+      "body_line": 347,
       "end_line": 354,
       "file": "object/exception.go",
       "id": "object.NewWrongNumberOfArgumentsError",
@@ -65433,6 +66305,8 @@
       "test": false
     },
     {
+      "body_end_line": 323,
+      "body_line": 321,
       "end_line": 324,
       "file": "object/exception.go",
       "id": "object.NewZeroDivisionError",
@@ -65454,6 +66328,8 @@
       "test": false
     },
     {
+      "body_end_line": 464,
+      "body_line": 464,
       "end_line": 464,
       "file": "object/exception.go",
       "id": "object.NoMethodError.Class",
@@ -65466,6 +66342,8 @@
       "test": false
     },
     {
+      "body_end_line": 457,
+      "body_line": 457,
       "end_line": 457,
       "file": "object/exception.go",
       "id": "object.NoMethodError.Error",
@@ -65478,6 +66356,8 @@
       "test": false
     },
     {
+      "body_end_line": 456,
+      "body_line": 456,
       "end_line": 456,
       "file": "object/exception.go",
       "id": "object.NoMethodError.Inspect",
@@ -65490,6 +66370,8 @@
       "test": false
     },
     {
+      "body_end_line": 453,
+      "body_line": 453,
       "end_line": 453,
       "file": "object/exception.go",
       "id": "object.NoMethodError.Type",
@@ -65502,6 +66384,8 @@
       "test": false
     },
     {
+      "body_end_line": 460,
+      "body_line": 460,
       "end_line": 461,
       "file": "object/exception.go",
       "id": "object.NoMethodError.setErrorMessage",
@@ -65524,6 +66408,8 @@
       "test": false
     },
     {
+      "body_end_line": 632,
+      "body_line": 632,
       "end_line": 632,
       "file": "object/exception.go",
       "id": "object.NotImplementedError.Class",
@@ -65536,6 +66422,8 @@
       "test": false
     },
     {
+      "body_end_line": 625,
+      "body_line": 625,
       "end_line": 625,
       "file": "object/exception.go",
       "id": "object.NotImplementedError.Error",
@@ -65548,6 +66436,8 @@
       "test": false
     },
     {
+      "body_end_line": 624,
+      "body_line": 624,
       "end_line": 624,
       "file": "object/exception.go",
       "id": "object.NotImplementedError.Inspect",
@@ -65560,6 +66450,8 @@
       "test": false
     },
     {
+      "body_end_line": 621,
+      "body_line": 621,
       "end_line": 621,
       "file": "object/exception.go",
       "id": "object.NotImplementedError.Type",
@@ -65572,6 +66464,8 @@
       "test": false
     },
     {
+      "body_end_line": 628,
+      "body_line": 628,
       "end_line": 629,
       "file": "object/exception.go",
       "id": "object.NotImplementedError.setErrorMessage",
@@ -65604,6 +66498,8 @@
       "test": false
     },
     {
+      "body_end_line": 29,
+      "body_line": 29,
       "end_line": 29,
       "file": "object/object.go",
       "id": "object.Object.Class",
@@ -65616,6 +66512,8 @@
       "test": false
     },
     {
+      "body_end_line": 23,
+      "body_line": 23,
       "end_line": 23,
       "file": "object/object.go",
       "id": "object.Object.Inspect",
@@ -65628,6 +66526,8 @@
       "test": false
     },
     {
+      "body_end_line": 26,
+      "body_line": 26,
       "end_line": 26,
       "file": "object/object.go",
       "id": "object.Object.Type",
@@ -65680,6 +66580,8 @@
       "test": false
     },
     {
+      "body_end_line": 72,
+      "body_line": 64,
       "end_line": 73,
       "file": "object/proc.go",
       "id": "object.Proc.Call",
@@ -65692,6 +66594,8 @@
       "test": false
     },
     {
+      "body_end_line": 60,
+      "body_line": 60,
       "end_line": 60,
       "file": "object/proc.go",
       "id": "object.Proc.Class",
@@ -65704,6 +66608,8 @@
       "test": false
     },
     {
+      "body_end_line": 56,
+      "body_line": 46,
       "end_line": 57,
       "file": "object/proc.go",
       "id": "object.Proc.Inspect",
@@ -65716,6 +66622,8 @@
       "test": false
     },
     {
+      "body_end_line": 42,
+      "body_line": 42,
       "end_line": 42,
       "file": "object/proc.go",
       "id": "object.Proc.Type",
@@ -65728,6 +66636,8 @@
       "test": false
     },
     {
+      "body_end_line": 86,
+      "body_line": 76,
       "end_line": 87,
       "file": "object/proc.go",
       "id": "object.Proc.extendProcEnv",
@@ -65760,6 +66670,8 @@
       "test": false
     },
     {
+      "body_end_line": 96,
+      "body_line": 96,
       "end_line": 96,
       "file": "object/ruby_object.go",
       "id": "object.ReturnValue.Class",
@@ -65772,6 +66684,8 @@
       "test": false
     },
     {
+      "body_end_line": 93,
+      "body_line": 93,
       "end_line": 93,
       "file": "object/ruby_object.go",
       "id": "object.ReturnValue.Inspect",
@@ -65784,6 +66698,8 @@
       "test": false
     },
     {
+      "body_end_line": 90,
+      "body_line": 90,
       "end_line": 90,
       "file": "object/ruby_object.go",
       "id": "object.ReturnValue.Type",
@@ -65846,6 +66762,8 @@
       "test": false
     },
     {
+      "body_end_line": 317,
+      "body_line": 317,
       "end_line": 317,
       "file": "object/exception.go",
       "id": "object.RuntimeError.Class",
@@ -65858,6 +66776,8 @@
       "test": false
     },
     {
+      "body_end_line": 310,
+      "body_line": 310,
       "end_line": 310,
       "file": "object/exception.go",
       "id": "object.RuntimeError.Error",
@@ -65870,6 +66790,8 @@
       "test": false
     },
     {
+      "body_end_line": 309,
+      "body_line": 309,
       "end_line": 309,
       "file": "object/exception.go",
       "id": "object.RuntimeError.Inspect",
@@ -65882,6 +66804,8 @@
       "test": false
     },
     {
+      "body_end_line": 306,
+      "body_line": 306,
       "end_line": 306,
       "file": "object/exception.go",
       "id": "object.RuntimeError.Type",
@@ -65894,6 +66818,8 @@
       "test": false
     },
     {
+      "body_end_line": 313,
+      "body_line": 313,
       "end_line": 314,
       "file": "object/exception.go",
       "id": "object.RuntimeError.setErrorMessage",
@@ -65946,6 +66872,8 @@
       "test": false
     },
     {
+      "body_end_line": 545,
+      "body_line": 545,
       "end_line": 545,
       "file": "object/exception.go",
       "id": "object.ScriptError.Class",
@@ -65958,6 +66886,8 @@
       "test": false
     },
     {
+      "body_end_line": 538,
+      "body_line": 538,
       "end_line": 538,
       "file": "object/exception.go",
       "id": "object.ScriptError.Error",
@@ -65970,6 +66900,8 @@
       "test": false
     },
     {
+      "body_end_line": 537,
+      "body_line": 537,
       "end_line": 537,
       "file": "object/exception.go",
       "id": "object.ScriptError.Inspect",
@@ -65982,6 +66914,8 @@
       "test": false
     },
     {
+      "body_end_line": 534,
+      "body_line": 534,
       "end_line": 534,
       "file": "object/exception.go",
       "id": "object.ScriptError.Type",
@@ -65994,6 +66928,8 @@
       "test": false
     },
     {
+      "body_end_line": 541,
+      "body_line": 541,
       "end_line": 542,
       "file": "object/exception.go",
       "id": "object.ScriptError.setErrorMessage",
@@ -66016,6 +66952,8 @@
       "test": false
     },
     {
+      "body_end_line": 267,
+      "body_line": 267,
       "end_line": 267,
       "file": "object/ruby_object.go",
       "id": "object.Self.Inspect",
@@ -66028,6 +66966,8 @@
       "test": false
     },
     {
+      "body_end_line": 264,
+      "body_line": 264,
       "end_line": 264,
       "file": "object/ruby_object.go",
       "id": "object.Self.Type",
@@ -66040,6 +66980,8 @@
       "test": false
     },
     {
+      "body_end_line": 32,
+      "body_line": 9,
       "end_line": 33,
       "file": "object/send.go",
       "id": "object.Send",
@@ -66071,6 +67013,8 @@
       "test": false
     },
     {
+      "body_end_line": 291,
+      "body_line": 291,
       "end_line": 291,
       "file": "object/exception.go",
       "id": "object.StandardError.Class",
@@ -66083,6 +67027,8 @@
       "test": false
     },
     {
+      "body_end_line": 284,
+      "body_line": 284,
       "end_line": 284,
       "file": "object/exception.go",
       "id": "object.StandardError.Error",
@@ -66095,6 +67041,8 @@
       "test": false
     },
     {
+      "body_end_line": 283,
+      "body_line": 283,
       "end_line": 283,
       "file": "object/exception.go",
       "id": "object.StandardError.Inspect",
@@ -66107,6 +67055,8 @@
       "test": false
     },
     {
+      "body_end_line": 280,
+      "body_line": 280,
       "end_line": 280,
       "file": "object/exception.go",
       "id": "object.StandardError.Type",
@@ -66119,6 +67069,8 @@
       "test": false
     },
     {
+      "body_end_line": 287,
+      "body_line": 287,
       "end_line": 288,
       "file": "object/exception.go",
       "id": "object.StandardError.setErrorMessage",
@@ -66141,6 +67093,8 @@
       "test": false
     },
     {
+      "body_end_line": 34,
+      "body_line": 34,
       "end_line": 34,
       "file": "object/string.go",
       "id": "object.String.Class",
@@ -66153,6 +67107,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 28,
       "end_line": 28,
       "file": "object/string.go",
       "id": "object.String.Inspect",
@@ -66165,6 +67121,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 31,
       "end_line": 31,
       "file": "object/string.go",
       "id": "object.String.Type",
@@ -66177,6 +67135,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 38,
       "end_line": 41,
       "file": "object/string.go",
       "id": "object.String.hashKey",
@@ -66199,6 +67159,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 31,
       "end_line": 31,
       "file": "object/symbol.go",
       "id": "object.Symbol.Class",
@@ -66211,6 +67173,8 @@
       "test": false
     },
     {
+      "body_end_line": 25,
+      "body_line": 25,
       "end_line": 25,
       "file": "object/symbol.go",
       "id": "object.Symbol.Inspect",
@@ -66223,6 +67187,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 28,
       "end_line": 28,
       "file": "object/symbol.go",
       "id": "object.Symbol.Type",
@@ -66235,6 +67201,8 @@
       "test": false
     },
     {
+      "body_end_line": 36,
+      "body_line": 34,
       "end_line": 37,
       "file": "object/symbol.go",
       "id": "object.Symbol.hashKey",
@@ -66257,6 +67225,8 @@
       "test": false
     },
     {
+      "body_end_line": 605,
+      "body_line": 605,
       "end_line": 605,
       "file": "object/exception.go",
       "id": "object.SyntaxError.Class",
@@ -66269,6 +67239,8 @@
       "test": false
     },
     {
+      "body_end_line": 598,
+      "body_line": 598,
       "end_line": 598,
       "file": "object/exception.go",
       "id": "object.SyntaxError.Error",
@@ -66281,6 +67253,8 @@
       "test": false
     },
     {
+      "body_end_line": 597,
+      "body_line": 597,
       "end_line": 597,
       "file": "object/exception.go",
       "id": "object.SyntaxError.Inspect",
@@ -66293,6 +67267,8 @@
       "test": false
     },
     {
+      "body_end_line": 594,
+      "body_line": 594,
       "end_line": 594,
       "file": "object/exception.go",
       "id": "object.SyntaxError.Type",
@@ -66305,6 +67281,8 @@
       "test": false
     },
     {
+      "body_end_line": 608,
+      "body_line": 608,
       "end_line": 608,
       "file": "object/exception.go",
       "id": "object.SyntaxError.UnderlyingError",
@@ -66317,6 +67295,8 @@
       "test": false
     },
     {
+      "body_end_line": 601,
+      "body_line": 601,
       "end_line": 602,
       "file": "object/exception.go",
       "id": "object.SyntaxError.setErrorMessage",
@@ -66339,6 +67319,8 @@
       "test": false
     },
     {
+      "body_end_line": 403,
+      "body_line": 176,
       "end_line": 404,
       "file": "object/send_test.go",
       "id": "object.TestAddMethod",
@@ -66350,6 +67332,8 @@
       "test": true
     },
     {
+      "body_end_line": 50,
+      "body_line": 9,
       "end_line": 51,
       "file": "object/array_test.go",
       "id": "object.TestArrayPush",
@@ -66361,6 +67345,8 @@
       "test": true
     },
     {
+      "body_end_line": 95,
+      "body_line": 54,
       "end_line": 96,
       "file": "object/array_test.go",
       "id": "object.TestArrayUnshift",
@@ -66372,6 +67358,8 @@
       "test": true
     },
     {
+      "body_end_line": 30,
+      "body_line": 19,
       "end_line": 31,
       "file": "object/basic_object_test.go",
       "id": "object.TestBasicObjectInitialize",
@@ -66383,6 +67371,8 @@
       "test": true
     },
     {
+      "body_end_line": 15,
+      "body_line": 8,
       "end_line": 16,
       "file": "object/basic_object_test.go",
       "id": "object.TestBasicObjectMethodMissing",
@@ -66394,6 +67384,8 @@
       "test": true
     },
     {
+      "body_end_line": 60,
+      "body_line": 25,
       "end_line": 61,
       "file": "object/boolean_test.go",
       "id": "object.TestBooleanEq",
@@ -66405,6 +67397,8 @@
       "test": true
     },
     {
+      "body_end_line": 99,
+      "body_line": 64,
       "end_line": 100,
       "file": "object/boolean_test.go",
       "id": "object.TestBooleanNeq",
@@ -66416,6 +67410,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 6,
       "end_line": 22,
       "file": "object/boolean_test.go",
       "id": "object.TestBoolean_hashKey",
@@ -66427,6 +67423,8 @@
       "test": true
     },
     {
+      "body_end_line": 134,
+      "body_line": 123,
       "end_line": 135,
       "file": "object/class_test.go",
       "id": "object.TestClassClass",
@@ -66438,6 +67436,8 @@
       "test": true
     },
     {
+      "body_end_line": 336,
+      "body_line": 311,
       "end_line": 337,
       "file": "object/class_test.go",
       "id": "object.TestClassInitialize",
@@ -66449,6 +67449,8 @@
       "test": true
     },
     {
+      "body_end_line": 87,
+      "body_line": 78,
       "end_line": 88,
       "file": "object/class_test.go",
       "id": "object.TestClassInspect",
@@ -66460,6 +67462,8 @@
       "test": true
     },
     {
+      "body_end_line": 119,
+      "body_line": 110,
       "end_line": 120,
       "file": "object/class_test.go",
       "id": "object.TestClassInstanceInspect",
@@ -66471,6 +67475,8 @@
       "test": true
     },
     {
+      "body_end_line": 164,
+      "body_line": 151,
       "end_line": 165,
       "file": "object/class_test.go",
       "id": "object.TestClassMethods",
@@ -66482,6 +67488,8 @@
       "test": true
     },
     {
+      "body_end_line": 307,
+      "body_line": 229,
       "end_line": 308,
       "file": "object/class_test.go",
       "id": "object.TestClassNew",
@@ -66493,6 +67501,8 @@
       "test": true
     },
     {
+      "body_end_line": 147,
+      "body_line": 138,
       "end_line": 148,
       "file": "object/class_test.go",
       "id": "object.TestClassSuperClass",
@@ -66504,6 +67514,8 @@
       "test": true
     },
     {
+      "body_end_line": 225,
+      "body_line": 181,
       "end_line": 226,
       "file": "object/class_test.go",
       "id": "object.TestClassSuperclass",
@@ -66515,6 +67527,8 @@
       "test": true
     },
     {
+      "body_end_line": 177,
+      "body_line": 168,
       "end_line": 178,
       "file": "object/class_test.go",
       "id": "object.TestClassType",
@@ -66526,6 +67540,8 @@
       "test": true
     },
     {
+      "body_end_line": 106,
+      "body_line": 91,
       "end_line": 107,
       "file": "object/class_test.go",
       "id": "object.TestClass_hashKey",
@@ -66537,6 +67553,8 @@
       "test": true
     },
     {
+      "body_end_line": 128,
+      "body_line": 9,
       "end_line": 129,
       "file": "object/environment_test.go",
       "id": "object.TestEnvStat",
@@ -66548,6 +67566,8 @@
       "test": true
     },
     {
+      "body_end_line": 281,
+      "body_line": 221,
       "end_line": 282,
       "file": "object/environment_test.go",
       "id": "object.TestEnvironmentGet",
@@ -66559,6 +67579,8 @@
       "test": true
     },
     {
+      "body_end_line": 145,
+      "body_line": 132,
       "end_line": 146,
       "file": "object/environment_test.go",
       "id": "object.TestEnvironmentSet",
@@ -66570,6 +67592,8 @@
       "test": true
     },
     {
+      "body_end_line": 217,
+      "body_line": 149,
       "end_line": 218,
       "file": "object/environment_test.go",
       "id": "object.TestEnvironmentSetGlobal",
@@ -66581,6 +67605,8 @@
       "test": true
     },
     {
+      "body_end_line": 53,
+      "body_line": 36,
       "end_line": 54,
       "file": "object/exception_test.go",
       "id": "object.TestExceptionClassException",
@@ -66592,6 +67618,8 @@
       "test": true
     },
     {
+      "body_end_line": 91,
+      "body_line": 57,
       "end_line": 92,
       "file": "object/exception_test.go",
       "id": "object.TestExceptionException",
@@ -66603,6 +67631,8 @@
       "test": true
     },
     {
+      "body_end_line": 32,
+      "body_line": 6,
       "end_line": 33,
       "file": "object/exception_test.go",
       "id": "object.TestExceptionInitialize",
@@ -66614,6 +67644,8 @@
       "test": true
     },
     {
+      "body_end_line": 105,
+      "body_line": 95,
       "end_line": 106,
       "file": "object/exception_test.go",
       "id": "object.TestExceptionToS",
@@ -66625,6 +67657,8 @@
       "test": true
     },
     {
+      "body_end_line": 104,
+      "body_line": 11,
       "end_line": 105,
       "file": "object/proc_test.go",
       "id": "object.TestExtractBlockFromArgs",
@@ -66636,6 +67670,8 @@
       "test": true
     },
     {
+      "body_end_line": 65,
+      "body_line": 53,
       "end_line": 66,
       "file": "object/file_test.go",
       "id": "object.TestFileDirname",
@@ -66647,6 +67683,8 @@
       "test": true
     },
     {
+      "body_end_line": 49,
+      "body_line": 9,
       "end_line": 50,
       "file": "object/file_test.go",
       "id": "object.TestFileExpandPath",
@@ -66658,6 +67696,8 @@
       "test": true
     },
     {
+      "body_end_line": 366,
+      "body_line": 19,
       "end_line": 367,
       "file": "object/ruby_object_test.go",
       "id": "object.TestFunctionCall",
@@ -66669,6 +67709,8 @@
       "test": true
     },
     {
+      "body_end_line": 157,
+      "body_line": 10,
       "end_line": 158,
       "file": "object/introspect_test.go",
       "id": "object.TestGetMethods",
@@ -66680,6 +67722,8 @@
       "test": true
     },
     {
+      "body_end_line": 129,
+      "body_line": 76,
       "end_line": 130,
       "file": "object/hash_test.go",
       "id": "object.TestHashGet",
@@ -66691,6 +67735,8 @@
       "test": true
     },
     {
+      "body_end_line": 171,
+      "body_line": 133,
       "end_line": 172,
       "file": "object/hash_test.go",
       "id": "object.TestHashMap",
@@ -66702,6 +67748,8 @@
       "test": true
     },
     {
+      "body_end_line": 72,
+      "body_line": 9,
       "end_line": 73,
       "file": "object/hash_test.go",
       "id": "object.TestHashSet",
@@ -66713,6 +67761,8 @@
       "test": true
     },
     {
+      "body_end_line": 116,
+      "body_line": 91,
       "end_line": 117,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerAdd",
@@ -66724,6 +67774,8 @@
       "test": true
     },
     {
+      "body_end_line": 58,
+      "body_line": 28,
       "end_line": 59,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerDiv",
@@ -66735,6 +67787,8 @@
       "test": true
     },
     {
+      "body_end_line": 276,
+      "body_line": 246,
       "end_line": 277,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerEq",
@@ -66746,6 +67800,8 @@
       "test": true
     },
     {
+      "body_end_line": 242,
+      "body_line": 212,
       "end_line": 243,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerGt",
@@ -66757,6 +67813,8 @@
       "test": true
     },
     {
+      "body_end_line": 349,
+      "body_line": 314,
       "end_line": 350,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerGte",
@@ -66768,6 +67826,8 @@
       "test": true
     },
     {
+      "body_end_line": 208,
+      "body_line": 178,
       "end_line": 209,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerLt",
@@ -66779,6 +67839,8 @@
       "test": true
     },
     {
+      "body_end_line": 388,
+      "body_line": 353,
       "end_line": 389,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerLte",
@@ -66790,6 +67852,8 @@
       "test": true
     },
     {
+      "body_end_line": 174,
+      "body_line": 149,
       "end_line": 175,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerModulo",
@@ -66801,6 +67865,8 @@
       "test": true
     },
     {
+      "body_end_line": 87,
+      "body_line": 62,
       "end_line": 88,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerMul",
@@ -66812,6 +67878,8 @@
       "test": true
     },
     {
+      "body_end_line": 310,
+      "body_line": 280,
       "end_line": 311,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerNeq",
@@ -66823,6 +67891,8 @@
       "test": true
     },
     {
+      "body_end_line": 427,
+      "body_line": 392,
       "end_line": 428,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerSpaceship",
@@ -66834,6 +67904,8 @@
       "test": true
     },
     {
+      "body_end_line": 145,
+      "body_line": 120,
       "end_line": 146,
       "file": "object/integer_test.go",
       "id": "object.TestIntegerSub",
@@ -66845,6 +67917,8 @@
       "test": true
     },
     {
+      "body_end_line": 24,
+      "body_line": 9,
       "end_line": 25,
       "file": "object/integer_test.go",
       "id": "object.TestInteger_hashKey",
@@ -66856,6 +67930,8 @@
       "test": true
     },
     {
+      "body_end_line": 913,
+      "body_line": 885,
       "end_line": 914,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelBlockGiven",
@@ -66867,6 +67943,8 @@
       "test": true
     },
     {
+      "body_end_line": 313,
+      "body_line": 266,
       "end_line": 314,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelClass",
@@ -66878,6 +67956,8 @@
       "test": true
     },
     {
+      "body_end_line": 881,
+      "body_line": 832,
       "end_line": 882,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelExtend",
@@ -66889,6 +67969,8 @@
       "test": true
     },
     {
+      "body_end_line": 262,
+      "body_line": 248,
       "end_line": 263,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelIsNil",
@@ -66900,6 +67982,8 @@
       "test": true
     },
     {
+      "body_end_line": 244,
+      "body_line": 16,
       "end_line": 245,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelMethods",
@@ -66911,6 +67995,8 @@
       "test": true
     },
     {
+      "body_end_line": 1097,
+      "body_line": 1040,
       "end_line": 1098,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelRaise",
@@ -66922,6 +68008,8 @@
       "test": true
     },
     {
+      "body_end_line": 828,
+      "body_line": 317,
       "end_line": 829,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelRequire",
@@ -66933,6 +68021,8 @@
       "test": true
     },
     {
+      "body_end_line": 1006,
+      "body_line": 917,
       "end_line": 1007,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelTap",
@@ -66944,6 +68034,8 @@
       "test": true
     },
     {
+      "body_end_line": 1036,
+      "body_line": 1010,
       "end_line": 1037,
       "file": "object/kernel_test.go",
       "id": "object.TestKernelToS",
@@ -66955,6 +68047,8 @@
       "test": true
     },
     {
+      "body_end_line": 195,
+      "body_line": 88,
       "end_line": 196,
       "file": "object/module_test.go",
       "id": "object.TestModuleAncestors",
@@ -66966,6 +68060,8 @@
       "test": true
     },
     {
+      "body_end_line": 631,
+      "body_line": 450,
       "end_line": 632,
       "file": "object/module_test.go",
       "id": "object.TestModuleAppendFeatures",
@@ -66977,6 +68073,8 @@
       "test": true
     },
     {
+      "body_end_line": 704,
+      "body_line": 635,
       "end_line": 705,
       "file": "object/module_test.go",
       "id": "object.TestModuleInclude",
@@ -66988,6 +68086,8 @@
       "test": true
     },
     {
+      "body_end_line": 232,
+      "body_line": 199,
       "end_line": 233,
       "file": "object/module_test.go",
       "id": "object.TestModuleIncludedModules",
@@ -66999,6 +68099,8 @@
       "test": true
     },
     {
+      "body_end_line": 446,
+      "body_line": 236,
       "end_line": 447,
       "file": "object/module_test.go",
       "id": "object.TestModuleInstanceMethods",
@@ -67010,6 +68112,8 @@
       "test": true
     },
     {
+      "body_end_line": 84,
+      "body_line": 31,
       "end_line": 85,
       "file": "object/module_test.go",
       "id": "object.TestModuleToS",
@@ -67021,6 +68125,8 @@
       "test": true
     },
     {
+      "body_end_line": 27,
+      "body_line": 12,
       "end_line": 28,
       "file": "object/module_test.go",
       "id": "object.TestModule_hashKey",
@@ -67032,6 +68138,8 @@
       "test": true
     },
     {
+      "body_end_line": 74,
+      "body_line": 12,
       "end_line": 75,
       "file": "object/class_test.go",
       "id": "object.TestNewClass",
@@ -67043,6 +68151,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 6,
       "end_line": 22,
       "file": "object/nil_test.go",
       "id": "object.TestNilIsNil",
@@ -67054,6 +68164,8 @@
       "test": true
     },
     {
+      "body_end_line": 149,
+      "body_line": 108,
       "end_line": 150,
       "file": "object/proc_test.go",
       "id": "object.TestProcCall",
@@ -67065,6 +68177,8 @@
       "test": true
     },
     {
+      "body_end_line": 172,
+      "body_line": 25,
       "end_line": 173,
       "file": "object/send_test.go",
       "id": "object.TestSend",
@@ -67076,6 +68190,8 @@
       "test": true
     },
     {
+      "body_end_line": 90,
+      "body_line": 65,
       "end_line": 91,
       "file": "object/string_test.go",
       "id": "object.TestStringAdd",
@@ -67087,6 +68203,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 6,
       "end_line": 22,
       "file": "object/string_test.go",
       "id": "object.TestString_hashKey",
@@ -67098,6 +68216,8 @@
       "test": true
     },
     {
+      "body_end_line": 35,
+      "body_line": 25,
       "end_line": 36,
       "file": "object/symbol_test.go",
       "id": "object.TestSymbolToS",
@@ -67109,6 +68229,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 6,
       "end_line": 22,
       "file": "object/symbol_test.go",
       "id": "object.TestSymbol_hashKey",
@@ -67120,6 +68242,8 @@
       "test": true
     },
     {
+      "body_end_line": 47,
+      "body_line": 8,
       "end_line": 48,
       "file": "object/method_set_test.go",
       "id": "object.TestWithArity",
@@ -67131,6 +68255,8 @@
       "test": true
     },
     {
+      "body_end_line": 308,
+      "body_line": 285,
       "end_line": 309,
       "file": "object/environment_test.go",
       "id": "object.TestWithScopedLocalVariables",
@@ -67142,6 +68268,8 @@
       "test": true
     },
     {
+      "body_end_line": 207,
+      "body_line": 175,
       "end_line": 208,
       "file": "object/hash_test.go",
       "id": "object.Test_hash",
@@ -67153,6 +68281,8 @@
       "test": true
     },
     {
+      "body_end_line": 574,
+      "body_line": 543,
       "end_line": 575,
       "file": "object/environment_test.go",
       "id": "object.Test_localVariableGuardClone",
@@ -67164,6 +68294,8 @@
       "test": true
     },
     {
+      "body_end_line": 431,
+      "body_line": 365,
       "end_line": 432,
       "file": "object/environment_test.go",
       "id": "object.Test_localVariableGuardGet",
@@ -67175,6 +68307,8 @@
       "test": true
     },
     {
+      "body_end_line": 464,
+      "body_line": 435,
       "end_line": 465,
       "file": "object/environment_test.go",
       "id": "object.Test_localVariableGuardGetAll",
@@ -67186,6 +68320,8 @@
       "test": true
     },
     {
+      "body_end_line": 361,
+      "body_line": 312,
       "end_line": 362,
       "file": "object/environment_test.go",
       "id": "object.Test_localVariableGuardSet",
@@ -67197,6 +68333,8 @@
       "test": true
     },
     {
+      "body_end_line": 539,
+      "body_line": 468,
       "end_line": 540,
       "file": "object/environment_test.go",
       "id": "object.Test_localVariableGuardUnset",
@@ -67208,6 +68346,8 @@
       "test": true
     },
     {
+      "body_end_line": 61,
+      "body_line": 25,
       "end_line": 62,
       "file": "object/string_test.go",
       "id": "object.Test_stringify",
@@ -67239,6 +68379,8 @@
       "test": false
     },
     {
+      "body_end_line": 521,
+      "body_line": 521,
       "end_line": 521,
       "file": "object/exception.go",
       "id": "object.TypeError.Class",
@@ -67251,6 +68393,8 @@
       "test": false
     },
     {
+      "body_end_line": 514,
+      "body_line": 514,
       "end_line": 514,
       "file": "object/exception.go",
       "id": "object.TypeError.Error",
@@ -67263,6 +68407,8 @@
       "test": false
     },
     {
+      "body_end_line": 513,
+      "body_line": 513,
       "end_line": 513,
       "file": "object/exception.go",
       "id": "object.TypeError.Inspect",
@@ -67275,6 +68421,8 @@
       "test": false
     },
     {
+      "body_end_line": 510,
+      "body_line": 510,
       "end_line": 510,
       "file": "object/exception.go",
       "id": "object.TypeError.Type",
@@ -67287,6 +68435,8 @@
       "test": false
     },
     {
+      "body_end_line": 517,
+      "body_line": 517,
       "end_line": 518,
       "file": "object/exception.go",
       "id": "object.TypeError.setErrorMessage",
@@ -67299,6 +68449,8 @@
       "test": false
     },
     {
+      "body_end_line": 49,
+      "body_line": 46,
       "end_line": 50,
       "file": "object/environment.go",
       "id": "object.WithScopedLocalVariables",
@@ -67320,6 +68472,8 @@
       "test": false
     },
     {
+      "body_end_line": 343,
+      "body_line": 343,
       "end_line": 343,
       "file": "object/exception.go",
       "id": "object.ZeroDivisionError.Class",
@@ -67332,6 +68486,8 @@
       "test": false
     },
     {
+      "body_end_line": 336,
+      "body_line": 336,
       "end_line": 336,
       "file": "object/exception.go",
       "id": "object.ZeroDivisionError.Error",
@@ -67344,6 +68500,8 @@
       "test": false
     },
     {
+      "body_end_line": 335,
+      "body_line": 335,
       "end_line": 335,
       "file": "object/exception.go",
       "id": "object.ZeroDivisionError.Inspect",
@@ -67356,6 +68514,8 @@
       "test": false
     },
     {
+      "body_end_line": 332,
+      "body_line": 332,
       "end_line": 332,
       "file": "object/exception.go",
       "id": "object.ZeroDivisionError.Type",
@@ -67368,6 +68528,8 @@
       "test": false
     },
     {
+      "body_end_line": 339,
+      "body_line": 339,
       "end_line": 340,
       "file": "object/exception.go",
       "id": "object.ZeroDivisionError.setErrorMessage",
@@ -67420,6 +68582,8 @@
       "test": false
     },
     {
+      "body_end_line": 67,
+      "body_line": 65,
       "end_line": 68,
       "file": "object/array.go",
       "id": "object.arrayPush",
@@ -67431,6 +68595,8 @@
       "test": false
     },
     {
+      "body_end_line": 73,
+      "body_line": 71,
       "end_line": 74,
       "file": "object/array.go",
       "id": "object.arrayUnshift",
@@ -67452,6 +68618,8 @@
       "test": false
     },
     {
+      "body_end_line": 34,
+      "body_line": 34,
       "end_line": 34,
       "file": "object/basic_object.go",
       "id": "object.basicObject.Class",
@@ -67464,6 +68632,8 @@
       "test": false
     },
     {
+      "body_end_line": 27,
+      "body_line": 26,
       "end_line": 28,
       "file": "object/basic_object.go",
       "id": "object.basicObject.Inspect",
@@ -67476,6 +68646,8 @@
       "test": false
     },
     {
+      "body_end_line": 31,
+      "body_line": 31,
       "end_line": 31,
       "file": "object/basic_object.go",
       "id": "object.basicObject.Type",
@@ -67508,6 +68680,8 @@
       "test": false
     },
     {
+      "body_end_line": 55,
+      "body_line": 55,
       "end_line": 56,
       "file": "object/basic_object.go",
       "id": "object.basicObjectInitialize",
@@ -67519,6 +68693,8 @@
       "test": false
     },
     {
+      "body_end_line": 51,
+      "body_line": 44,
       "end_line": 52,
       "file": "object/basic_object.go",
       "id": "object.basicObjectMethodMissing",
@@ -67540,6 +68716,8 @@
       "test": false
     },
     {
+      "body_end_line": 67,
+      "body_line": 59,
       "end_line": 68,
       "file": "object/boolean.go",
       "id": "object.booleanEq",
@@ -67561,6 +68739,8 @@
       "test": false
     },
     {
+      "body_end_line": 79,
+      "body_line": 71,
       "end_line": 80,
       "file": "object/boolean.go",
       "id": "object.booleanNeq",
@@ -67592,6 +68772,8 @@
       "test": false
     },
     {
+      "body_end_line": 36,
+      "body_line": 36,
       "end_line": 36,
       "file": "object/call_context.go",
       "id": "object.callContext.Env",
@@ -67604,6 +68786,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 38,
       "end_line": 39,
       "file": "object/call_context.go",
       "id": "object.callContext.Eval",
@@ -67616,6 +68800,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 40,
       "end_line": 40,
       "file": "object/call_context.go",
       "id": "object.callContext.Receiver",
@@ -67628,6 +68814,8 @@
       "test": false
     },
     {
+      "body_end_line": 435,
+      "body_line": 431,
       "end_line": 436,
       "file": "object/integer_test.go",
       "id": "object.checkError",
@@ -67639,6 +68827,8 @@
       "test": true
     },
     {
+      "body_end_line": 443,
+      "body_line": 439,
       "end_line": 444,
       "file": "object/integer_test.go",
       "id": "object.checkResult",
@@ -67660,6 +68850,8 @@
       "test": false
     },
     {
+      "body_end_line": 93,
+      "body_line": 90,
       "end_line": 94,
       "file": "object/class.go",
       "id": "object.class.Class",
@@ -67672,6 +68864,8 @@
       "test": false
     },
     {
+      "body_end_line": 86,
+      "body_line": 86,
       "end_line": 87,
       "file": "object/class.go",
       "id": "object.class.Inspect",
@@ -67684,6 +68878,8 @@
       "test": false
     },
     {
+      "body_end_line": 99,
+      "body_line": 99,
       "end_line": 100,
       "file": "object/class.go",
       "id": "object.class.Methods",
@@ -67696,6 +68892,8 @@
       "test": false
     },
     {
+      "body_end_line": 112,
+      "body_line": 112,
       "end_line": 112,
       "file": "object/class.go",
       "id": "object.class.Name",
@@ -67708,6 +68906,8 @@
       "test": false
     },
     {
+      "body_end_line": 110,
+      "body_line": 110,
       "end_line": 111,
       "file": "object/class.go",
       "id": "object.class.New",
@@ -67720,6 +68920,8 @@
       "test": false
     },
     {
+      "body_end_line": 96,
+      "body_line": 96,
       "end_line": 97,
       "file": "object/class.go",
       "id": "object.class.SuperClass",
@@ -67732,6 +68934,8 @@
       "test": false
     },
     {
+      "body_end_line": 88,
+      "body_line": 88,
       "end_line": 88,
       "file": "object/class.go",
       "id": "object.class.Type",
@@ -67744,6 +68948,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 107,
       "end_line": 108,
       "file": "object/class.go",
       "id": "object.class.addMethod",
@@ -67756,6 +68962,8 @@
       "test": false
     },
     {
+      "body_end_line": 104,
+      "body_line": 102,
       "end_line": 105,
       "file": "object/class.go",
       "id": "object.class.hashKey",
@@ -67788,6 +68996,8 @@
       "test": false
     },
     {
+      "body_end_line": 163,
+      "body_line": 163,
       "end_line": 164,
       "file": "object/class.go",
       "id": "object.classInitialize",
@@ -67809,6 +69019,8 @@
       "test": false
     },
     {
+      "body_end_line": 127,
+      "body_line": 127,
       "end_line": 127,
       "file": "object/class.go",
       "id": "object.classInstance.Class",
@@ -67821,6 +69033,8 @@
       "test": false
     },
     {
+      "body_end_line": 126,
+      "body_line": 126,
       "end_line": 126,
       "file": "object/class.go",
       "id": "object.classInstance.Inspect",
@@ -67833,6 +69047,8 @@
       "test": false
     },
     {
+      "body_end_line": 128,
+      "body_line": 128,
       "end_line": 128,
       "file": "object/class.go",
       "id": "object.classInstance.Type",
@@ -67855,6 +69071,8 @@
       "test": false
     },
     {
+      "body_end_line": 159,
+      "body_line": 143,
       "end_line": 160,
       "file": "object/class.go",
       "id": "object.classNew",
@@ -67866,6 +69084,8 @@
       "test": false
     },
     {
+      "body_end_line": 139,
+      "body_line": 131,
       "end_line": 140,
       "file": "object/class.go",
       "id": "object.classSuperclass",
@@ -67927,6 +69147,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 25,
       "end_line": 29,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.Class",
@@ -67939,6 +69161,8 @@
       "test": false
     },
     {
+      "body_end_line": 21,
+      "body_line": 18,
       "end_line": 22,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.Inspect",
@@ -67951,6 +69175,8 @@
       "test": false
     },
     {
+      "body_end_line": 30,
+      "body_line": 30,
       "end_line": 30,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.Methods",
@@ -67963,6 +69189,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 40,
       "end_line": 40,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.Name",
@@ -67975,6 +69203,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 38,
       "end_line": 39,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.New",
@@ -67987,6 +69217,8 @@
       "test": false
     },
     {
+      "body_end_line": 35,
+      "body_line": 32,
       "end_line": 36,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.SuperClass",
@@ -67999,6 +69231,8 @@
       "test": false
     },
     {
+      "body_end_line": 23,
+      "body_line": 23,
       "end_line": 23,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.Type",
@@ -68011,6 +69245,8 @@
       "test": false
     },
     {
+      "body_end_line": 42,
+      "body_line": 42,
       "end_line": 43,
       "file": "object/eigenclass.go",
       "id": "object.eigenclass.addMethod",
@@ -68033,6 +69269,8 @@
       "test": false
     },
     {
+      "body_end_line": 87,
+      "body_line": 87,
       "end_line": 87,
       "file": "object/environment.go",
       "id": "object.envEntryInfo.Env",
@@ -68045,6 +69283,8 @@
       "test": false
     },
     {
+      "body_end_line": 86,
+      "body_line": 86,
       "end_line": 86,
       "file": "object/environment.go",
       "id": "object.envEntryInfo.Name",
@@ -68067,6 +69307,8 @@
       "test": false
     },
     {
+      "body_end_line": 211,
+      "body_line": 211,
       "end_line": 212,
       "file": "object/environment.go",
       "id": "object.environment.Clone",
@@ -68079,6 +69321,8 @@
       "test": false
     },
     {
+      "body_end_line": 207,
+      "body_line": 205,
       "end_line": 208,
       "file": "object/environment.go",
       "id": "object.environment.Enclose",
@@ -68091,6 +69335,8 @@
       "test": false
     },
     {
+      "body_end_line": 168,
+      "body_line": 164,
       "end_line": 169,
       "file": "object/environment.go",
       "id": "object.environment.Get",
@@ -68103,6 +69349,8 @@
       "test": false
     },
     {
+      "body_end_line": 172,
+      "body_line": 172,
       "end_line": 173,
       "file": "object/environment.go",
       "id": "object.environment.GetAll",
@@ -68115,6 +69363,8 @@
       "test": false
     },
     {
+      "body_end_line": 200,
+      "body_line": 200,
       "end_line": 201,
       "file": "object/environment.go",
       "id": "object.environment.Outer",
@@ -68127,6 +69377,8 @@
       "test": false
     },
     {
+      "body_end_line": 179,
+      "body_line": 178,
       "end_line": 180,
       "file": "object/environment.go",
       "id": "object.environment.Set",
@@ -68139,6 +69391,8 @@
       "test": false
     },
     {
+      "body_end_line": 189,
+      "body_line": 184,
       "end_line": 190,
       "file": "object/environment.go",
       "id": "object.environment.SetGlobal",
@@ -68151,6 +69405,8 @@
       "test": false
     },
     {
+      "body_end_line": 226,
+      "body_line": 224,
       "end_line": 227,
       "file": "object/environment.go",
       "id": "object.environment.String",
@@ -68163,6 +69419,8 @@
       "test": false
     },
     {
+      "body_end_line": 195,
+      "body_line": 193,
       "end_line": 196,
       "file": "object/environment.go",
       "id": "object.environment.Unset",
@@ -68175,6 +69433,8 @@
       "test": false
     },
     {
+      "body_end_line": 220,
+      "body_line": 215,
       "end_line": 221,
       "file": "object/environment.go",
       "id": "object.environment.clone",
@@ -68207,6 +69467,8 @@
       "test": false
     },
     {
+      "body_end_line": 230,
+      "body_line": 207,
       "end_line": 231,
       "file": "object/exception.go",
       "id": "object.exceptionClassException",
@@ -68228,6 +69490,8 @@
       "test": false
     },
     {
+      "body_end_line": 258,
+      "body_line": 234,
       "end_line": 259,
       "file": "object/exception.go",
       "id": "object.exceptionException",
@@ -68239,6 +69503,8 @@
       "test": false
     },
     {
+      "body_end_line": 203,
+      "body_line": 187,
       "end_line": 204,
       "file": "object/exception.go",
       "id": "object.exceptionInitialize",
@@ -68260,6 +69526,8 @@
       "test": false
     },
     {
+      "body_end_line": 266,
+      "body_line": 262,
       "end_line": 267,
       "file": "object/exception.go",
       "id": "object.exceptionToS",
@@ -68301,6 +69569,8 @@
       "test": false
     },
     {
+      "body_end_line": 276,
+      "body_line": 276,
       "end_line": 276,
       "file": "object/ruby_object.go",
       "id": "object.extendedObject.Class",
@@ -68313,6 +69583,8 @@
       "test": false
     },
     {
+      "body_end_line": 278,
+      "body_line": 278,
       "end_line": 279,
       "file": "object/ruby_object.go",
       "id": "object.extendedObject.addMethod",
@@ -68325,6 +69597,8 @@
       "test": false
     },
     {
+      "body_end_line": 30,
+      "body_line": 22,
       "end_line": 31,
       "file": "object/proc.go",
       "id": "object.extractBlockFromArgs",
@@ -68366,6 +69640,8 @@
       "test": false
     },
     {
+      "body_end_line": 91,
+      "body_line": 81,
       "end_line": 92,
       "file": "object/file.go",
       "id": "object.fileDirname",
@@ -68377,6 +69653,8 @@
       "test": false
     },
     {
+      "body_end_line": 77,
+      "body_line": 46,
       "end_line": 78,
       "file": "object/file.go",
       "id": "object.fileExpandPath",
@@ -68398,6 +69676,8 @@
       "test": false
     },
     {
+      "body_end_line": 143,
+      "body_line": 143,
       "end_line": 144,
       "file": "object/exception.go",
       "id": "object.formatException",
@@ -68419,6 +69699,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 101,
       "end_line": 108,
       "file": "object/ruby_object.go",
       "id": "object.functionParameters.defaultParamCount",
@@ -68431,6 +69713,8 @@
       "test": false
     },
     {
+      "body_end_line": 116,
+      "body_line": 110,
       "end_line": 117,
       "file": "object/ruby_object.go",
       "id": "object.functionParameters.mandatoryParams",
@@ -68443,6 +69727,8 @@
       "test": false
     },
     {
+      "body_end_line": 125,
+      "body_line": 119,
       "end_line": 126,
       "file": "object/ruby_object.go",
       "id": "object.functionParameters.optionalParams",
@@ -68455,6 +69741,8 @@
       "test": false
     },
     {
+      "body_end_line": 136,
+      "body_line": 128,
       "end_line": 137,
       "file": "object/ruby_object.go",
       "id": "object.functionParameters.separateDefaultParams",
@@ -68467,6 +69755,8 @@
       "test": false
     },
     {
+      "body_end_line": 18,
+      "body_line": 4,
       "end_line": 19,
       "file": "object/introspect.go",
       "id": "object.getMethods",
@@ -68478,6 +69768,8 @@
       "test": false
     },
     {
+      "body_end_line": 39,
+      "body_line": 33,
       "end_line": 40,
       "file": "object/hash.go",
       "id": "object.hash",
@@ -68519,6 +69811,8 @@
       "test": false
     },
     {
+      "body_end_line": 29,
+      "body_line": 29,
       "end_line": 30,
       "file": "object/hash.go",
       "id": "object.hashKey.bytes",
@@ -68561,6 +69855,8 @@
       "test": false
     },
     {
+      "body_end_line": 17,
+      "body_line": 17,
       "end_line": 18,
       "file": "object/array.go",
       "id": "object.init#object/array.go:16",
@@ -68572,6 +69868,8 @@
       "test": false
     },
     {
+      "body_end_line": 16,
+      "body_line": 16,
       "end_line": 17,
       "file": "object/basic_object.go",
       "id": "object.init#object/basic_object.go:15",
@@ -68583,6 +69881,8 @@
       "test": false
     },
     {
+      "body_end_line": 16,
+      "body_line": 15,
       "end_line": 17,
       "file": "object/boolean.go",
       "id": "object.init#object/boolean.go:14",
@@ -68594,6 +69894,8 @@
       "test": false
     },
     {
+      "body_end_line": 24,
+      "body_line": 23,
       "end_line": 25,
       "file": "object/class.go",
       "id": "object.init#object/class.go:22",
@@ -68605,6 +69907,8 @@
       "test": false
     },
     {
+      "body_end_line": 6,
+      "body_line": 6,
       "end_line": 7,
       "file": "object/comparable.go",
       "id": "object.init#object/comparable.go:5",
@@ -68616,6 +69920,8 @@
       "test": false
     },
     {
+      "body_end_line": 139,
+      "body_line": 129,
       "end_line": 140,
       "file": "object/exception.go",
       "id": "object.init#object/exception.go:128",
@@ -68627,6 +69933,8 @@
       "test": false
     },
     {
+      "body_end_line": 18,
+      "body_line": 18,
       "end_line": 19,
       "file": "object/file.go",
       "id": "object.init#object/file.go:17",
@@ -68638,6 +69946,8 @@
       "test": false
     },
     {
+      "body_end_line": 20,
+      "body_line": 20,
       "end_line": 21,
       "file": "object/hash.go",
       "id": "object.init#object/hash.go:19",
@@ -68649,6 +69959,8 @@
       "test": false
     },
     {
+      "body_end_line": 10,
+      "body_line": 10,
       "end_line": 11,
       "file": "object/integer.go",
       "id": "object.init#object/integer.go:9",
@@ -68660,6 +69972,8 @@
       "test": false
     },
     {
+      "body_end_line": 19,
+      "body_line": 19,
       "end_line": 20,
       "file": "object/kernel.go",
       "id": "object.init#object/kernel.go:18",
@@ -68671,6 +69985,8 @@
       "test": false
     },
     {
+      "body_end_line": 20,
+      "body_line": 19,
       "end_line": 21,
       "file": "object/module.go",
       "id": "object.init#object/module.go:18",
@@ -68682,6 +69998,8 @@
       "test": false
     },
     {
+      "body_end_line": 12,
+      "body_line": 12,
       "end_line": 13,
       "file": "object/nil.go",
       "id": "object.init#object/nil.go:11",
@@ -68693,6 +70011,8 @@
       "test": false
     },
     {
+      "body_end_line": 14,
+      "body_line": 14,
       "end_line": 15,
       "file": "object/object.go",
       "id": "object.init#object/object.go:13",
@@ -68704,6 +70024,8 @@
       "test": false
     },
     {
+      "body_end_line": 18,
+      "body_line": 18,
       "end_line": 19,
       "file": "object/proc.go",
       "id": "object.init#object/proc.go:17",
@@ -68715,6 +70037,8 @@
       "test": false
     },
     {
+      "body_end_line": 19,
+      "body_line": 19,
       "end_line": 20,
       "file": "object/string.go",
       "id": "object.init#object/string.go:18",
@@ -68726,6 +70050,8 @@
       "test": false
     },
     {
+      "body_end_line": 16,
+      "body_line": 16,
       "end_line": 17,
       "file": "object/symbol.go",
       "id": "object.init#object/symbol.go:15",
@@ -68747,6 +70073,8 @@
       "test": false
     },
     {
+      "body_end_line": 81,
+      "body_line": 76,
       "end_line": 82,
       "file": "object/integer.go",
       "id": "object.integerAdd",
@@ -68778,6 +70106,8 @@
       "test": false
     },
     {
+      "body_end_line": 63,
+      "body_line": 55,
       "end_line": 64,
       "file": "object/integer.go",
       "id": "object.integerDiv",
@@ -68789,6 +70119,8 @@
       "test": false
     },
     {
+      "body_end_line": 144,
+      "body_line": 133,
       "end_line": 145,
       "file": "object/integer.go",
       "id": "object.integerEq",
@@ -68800,6 +70132,8 @@
       "test": false
     },
     {
+      "body_end_line": 129,
+      "body_line": 118,
       "end_line": 130,
       "file": "object/integer.go",
       "id": "object.integerGt",
@@ -68811,6 +70145,8 @@
       "test": false
     },
     {
+      "body_end_line": 192,
+      "body_line": 181,
       "end_line": 193,
       "file": "object/integer.go",
       "id": "object.integerGte",
@@ -68822,6 +70158,8 @@
       "test": false
     },
     {
+      "body_end_line": 114,
+      "body_line": 103,
       "end_line": 115,
       "file": "object/integer.go",
       "id": "object.integerLt",
@@ -68833,6 +70171,8 @@
       "test": false
     },
     {
+      "body_end_line": 207,
+      "body_line": 196,
       "end_line": 208,
       "file": "object/integer.go",
       "id": "object.integerLte",
@@ -68854,6 +70194,8 @@
       "test": false
     },
     {
+      "body_end_line": 99,
+      "body_line": 94,
       "end_line": 100,
       "file": "object/integer.go",
       "id": "object.integerModulo",
@@ -68865,6 +70207,8 @@
       "test": false
     },
     {
+      "body_end_line": 72,
+      "body_line": 67,
       "end_line": 73,
       "file": "object/integer.go",
       "id": "object.integerMul",
@@ -68876,6 +70220,8 @@
       "test": false
     },
     {
+      "body_end_line": 159,
+      "body_line": 148,
       "end_line": 160,
       "file": "object/integer.go",
       "id": "object.integerNeq",
@@ -68887,6 +70233,8 @@
       "test": false
     },
     {
+      "body_end_line": 177,
+      "body_line": 163,
       "end_line": 178,
       "file": "object/integer.go",
       "id": "object.integerSpaceship",
@@ -68898,6 +70246,8 @@
       "test": false
     },
     {
+      "body_end_line": 90,
+      "body_line": 85,
       "end_line": 91,
       "file": "object/integer.go",
       "id": "object.integerSub",
@@ -68909,6 +70259,8 @@
       "test": false
     },
     {
+      "body_end_line": 227,
+      "body_line": 223,
       "end_line": 228,
       "file": "object/kernel.go",
       "id": "object.kernelBlockGiven",
@@ -68920,6 +70272,8 @@
       "test": false
     },
     {
+      "body_end_line": 132,
+      "body_line": 128,
       "end_line": 133,
       "file": "object/kernel.go",
       "id": "object.kernelClass",
@@ -68931,6 +70285,8 @@
       "test": false
     },
     {
+      "body_end_line": 219,
+      "body_line": 199,
       "end_line": 220,
       "file": "object/kernel.go",
       "id": "object.kernelExtend",
@@ -68942,6 +70298,8 @@
       "test": false
     },
     {
+      "body_end_line": 124,
+      "body_line": 124,
       "end_line": 125,
       "file": "object/kernel.go",
       "id": "object.kernelIsNil",
@@ -68963,6 +70321,8 @@
       "test": false
     },
     {
+      "body_end_line": 81,
+      "body_line": 57,
       "end_line": 82,
       "file": "object/kernel.go",
       "id": "object.kernelMethods",
@@ -68984,6 +70344,8 @@
       "test": false
     },
     {
+      "body_end_line": 120,
+      "body_line": 111,
       "end_line": 121,
       "file": "object/kernel.go",
       "id": "object.kernelPrivateMethods",
@@ -68995,6 +70357,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 98,
       "end_line": 108,
       "file": "object/kernel.go",
       "id": "object.kernelProtectedMethods",
@@ -69006,6 +70370,8 @@
       "test": false
     },
     {
+      "body_end_line": 94,
+      "body_line": 85,
       "end_line": 95,
       "file": "object/kernel.go",
       "id": "object.kernelPublicMethods",
@@ -69017,6 +70383,8 @@
       "test": false
     },
     {
+      "body_end_line": 53,
+      "body_line": 48,
       "end_line": 54,
       "file": "object/kernel.go",
       "id": "object.kernelPuts",
@@ -69028,6 +70396,8 @@
       "test": false
     },
     {
+      "body_end_line": 263,
+      "body_line": 246,
       "end_line": 264,
       "file": "object/kernel.go",
       "id": "object.kernelRaise",
@@ -69039,6 +70409,8 @@
       "test": false
     },
     {
+      "body_end_line": 195,
+      "body_line": 136,
       "end_line": 196,
       "file": "object/kernel.go",
       "id": "object.kernelRequire",
@@ -69050,6 +70422,8 @@
       "test": false
     },
     {
+      "body_end_line": 242,
+      "body_line": 231,
       "end_line": 243,
       "file": "object/kernel.go",
       "id": "object.kernelTap",
@@ -69061,6 +70435,8 @@
       "test": false
     },
     {
+      "body_end_line": 44,
+      "body_line": 39,
       "end_line": 45,
       "file": "object/kernel.go",
       "id": "object.kernelToS",
@@ -69102,6 +70478,8 @@
       "test": false
     },
     {
+      "body_end_line": 153,
+      "body_line": 150,
       "end_line": 154,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.Clone",
@@ -69114,6 +70492,8 @@
       "test": false
     },
     {
+      "body_end_line": 131,
+      "body_line": 128,
       "end_line": 132,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.Get",
@@ -69126,6 +70506,8 @@
       "test": false
     },
     {
+      "body_end_line": 139,
+      "body_line": 135,
       "end_line": 140,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.GetAll",
@@ -69138,6 +70520,8 @@
       "test": false
     },
     {
+      "body_end_line": 124,
+      "body_line": 121,
       "end_line": 125,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.Set",
@@ -69150,6 +70534,8 @@
       "test": false
     },
     {
+      "body_end_line": 146,
+      "body_line": 143,
       "end_line": 147,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.Unset",
@@ -69162,6 +70548,8 @@
       "test": false
     },
     {
+      "body_end_line": 117,
+      "body_line": 115,
       "end_line": 118,
       "file": "object/environment.go",
       "id": "object.localVariableGuard.isLocalVariable",
@@ -69204,6 +70592,8 @@
       "test": false
     },
     {
+      "body_end_line": 55,
+      "body_line": 55,
       "end_line": 56,
       "file": "object/method_set.go",
       "id": "object.method.Call",
@@ -69216,6 +70606,8 @@
       "test": false
     },
     {
+      "body_end_line": 57,
+      "body_line": 57,
       "end_line": 57,
       "file": "object/method_set.go",
       "id": "object.method.Visibility",
@@ -69228,6 +70620,8 @@
       "test": false
     },
     {
+      "body_end_line": 70,
+      "body_line": 59,
       "end_line": 71,
       "file": "object/send.go",
       "id": "object.methodMissing",
@@ -69249,6 +70643,8 @@
       "test": false
     },
     {
+      "body_end_line": 96,
+      "body_line": 95,
       "end_line": 97,
       "file": "object/method_set.go",
       "id": "object.methodSet.Get",
@@ -69261,6 +70657,8 @@
       "test": false
     },
     {
+      "body_end_line": 91,
+      "body_line": 87,
       "end_line": 92,
       "file": "object/method_set.go",
       "id": "object.methodSet.GetAll",
@@ -69273,6 +70671,8 @@
       "test": false
     },
     {
+      "body_end_line": 100,
+      "body_line": 100,
       "end_line": 101,
       "file": "object/method_set.go",
       "id": "object.methodSet.Set",
@@ -69295,6 +70695,8 @@
       "test": false
     },
     {
+      "body_end_line": 23,
+      "body_line": 13,
       "end_line": 24,
       "file": "object/mixin.go",
       "id": "object.mixin.Methods",
@@ -69307,6 +70709,8 @@
       "test": false
     },
     {
+      "body_end_line": 115,
+      "body_line": 97,
       "end_line": 116,
       "file": "object/module.go",
       "id": "object.moduleAncestors",
@@ -69318,6 +70722,8 @@
       "test": false
     },
     {
+      "body_end_line": 234,
+      "body_line": 205,
       "end_line": 235,
       "file": "object/module.go",
       "id": "object.moduleAppendFeatures",
@@ -69339,6 +70745,8 @@
       "test": false
     },
     {
+      "body_end_line": 201,
+      "body_line": 184,
       "end_line": 202,
       "file": "object/module.go",
       "id": "object.moduleInclude",
@@ -69350,6 +70758,8 @@
       "test": false
     },
     {
+      "body_end_line": 138,
+      "body_line": 119,
       "end_line": 139,
       "file": "object/module.go",
       "id": "object.moduleIncludedModules",
@@ -69371,6 +70781,8 @@
       "test": false
     },
     {
+      "body_end_line": 180,
+      "body_line": 170,
       "end_line": 181,
       "file": "object/module.go",
       "id": "object.modulePrivateInstanceMethods",
@@ -69382,6 +70794,8 @@
       "test": false
     },
     {
+      "body_end_line": 166,
+      "body_line": 156,
       "end_line": 167,
       "file": "object/module.go",
       "id": "object.moduleProtectedInstanceMethods",
@@ -69393,6 +70807,8 @@
       "test": false
     },
     {
+      "body_end_line": 152,
+      "body_line": 142,
       "end_line": 153,
       "file": "object/module.go",
       "id": "object.modulePublicInstanceMethods",
@@ -69404,6 +70820,8 @@
       "test": false
     },
     {
+      "body_end_line": 93,
+      "body_line": 85,
       "end_line": 94,
       "file": "object/module.go",
       "id": "object.moduleToS",
@@ -69415,6 +70833,8 @@
       "test": false
     },
     {
+      "body_end_line": 15,
+      "body_line": 12,
       "end_line": 16,
       "file": "object/ruby_object_test.go",
       "id": "object.mustCall",
@@ -69436,6 +70856,8 @@
       "test": false
     },
     {
+      "body_end_line": 49,
+      "body_line": 42,
       "end_line": 50,
       "file": "object/class.go",
       "id": "object.newClass",
@@ -69447,6 +70869,8 @@
       "test": false
     },
     {
+      "body_end_line": 72,
+      "body_line": 61,
       "end_line": 73,
       "file": "object/class.go",
       "id": "object.newClassWithEnv",
@@ -69458,6 +70882,8 @@
       "test": false
     },
     {
+      "body_end_line": 8,
+      "body_line": 4,
       "end_line": 9,
       "file": "object/eigenclass.go",
       "id": "object.newEigenclass",
@@ -69469,6 +70895,8 @@
       "test": false
     },
     {
+      "body_end_line": 4,
+      "body_line": 4,
       "end_line": 5,
       "file": "object/mixin.go",
       "id": "object.newMixin",
@@ -69480,6 +70908,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 31,
       "end_line": 39,
       "file": "object/module.go",
       "id": "object.newModule",
@@ -69511,6 +70941,8 @@
       "test": false
     },
     {
+      "body_end_line": 28,
+      "body_line": 28,
       "end_line": 29,
       "file": "object/nil.go",
       "id": "object.nilIsNil",
@@ -69542,6 +70974,8 @@
       "test": false
     },
     {
+      "body_end_line": 19,
+      "body_line": 19,
       "end_line": 19,
       "file": "object/nil.go",
       "id": "object.nilObject.Class",
@@ -69554,6 +70988,8 @@
       "test": false
     },
     {
+      "body_end_line": 17,
+      "body_line": 17,
       "end_line": 17,
       "file": "object/nil.go",
       "id": "object.nilObject.Inspect",
@@ -69566,6 +71002,8 @@
       "test": false
     },
     {
+      "body_end_line": 18,
+      "body_line": 18,
       "end_line": 18,
       "file": "object/nil.go",
       "id": "object.nilObject.Type",
@@ -69648,6 +71086,8 @@
       "test": false
     },
     {
+      "body_end_line": 80,
+      "body_line": 76,
       "end_line": 81,
       "file": "object/ruby_object.go",
       "id": "object.objects.String",
@@ -69660,6 +71100,8 @@
       "test": false
     },
     {
+      "body_end_line": 46,
+      "body_line": 46,
       "end_line": 47,
       "file": "object/method_set.go",
       "id": "object.privateMethod",
@@ -69701,6 +71143,8 @@
       "test": false
     },
     {
+      "body_end_line": 42,
+      "body_line": 42,
       "end_line": 43,
       "file": "object/method_set.go",
       "id": "object.protectedMethod",
@@ -69712,6 +71156,8 @@
       "test": false
     },
     {
+      "body_end_line": 38,
+      "body_line": 38,
       "end_line": 39,
       "file": "object/method_set.go",
       "id": "object.publicMethod",
@@ -69753,6 +71199,8 @@
       "test": false
     },
     {
+      "body_end_line": 104,
+      "body_line": 99,
       "end_line": 105,
       "file": "object/string.go",
       "id": "object.stringAdd",
@@ -69784,6 +71232,8 @@
       "test": false
     },
     {
+      "body_end_line": 90,
+      "body_line": 76,
       "end_line": 91,
       "file": "object/string.go",
       "id": "object.stringInitialize",
@@ -69805,6 +71255,8 @@
       "test": false
     },
     {
+      "body_end_line": 95,
+      "body_line": 94,
       "end_line": 96,
       "file": "object/string.go",
       "id": "object.stringToS",
@@ -69816,6 +71268,8 @@
       "test": false
     },
     {
+      "body_end_line": 64,
+      "body_line": 44,
       "end_line": 65,
       "file": "object/string.go",
       "id": "object.stringify",
@@ -69857,6 +71311,8 @@
       "test": false
     },
     {
+      "body_end_line": 49,
+      "body_line": 46,
       "end_line": 50,
       "file": "object/symbol.go",
       "id": "object.symbolToS",
@@ -69888,6 +71344,8 @@
       "test": true
     },
     {
+      "body_end_line": 21,
+      "body_line": 18,
       "end_line": 22,
       "file": "object/send_test.go",
       "id": "object.testRubyObject.Class",
@@ -69900,6 +71358,8 @@
       "test": true
     },
     {
+      "body_end_line": 16,
+      "body_line": 16,
       "end_line": 16,
       "file": "object/send_test.go",
       "id": "object.testRubyObject.Inspect",
@@ -69912,6 +71372,8 @@
       "test": true
     },
     {
+      "body_end_line": 15,
+      "body_line": 15,
       "end_line": 15,
       "file": "object/send_test.go",
       "id": "object.testRubyObject.Type",
@@ -69924,6 +71386,8 @@
       "test": true
     },
     {
+      "body_end_line": 450,
+      "body_line": 447,
       "end_line": 451,
       "file": "object/integer_test.go",
       "id": "object.toString",
@@ -69965,6 +71429,8 @@
       "test": false
     },
     {
+      "body_end_line": 34,
+      "body_line": 26,
       "end_line": 35,
       "file": "object/method_set.go",
       "id": "object.withArity",
@@ -70006,6 +71472,8 @@
       "test": false
     },
     {
+      "body_end_line": 40,
+      "body_line": 35,
       "end_line": 41,
       "file": "parser/error.go",
       "id": "parser.Errors.Error",
@@ -70018,6 +71486,8 @@
       "test": false
     },
     {
+      "body_end_line": 61,
+      "body_line": 47,
       "end_line": 62,
       "file": "parser/example_test.go",
       "id": "parser.ExampleParseExpr",
@@ -70029,6 +71499,8 @@
       "test": true
     },
     {
+      "body_end_line": 43,
+      "body_line": 13,
       "end_line": 44,
       "file": "parser/example_test.go",
       "id": "parser.ExampleParseFile",
@@ -70040,6 +71512,8 @@
       "test": true
     },
     {
+      "body_end_line": 65,
+      "body_line": 48,
       "end_line": 66,
       "file": "parser/error.go",
       "id": "parser.IsEOFError",
@@ -70051,6 +71525,8 @@
       "test": false
     },
     {
+      "body_end_line": 94,
+      "body_line": 74,
       "end_line": 95,
       "file": "parser/error.go",
       "id": "parser.IsEOFInsteadOfNewlineError",
@@ -70072,6 +71548,8 @@
       "test": false
     },
     {
+      "body_end_line": 21,
+      "body_line": 21,
       "end_line": 22,
       "file": "parser/error.go",
       "id": "parser.NewErrors",
@@ -70093,6 +71571,8 @@
       "test": false
     },
     {
+      "body_end_line": 137,
+      "body_line": 137,
       "end_line": 138,
       "file": "parser/interface.go",
       "id": "parser.ParseExpr",
@@ -70104,6 +71584,8 @@
       "test": false
     },
     {
+      "body_end_line": 129,
+      "body_line": 101,
       "end_line": 130,
       "file": "parser/interface.go",
       "id": "parser.ParseExprFrom",
@@ -70115,6 +71597,8 @@
       "test": false
     },
     {
+      "body_end_line": 92,
+      "body_line": 79,
       "end_line": 93,
       "file": "parser/interface.go",
       "id": "parser.ParseFile",
@@ -70126,6 +71610,8 @@
       "test": false
     },
     {
+      "body_end_line": 223,
+      "body_line": 142,
       "end_line": 224,
       "file": "parser/parser_test.go",
       "id": "parser.TestAssignment",
@@ -70137,6 +71623,8 @@
       "test": true
     },
     {
+      "body_end_line": 301,
+      "body_line": 227,
       "end_line": 302,
       "file": "parser/parser_test.go",
       "id": "parser.TestAssignmentOperator",
@@ -70148,6 +71636,8 @@
       "test": true
     },
     {
+      "body_end_line": 138,
+      "body_line": 33,
       "end_line": 139,
       "file": "parser/parser_test.go",
       "id": "parser.TestBlockCapture",
@@ -70159,6 +71649,8 @@
       "test": true
     },
     {
+      "body_end_line": 1704,
+      "body_line": 1605,
       "end_line": 1705,
       "file": "parser/parser_test.go",
       "id": "parser.TestBlockExpression",
@@ -70170,6 +71662,8 @@
       "test": true
     },
     {
+      "body_end_line": 2608,
+      "body_line": 2462,
       "end_line": 2609,
       "file": "parser/parser_test.go",
       "id": "parser.TestBlockExpressionParsing",
@@ -70181,6 +71675,8 @@
       "test": true
     },
     {
+      "body_end_line": 2814,
+      "body_line": 2698,
       "end_line": 2815,
       "file": "parser/parser_test.go",
       "id": "parser.TestBlockParameterParsing",
@@ -70192,6 +71688,8 @@
       "test": true
     },
     {
+      "body_end_line": 1745,
+      "body_line": 1708,
       "end_line": 1746,
       "file": "parser/parser_test.go",
       "id": "parser.TestBooleanExpression",
@@ -70203,6 +71701,8 @@
       "test": true
     },
     {
+      "body_end_line": 3034,
+      "body_line": 2967,
       "end_line": 3035,
       "file": "parser/parser_test.go",
       "id": "parser.TestCallExpressionParameterParsing",
@@ -70214,6 +71714,8 @@
       "test": true
     },
     {
+      "body_end_line": 2963,
+      "body_line": 2818,
       "end_line": 2964,
       "file": "parser/parser_test.go",
       "id": "parser.TestCallExpressionParsing",
@@ -70225,6 +71727,8 @@
       "test": true
     },
     {
+      "body_end_line": 2012,
+      "body_line": 1775,
       "end_line": 2013,
       "file": "parser/parser_test.go",
       "id": "parser.TestConditionalExpression",
@@ -70236,6 +71740,8 @@
       "test": true
     },
     {
+      "body_end_line": 2179,
+      "body_line": 2016,
       "end_line": 2180,
       "file": "parser/parser_test.go",
       "id": "parser.TestConditionalExpressionWithAlternative",
@@ -70247,6 +71753,8 @@
       "test": true
     },
     {
+      "body_end_line": 3820,
+      "body_line": 3038,
       "end_line": 3821,
       "file": "parser/parser_test.go",
       "id": "parser.TestContextCallExpression",
@@ -70258,6 +71766,8 @@
       "test": true
     },
     {
+      "body_end_line": 743,
+      "body_line": 611,
       "end_line": 744,
       "file": "parser/parser_test.go",
       "id": "parser.TestExceptionHandling",
@@ -70269,6 +71779,8 @@
       "test": true
     },
     {
+      "body_end_line": 2458,
+      "body_line": 2183,
       "end_line": 2459,
       "file": "parser/parser_test.go",
       "id": "parser.TestFunctionLiteralParsing",
@@ -70280,6 +71792,8 @@
       "test": true
     },
     {
+      "body_end_line": 2694,
+      "body_line": 2612,
       "end_line": 2695,
       "file": "parser/parser_test.go",
       "id": "parser.TestFunctionParameterParsing",
@@ -70291,6 +71805,8 @@
       "test": true
     },
     {
+      "body_end_line": 511,
+      "body_line": 466,
       "end_line": 512,
       "file": "parser/parser_test.go",
       "id": "parser.TestGlobalAssignment",
@@ -70302,6 +71818,8 @@
       "test": true
     },
     {
+      "body_end_line": 975,
+      "body_line": 944,
       "end_line": 976,
       "file": "parser/parser_test.go",
       "id": "parser.TestGlobalExpression",
@@ -70313,6 +71831,8 @@
       "test": true
     },
     {
+      "body_end_line": 940,
+      "body_line": 873,
       "end_line": 941,
       "file": "parser/parser_test.go",
       "id": "parser.TestIdentifierExpression",
@@ -70324,6 +71844,8 @@
       "test": true
     },
     {
+      "body_end_line": 607,
+      "body_line": 583,
       "end_line": 608,
       "file": "parser/parser_test.go",
       "id": "parser.TestInstanceVariable",
@@ -70335,6 +71857,8 @@
       "test": true
     },
     {
+      "body_end_line": 1177,
+      "body_line": 1147,
       "end_line": 1178,
       "file": "parser/parser_test.go",
       "id": "parser.TestIntegerLiteralExpression",
@@ -70346,6 +71870,8 @@
       "test": true
     },
     {
+      "body_end_line": 100,
+      "body_line": 11,
       "end_line": 101,
       "file": "parser/error_test.go",
       "id": "parser.TestIsEOF",
@@ -70357,6 +71883,8 @@
       "test": true
     },
     {
+      "body_end_line": 207,
+      "body_line": 104,
       "end_line": 208,
       "file": "parser/error_test.go",
       "id": "parser.TestIsEOFInsteadOfNewline",
@@ -70368,6 +71896,8 @@
       "test": true
     },
     {
+      "body_end_line": 1083,
+      "body_line": 1032,
       "end_line": 1084,
       "file": "parser/parser_test.go",
       "id": "parser.TestKeyword__FILE__",
@@ -70379,6 +71909,8 @@
       "test": true
     },
     {
+      "body_end_line": 29,
+      "body_line": 21,
       "end_line": 30,
       "file": "parser/parser_test.go",
       "id": "parser.TestMain",
@@ -70390,6 +71922,8 @@
       "test": true
     },
     {
+      "body_end_line": 1771,
+      "body_line": 1749,
       "end_line": 1772,
       "file": "parser/parser_test.go",
       "id": "parser.TestNilExpression",
@@ -70401,6 +71935,8 @@
       "test": true
     },
     {
+      "body_end_line": 1601,
+      "body_line": 1449,
       "end_line": 1602,
       "file": "parser/parser_test.go",
       "id": "parser.TestOperatorPrecedenceParsing",
@@ -70412,6 +71948,8 @@
       "test": true
     },
     {
+      "body_end_line": 869,
+      "body_line": 786,
       "end_line": 870,
       "file": "parser/parser_test.go",
       "id": "parser.TestParseComment",
@@ -70423,6 +71961,8 @@
       "test": true
     },
     {
+      "body_end_line": 4088,
+      "body_line": 4063,
       "end_line": 4089,
       "file": "parser/parser_test.go",
       "id": "parser.TestParseHash",
@@ -70434,6 +71974,8 @@
       "test": true
     },
     {
+      "body_end_line": 579,
+      "body_line": 515,
       "end_line": 580,
       "file": "parser/parser_test.go",
       "id": "parser.TestParseMultiAssignment",
@@ -70445,6 +71987,8 @@
       "test": true
     },
     {
+      "body_end_line": 3897,
+      "body_line": 3876,
       "end_line": 3898,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingArrayLiterals",
@@ -70456,6 +72000,8 @@
       "test": true
     },
     {
+      "body_end_line": 4059,
+      "body_line": 4011,
       "end_line": 4060,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingClassExpressions",
@@ -70467,6 +72013,8 @@
       "test": true
     },
     {
+      "body_end_line": 3994,
+      "body_line": 3901,
       "end_line": 3995,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingIndexExpressions",
@@ -70478,6 +72026,8 @@
       "test": true
     },
     {
+      "body_end_line": 1445,
+      "body_line": 1231,
       "end_line": 1446,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingInfixExpressions",
@@ -70489,6 +72039,8 @@
       "test": true
     },
     {
+      "body_end_line": 4007,
+      "body_line": 3998,
       "end_line": 4008,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingModuleExpressions",
@@ -70500,6 +72052,8 @@
       "test": true
     },
     {
+      "body_end_line": 1227,
+      "body_line": 1181,
       "end_line": 1228,
       "file": "parser/parser_test.go",
       "id": "parser.TestParsingPrefixExpressions",
@@ -70511,6 +72065,8 @@
       "test": true
     },
     {
+      "body_end_line": 782,
+      "body_line": 747,
       "end_line": 783,
       "file": "parser/parser_test.go",
       "id": "parser.TestReturnStatements",
@@ -70522,6 +72078,8 @@
       "test": true
     },
     {
+      "body_end_line": 1002,
+      "body_line": 979,
       "end_line": 1003,
       "file": "parser/parser_test.go",
       "id": "parser.TestScopedIdentifierExpression",
@@ -70533,6 +72091,8 @@
       "test": true
     },
     {
+      "body_end_line": 1028,
+      "body_line": 1006,
       "end_line": 1029,
       "file": "parser/parser_test.go",
       "id": "parser.TestSelfExpression",
@@ -70544,6 +72104,8 @@
       "test": true
     },
     {
+      "body_end_line": 3837,
+      "body_line": 3824,
       "end_line": 3838,
       "file": "parser/parser_test.go",
       "id": "parser.TestStringLiteralExpression",
@@ -70555,6 +72117,8 @@
       "test": true
     },
     {
+      "body_end_line": 3872,
+      "body_line": 3841,
       "end_line": 3873,
       "file": "parser/parser_test.go",
       "id": "parser.TestSymbolExpression",
@@ -70566,6 +72130,8 @@
       "test": true
     },
     {
+      "body_end_line": 406,
+      "body_line": 305,
       "end_line": 407,
       "file": "parser/parser_test.go",
       "id": "parser.TestVariableExpression",
@@ -70577,6 +72143,8 @@
       "test": true
     },
     {
+      "body_end_line": 462,
+      "body_line": 410,
       "end_line": 463,
       "file": "parser/parser_test.go",
       "id": "parser.TestWhileExpression",
@@ -70588,6 +72156,8 @@
       "test": true
     },
     {
+      "body_end_line": 1143,
+      "body_line": 1087,
       "end_line": 1144,
       "file": "parser/parser_test.go",
       "id": "parser.TestYieldExpression",
@@ -70639,6 +72209,8 @@
       "test": false
     },
     {
+      "body_end_line": 4437,
+      "body_line": 4407,
       "end_line": 4438,
       "file": "parser/parser_test.go",
       "id": "parser.checkParserErrors",
@@ -70650,6 +72222,8 @@
       "test": true
     },
     {
+      "body_end_line": 4403,
+      "body_line": 4380,
       "end_line": 4404,
       "file": "parser/parser_test.go",
       "id": "parser.compareFirstParserError",
@@ -70701,6 +72275,8 @@
       "test": false
     },
     {
+      "body_end_line": 4376,
+      "body_line": 4367,
       "end_line": 4377,
       "file": "parser/parser_test.go",
       "id": "parser.parseExpression",
@@ -70732,6 +72308,8 @@
       "test": false
     },
     {
+      "body_end_line": 4363,
+      "body_line": 4354,
       "end_line": 4364,
       "file": "parser/parser_test.go",
       "id": "parser.parseSource",
@@ -70753,6 +72331,8 @@
       "test": false
     },
     {
+      "body_end_line": 291,
+      "body_line": 291,
       "end_line": 292,
       "file": "parser/parser.go",
       "id": "parser.parser.Errors",
@@ -70765,6 +72345,8 @@
       "test": false
     },
     {
+      "body_end_line": 345,
+      "body_line": 328,
       "end_line": 346,
       "file": "parser/parser.go",
       "id": "parser.parser.ParseProgram",
@@ -70777,6 +72359,8 @@
       "test": false
     },
     {
+      "body_end_line": 1497,
+      "body_line": 1491,
       "end_line": 1498,
       "file": "parser/parser.go",
       "id": "parser.parser.accept",
@@ -70789,6 +72373,8 @@
       "test": false
     },
     {
+      "body_end_line": 1509,
+      "body_line": 1503,
       "end_line": 1510,
       "file": "parser/parser.go",
       "id": "parser.parser.acceptOneOf",
@@ -70801,6 +72387,8 @@
       "test": false
     },
     {
+      "body_end_line": 1519,
+      "body_line": 1515,
       "end_line": 1520,
       "file": "parser/parser.go",
       "id": "parser.parser.consume",
@@ -70813,6 +72401,8 @@
       "test": false
     },
     {
+      "body_end_line": 1452,
+      "body_line": 1452,
       "end_line": 1453,
       "file": "parser/parser.go",
       "id": "parser.parser.curPrecedence",
@@ -70825,6 +72415,8 @@
       "test": false
     },
     {
+      "body_end_line": 1472,
+      "body_line": 1472,
       "end_line": 1473,
       "file": "parser/parser.go",
       "id": "parser.parser.currentTokenIs",
@@ -70837,6 +72429,8 @@
       "test": false
     },
     {
+      "body_end_line": 1468,
+      "body_line": 1463,
       "end_line": 1469,
       "file": "parser/parser.go",
       "id": "parser.parser.currentTokenOneOf",
@@ -70849,6 +72443,8 @@
       "test": false
     },
     {
+      "body_end_line": 311,
+      "body_line": 305,
       "end_line": 312,
       "file": "parser/parser.go",
       "id": "parser.parser.expectError",
@@ -70861,6 +72457,8 @@
       "test": false
     },
     {
+      "body_end_line": 221,
+      "body_line": 139,
       "end_line": 222,
       "file": "parser/parser.go",
       "id": "parser.parser.init",
@@ -70873,6 +72471,8 @@
       "test": false
     },
     {
+      "body_end_line": 286,
+      "body_line": 260,
       "end_line": 287,
       "file": "parser/parser.go",
       "id": "parser.parser.nextToken",
@@ -70885,6 +72485,8 @@
       "test": false
     },
     {
+      "body_end_line": 320,
+      "body_line": 315,
       "end_line": 321,
       "file": "parser/parser.go",
       "id": "parser.parser.noPrefixParseFnError",
@@ -70897,6 +72499,8 @@
       "test": false
     },
     {
+      "body_end_line": 767,
+      "body_line": 759,
       "end_line": 768,
       "file": "parser/parser.go",
       "id": "parser.parser.parseArrayLiteral",
@@ -70909,6 +72513,8 @@
       "test": false
     },
     {
+      "body_end_line": 628,
+      "body_line": 581,
       "end_line": 629,
       "file": "parser/parser.go",
       "id": "parser.parser.parseAssignment",
@@ -70921,6 +72527,8 @@
       "test": false
     },
     {
+      "body_end_line": 577,
+      "body_line": 559,
       "end_line": 578,
       "file": "parser/parser.go",
       "id": "parser.parser.parseAssignmentOperator",
@@ -70933,6 +72541,8 @@
       "test": false
     },
     {
+      "body_end_line": 841,
+      "body_line": 821,
       "end_line": 842,
       "file": "parser/parser.go",
       "id": "parser.parser.parseBlock",
@@ -70945,6 +72555,8 @@
       "test": false
     },
     {
+      "body_end_line": 555,
+      "body_line": 547,
       "end_line": 556,
       "file": "parser/parser.go",
       "id": "parser.parser.parseBlockCapture",
@@ -70957,6 +72569,8 @@
       "test": false
     },
     {
+      "body_end_line": 1229,
+      "body_line": 1205,
       "end_line": 1230,
       "file": "parser/parser.go",
       "id": "parser.parser.parseBlockStatement",
@@ -70969,6 +72583,8 @@
       "test": false
     },
     {
+      "body_end_line": 774,
+      "body_line": 771,
       "end_line": 775,
       "file": "parser/parser.go",
       "id": "parser.parser.parseBoolean",
@@ -70981,6 +72597,8 @@
       "test": false
     },
     {
+      "body_end_line": 1351,
+      "body_line": 1332,
       "end_line": 1352,
       "file": "parser/parser.go",
       "id": "parser.parser.parseCallArgument",
@@ -70993,6 +72611,8 @@
       "test": false
     },
     {
+      "body_end_line": 1419,
+      "body_line": 1400,
       "end_line": 1420,
       "file": "parser/parser.go",
       "id": "parser.parser.parseCallArguments",
@@ -71005,6 +72625,8 @@
       "test": false
     },
     {
+      "body_end_line": 1376,
+      "body_line": 1355,
       "end_line": 1377,
       "file": "parser/parser.go",
       "id": "parser.parser.parseCallBlock",
@@ -71017,6 +72639,8 @@
       "test": false
     },
     {
+      "body_end_line": 1396,
+      "body_line": 1380,
       "end_line": 1397,
       "file": "parser/parser.go",
       "id": "parser.parser.parseCallExpressionWithParens",
@@ -71029,6 +72653,8 @@
       "test": false
     },
     {
+      "body_end_line": 1047,
+      "body_line": 1023,
       "end_line": 1048,
       "file": "parser/parser.go",
       "id": "parser.parser.parseClass",
@@ -71041,6 +72667,8 @@
       "test": false
     },
     {
+      "body_end_line": 475,
+      "body_line": 457,
       "end_line": 476,
       "file": "parser/parser.go",
       "id": "parser.parser.parseComment",
@@ -71053,6 +72681,8 @@
       "test": false
     },
     {
+      "body_end_line": 1328,
+      "body_line": 1280,
       "end_line": 1329,
       "file": "parser/parser.go",
       "id": "parser.parser.parseContextCallExpression",
@@ -71065,6 +72695,8 @@
       "test": false
     },
     {
+      "body_end_line": 497,
+      "body_line": 479,
       "end_line": 498,
       "file": "parser/parser.go",
       "id": "parser.parser.parseExceptionHandlingBlock",
@@ -71077,6 +72709,8 @@
       "test": false
     },
     {
+      "body_end_line": 453,
+      "body_line": 430,
       "end_line": 454,
       "file": "parser/parser.go",
       "id": "parser.parser.parseExpression",
@@ -71089,6 +72723,8 @@
       "test": false
     },
     {
+      "body_end_line": 1444,
+      "body_line": 1423,
       "end_line": 1445,
       "file": "parser/parser.go",
       "id": "parser.parser.parseExpressionList",
@@ -71101,6 +72737,8 @@
       "test": false
     },
     {
+      "body_end_line": 426,
+      "body_line": 418,
       "end_line": 427,
       "file": "parser/parser.go",
       "id": "parser.parser.parseExpressionStatement",
@@ -71113,6 +72751,8 @@
       "test": false
     },
     {
+      "body_end_line": 543,
+      "body_line": 531,
       "end_line": 544,
       "file": "parser/parser.go",
       "id": "parser.parser.parseExpressions",
@@ -71125,6 +72765,8 @@
       "test": false
     },
     {
+      "body_end_line": 1129,
+      "body_line": 1051,
       "end_line": 1130,
       "file": "parser/parser.go",
       "id": "parser.parser.parseFunctionLiteral",
@@ -71137,6 +72779,8 @@
       "test": false
     },
     {
+      "body_end_line": 661,
+      "body_line": 658,
       "end_line": 662,
       "file": "parser/parser.go",
       "id": "parser.parser.parseGlobal",
@@ -71149,6 +72793,8 @@
       "test": false
     },
     {
+      "body_end_line": 900,
+      "body_line": 892,
       "end_line": 901,
       "file": "parser/parser.go",
       "id": "parser.parser.parseGroupedExpression",
@@ -71161,6 +72807,8 @@
       "test": false
     },
     {
+      "body_end_line": 808,
+      "body_line": 778,
       "end_line": 809,
       "file": "parser/parser.go",
       "id": "parser.parser.parseHash",
@@ -71173,6 +72821,8 @@
       "test": false
     },
     {
+      "body_end_line": 654,
+      "body_line": 651,
       "end_line": 655,
       "file": "parser/parser.go",
       "id": "parser.parser.parseIdentifier",
@@ -71185,6 +72835,8 @@
       "test": false
     },
     {
+      "body_end_line": 940,
+      "body_line": 904,
       "end_line": 941,
       "file": "parser/parser.go",
       "id": "parser.parser.parseIfExpression",
@@ -71197,6 +72849,8 @@
       "test": false
     },
     {
+      "body_end_line": 888,
+      "body_line": 873,
       "end_line": 889,
       "file": "parser/parser.go",
       "id": "parser.parser.parseIndexExpression",
@@ -71209,6 +72863,8 @@
       "test": false
     },
     {
+      "body_end_line": 869,
+      "body_line": 858,
       "end_line": 870,
       "file": "parser/parser.go",
       "id": "parser.parser.parseInfixExpression",
@@ -71221,6 +72877,8 @@
       "test": false
     },
     {
+      "body_end_line": 640,
+      "body_line": 632,
       "end_line": 641,
       "file": "parser/parser.go",
       "id": "parser.parser.parseInstanceVariable",
@@ -71233,6 +72891,8 @@
       "test": false
     },
     {
+      "body_end_line": 735,
+      "body_line": 724,
       "end_line": 736,
       "file": "parser/parser.go",
       "id": "parser.parser.parseIntegerLiteral",
@@ -71245,6 +72905,8 @@
       "test": false
     },
     {
+      "body_end_line": 817,
+      "body_line": 812,
       "end_line": 818,
       "file": "parser/parser.go",
       "id": "parser.parser.parseKeyValue",
@@ -71257,6 +72919,8 @@
       "test": false
     },
     {
+      "body_end_line": 702,
+      "body_line": 695,
       "end_line": 703,
       "file": "parser/parser.go",
       "id": "parser.parser.parseKeyword__FILE__",
@@ -71269,6 +72933,8 @@
       "test": false
     },
     {
+      "body_end_line": 996,
+      "body_line": 985,
       "end_line": 997,
       "file": "parser/parser.go",
       "id": "parser.parser.parseLoopExpression",
@@ -71281,6 +72947,8 @@
       "test": false
     },
     {
+      "body_end_line": 1276,
+      "body_line": 1233,
       "end_line": 1277,
       "file": "parser/parser.go",
       "id": "parser.parser.parseMethodCall",
@@ -71293,6 +72961,8 @@
       "test": false
     },
     {
+      "body_end_line": 981,
+      "body_line": 969,
       "end_line": 982,
       "file": "parser/parser.go",
       "id": "parser.parser.parseModifierConditionalExpression",
@@ -71305,6 +72975,8 @@
       "test": false
     },
     {
+      "body_end_line": 1019,
+      "body_line": 1000,
       "end_line": 1020,
       "file": "parser/parser.go",
       "id": "parser.parser.parseModule",
@@ -71317,6 +72989,8 @@
       "test": false
     },
     {
+      "body_end_line": 647,
+      "body_line": 644,
       "end_line": 648,
       "file": "parser/parser.go",
       "id": "parser.parser.parseNilLiteral",
@@ -71329,6 +73003,8 @@
       "test": false
     },
     {
+      "body_end_line": 1201,
+      "body_line": 1133,
       "end_line": 1202,
       "file": "parser/parser.go",
       "id": "parser.parser.parseParameters",
@@ -71341,6 +73017,8 @@
       "test": false
     },
     {
+      "body_end_line": 854,
+      "body_line": 845,
       "end_line": 855,
       "file": "parser/parser.go",
       "id": "parser.parser.parsePrefixExpression",
@@ -71353,6 +73031,8 @@
       "test": false
     },
     {
+      "body_end_line": 527,
+      "body_line": 501,
       "end_line": 528,
       "file": "parser/parser.go",
       "id": "parser.parser.parseRescueBlock",
@@ -71365,6 +73045,8 @@
       "test": false
     },
     {
+      "body_end_line": 414,
+      "body_line": 376,
       "end_line": 415,
       "file": "parser/parser.go",
       "id": "parser.parser.parseReturnStatement",
@@ -71377,6 +73059,8 @@
       "test": false
     },
     {
+      "body_end_line": 676,
+      "body_line": 665,
       "end_line": 677,
       "file": "parser/parser.go",
       "id": "parser.parser.parseScopedIdentifierExpression",
@@ -71389,6 +73073,8 @@
       "test": false
     },
     {
+      "body_end_line": 691,
+      "body_line": 680,
       "end_line": 692,
       "file": "parser/parser.go",
       "id": "parser.parser.parseSelf",
@@ -71401,6 +73087,8 @@
       "test": false
     },
     {
+      "body_end_line": 372,
+      "body_line": 349,
       "end_line": 373,
       "file": "parser/parser.go",
       "id": "parser.parser.parseStatement",
@@ -71413,6 +73101,8 @@
       "test": false
     },
     {
+      "body_end_line": 742,
+      "body_line": 739,
       "end_line": 743,
       "file": "parser/parser.go",
       "id": "parser.parser.parseStringLiteral",
@@ -71425,6 +73115,8 @@
       "test": false
     },
     {
+      "body_end_line": 755,
+      "body_line": 746,
       "end_line": 756,
       "file": "parser/parser.go",
       "id": "parser.parser.parseSymbolLiteral",
@@ -71437,6 +73129,8 @@
       "test": false
     },
     {
+      "body_end_line": 965,
+      "body_line": 944,
       "end_line": 966,
       "file": "parser/parser.go",
       "id": "parser.parser.parseTenaryIfExpression",
@@ -71449,6 +73143,8 @@
       "test": false
     },
     {
+      "body_end_line": 718,
+      "body_line": 706,
       "end_line": 719,
       "file": "parser/parser.go",
       "id": "parser.parser.parseYield",
@@ -71461,6 +73157,8 @@
       "test": false
     },
     {
+      "body_end_line": 301,
+      "body_line": 295,
       "end_line": 302,
       "file": "parser/parser.go",
       "id": "parser.parser.peekError",
@@ -71473,6 +73171,8 @@
       "test": false
     },
     {
+      "body_end_line": 1448,
+      "body_line": 1448,
       "end_line": 1449,
       "file": "parser/parser.go",
       "id": "parser.parser.peekPrecedence",
@@ -71485,6 +73185,8 @@
       "test": false
     },
     {
+      "body_end_line": 1485,
+      "body_line": 1485,
       "end_line": 1486,
       "file": "parser/parser.go",
       "id": "parser.parser.peekTokenIs",
@@ -71497,6 +73199,8 @@
       "test": false
     },
     {
+      "body_end_line": 1481,
+      "body_line": 1476,
       "end_line": 1482,
       "file": "parser/parser.go",
       "id": "parser.parser.peekTokenOneOf",
@@ -71509,6 +73213,8 @@
       "test": false
     },
     {
+      "body_end_line": 236,
+      "body_line": 225,
       "end_line": 237,
       "file": "parser/parser.go",
       "id": "parser.parser.printTrace",
@@ -71521,6 +73227,8 @@
       "test": false
     },
     {
+      "body_end_line": 256,
+      "body_line": 256,
       "end_line": 257,
       "file": "parser/parser.go",
       "id": "parser.parser.registerInfix",
@@ -71533,6 +73241,8 @@
       "test": false
     },
     {
+      "body_end_line": 252,
+      "body_line": 252,
       "end_line": 253,
       "file": "parser/parser.go",
       "id": "parser.parser.registerPrefix",
@@ -71775,6 +73485,8 @@
       "test": false
     },
     {
+      "body_end_line": 1459,
+      "body_line": 1456,
       "end_line": 1460,
       "file": "parser/parser.go",
       "id": "parser.precedenceForToken",
@@ -71806,6 +73518,8 @@
       "test": false
     },
     {
+      "body_end_line": 39,
+      "body_line": 19,
       "end_line": 40,
       "file": "parser/interface.go",
       "id": "parser.readSource",
@@ -71817,6 +73531,8 @@
       "test": false
     },
     {
+      "body_end_line": 4331,
+      "body_line": 4312,
       "end_line": 4332,
       "file": "parser/parser_test.go",
       "id": "parser.testArrayLiteral",
@@ -71828,6 +73544,8 @@
       "test": true
     },
     {
+      "body_end_line": 4308,
+      "body_line": 4290,
       "end_line": 4309,
       "file": "parser/parser_test.go",
       "id": "parser.testBooleanLiteral",
@@ -71839,6 +73557,8 @@
       "test": true
     },
     {
+      "body_end_line": 4096,
+      "body_line": 4092,
       "end_line": 4097,
       "file": "parser/parser_test.go",
       "id": "parser.testExpression",
@@ -71850,6 +73570,8 @@
       "test": true
     },
     {
+      "body_end_line": 4248,
+      "body_line": 4230,
       "end_line": 4249,
       "file": "parser/parser_test.go",
       "id": "parser.testGlobal",
@@ -71861,6 +73583,8 @@
       "test": true
     },
     {
+      "body_end_line": 4350,
+      "body_line": 4335,
       "end_line": 4351,
       "file": "parser/parser_test.go",
       "id": "parser.testHashLiteral",
@@ -71872,6 +73596,8 @@
       "test": true
     },
     {
+      "body_end_line": 4286,
+      "body_line": 4268,
       "end_line": 4287,
       "file": "parser/parser_test.go",
       "id": "parser.testIdentifier",
@@ -71883,6 +73609,8 @@
       "test": true
     },
     {
+      "body_end_line": 4132,
+      "body_line": 4112,
       "end_line": 4133,
       "file": "parser/parser_test.go",
       "id": "parser.testInfixExpression",
@@ -71894,6 +73622,8 @@
       "test": true
     },
     {
+      "body_end_line": 4226,
+      "body_line": 4189,
       "end_line": 4227,
       "file": "parser/parser_test.go",
       "id": "parser.testIntegerLiteral",
@@ -71905,6 +73635,8 @@
       "test": true
     },
     {
+      "body_end_line": 4161,
+      "body_line": 4140,
       "end_line": 4162,
       "file": "parser/parser_test.go",
       "id": "parser.testLiteralExpression",
@@ -71916,6 +73648,8 @@
       "test": true
     },
     {
+      "body_end_line": 4185,
+      "body_line": 4165,
       "end_line": 4186,
       "file": "parser/parser_test.go",
       "id": "parser.testStringLiteral",
@@ -71927,6 +73661,8 @@
       "test": true
     },
     {
+      "body_end_line": 4264,
+      "body_line": 4252,
       "end_line": 4265,
       "file": "parser/parser_test.go",
       "id": "parser.testSymbol",
@@ -71948,6 +73684,8 @@
       "test": false
     },
     {
+      "body_end_line": 104,
+      "body_line": 100,
       "end_line": 105,
       "file": "parser/error.go",
       "id": "parser.tokens.String",
@@ -71970,6 +73708,8 @@
       "test": false
     },
     {
+      "body_end_line": 242,
+      "body_line": 240,
       "end_line": 243,
       "file": "parser/parser.go",
       "id": "parser.trace",
@@ -71981,6 +73721,8 @@
       "test": false
     },
     {
+      "body_end_line": 248,
+      "body_line": 247,
       "end_line": 249,
       "file": "parser/parser.go",
       "id": "parser.un",
@@ -72002,6 +73744,8 @@
       "test": false
     },
     {
+      "body_end_line": 122,
+      "body_line": 114,
       "end_line": 123,
       "file": "parser/error.go",
       "id": "parser.unexpectedTokenError.Error",
@@ -72015,6 +73759,15 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "flag",
+        "fmt",
+        "github.com/pkg/errors",
+        "io/ioutil",
+        "log",
+        "os",
+        "strings"
+      ],
       "file": ".",
       "id": "pkg:.",
       "kind": "package",
@@ -72025,6 +73778,16 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "container/list",
+        "fmt",
+        "go/ast",
+        "go/token",
+        "io",
+        "reflect",
+        "strings"
+      ],
       "file": "ast",
       "id": "pkg:ast",
       "kind": "package",
@@ -72035,6 +73798,14 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "flag",
+        "github.com/goruby/readline",
+        "io",
+        "io/ioutil",
+        "log",
+        "os"
+      ],
       "file": "cmd/girb",
       "id": "pkg:cmd/girb",
       "kind": "package",
@@ -72045,6 +73816,14 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "fmt",
+        "github.com/pkg/errors",
+        "go/token",
+        "sort",
+        "strings"
+      ],
       "file": "evaluator",
       "id": "pkg:evaluator",
       "kind": "package",
@@ -72055,6 +73834,11 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "go/token",
+        "log",
+        "os"
+      ],
       "file": "interpreter",
       "id": "pkg:interpreter",
       "kind": "package",
@@ -72065,6 +73849,13 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "fmt",
+        "strings",
+        "unicode",
+        "unicode/utf8"
+      ],
       "file": "lexer",
       "id": "pkg:lexer",
       "kind": "package",
@@ -72075,6 +73866,20 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "fmt",
+        "github.com/pkg/errors",
+        "go/token",
+        "hash/fnv",
+        "io/ioutil",
+        "os",
+        "path",
+        "path/filepath",
+        "reflect",
+        "strings",
+        "unicode"
+      ],
       "file": "object",
       "id": "pkg:object",
       "kind": "package",
@@ -72085,6 +73890,16 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "fmt",
+        "github.com/pkg/errors",
+        "go/token",
+        "io",
+        "io/ioutil",
+        "strconv",
+        "strings"
+      ],
       "file": "parser",
       "id": "pkg:parser",
       "kind": "package",
@@ -72095,6 +73910,12 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "fmt",
+        "github.com/pkg/errors",
+        "io",
+        "strings"
+      ],
       "file": "repl",
       "id": "pkg:repl",
       "kind": "package",
@@ -72105,6 +73926,11 @@
     },
     {
       "end_line": 0,
+      "external_imports": [
+        "bytes",
+        "strconv",
+        "unicode"
+      ],
       "file": "token",
       "id": "pkg:token",
       "kind": "package",
@@ -72124,6 +73950,8 @@
       "test": false
     },
     {
+      "body_end_line": 50,
+      "body_line": 43,
       "end_line": 51,
       "file": "repl/repl.go",
       "id": "repl.New",
@@ -72155,6 +73983,8 @@
       "test": false
     },
     {
+      "body_end_line": 33,
+      "body_line": 33,
       "end_line": 33,
       "file": "repl/repl.go",
       "id": "repl.PromptFunc.SetPrompt",
@@ -72187,6 +74017,8 @@
       "test": false
     },
     {
+      "body_end_line": 111,
+      "body_line": 111,
       "end_line": 112,
       "file": "repl/repl.go",
       "id": "repl.bufferedInterpreter.getLines",
@@ -72199,6 +74031,8 @@
       "test": false
     },
     {
+      "body_end_line": 103,
+      "body_line": 88,
       "end_line": 104,
       "file": "repl/repl.go",
       "id": "repl.bufferedInterpreter.interpretLine",
@@ -72211,6 +74045,8 @@
       "test": false
     },
     {
+      "body_end_line": 107,
+      "body_line": 107,
       "end_line": 108,
       "file": "repl/repl.go",
       "id": "repl.bufferedInterpreter.preserveLineCount",
@@ -72223,6 +74059,8 @@
       "test": false
     },
     {
+      "body_end_line": 120,
+      "body_line": 115,
       "end_line": 121,
       "file": "repl/repl.go",
       "id": "repl.isEOFError",
@@ -72244,6 +74082,8 @@
       "test": false
     },
     {
+      "body_end_line": 131,
+      "body_line": 130,
       "end_line": 132,
       "file": "repl/repl.go",
       "id": "repl.prompt.prompt",
@@ -72276,6 +74116,8 @@
       "test": false
     },
     {
+      "body_end_line": 76,
+      "body_line": 61,
       "end_line": 77,
       "file": "repl/repl.go",
       "id": "repl.repl.Start",
@@ -72678,6 +74520,8 @@
       "test": false
     },
     {
+      "body_end_line": 221,
+      "body_line": 215,
       "end_line": 222,
       "file": "token/token.go",
       "id": "token.LookupIdent",
@@ -72769,6 +74613,8 @@
       "test": false
     },
     {
+      "body_end_line": 230,
+      "body_line": 230,
       "end_line": 231,
       "file": "token/token.go",
       "id": "token.NewToken",
@@ -72970,6 +74816,8 @@
       "test": false
     },
     {
+      "body_end_line": 258,
+      "body_line": 258,
       "end_line": 259,
       "file": "token/token.go",
       "id": "token.Token.IsAssignOperator",
@@ -72982,6 +74830,8 @@
       "test": false
     },
     {
+      "body_end_line": 265,
+      "body_line": 265,
       "end_line": 266,
       "file": "token/token.go",
       "id": "token.Token.IsKeyword",
@@ -72994,6 +74844,8 @@
       "test": false
     },
     {
+      "body_end_line": 244,
+      "body_line": 244,
       "end_line": 245,
       "file": "token/token.go",
       "id": "token.Token.IsLiteral",
@@ -73006,6 +74858,8 @@
       "test": false
     },
     {
+      "body_end_line": 251,
+      "body_line": 251,
       "end_line": 252,
       "file": "token/token.go",
       "id": "token.Token.IsOperator",
@@ -73028,6 +74882,8 @@
       "test": false
     },
     {
+      "body_end_line": 283,
+      "body_line": 283,
       "end_line": 283,
       "file": "token/token.go",
       "id": "token.Type.IsAssignOperator",
@@ -73040,6 +74896,8 @@
       "test": false
     },
     {
+      "body_end_line": 288,
+      "body_line": 288,
       "end_line": 288,
       "file": "token/token.go",
       "id": "token.Type.IsKeyword",
@@ -73052,6 +74910,8 @@
       "test": false
     },
     {
+      "body_end_line": 273,
+      "body_line": 273,
       "end_line": 273,
       "file": "token/token.go",
       "id": "token.Type.IsLiteral",
@@ -73064,6 +74924,8 @@
       "test": false
     },
     {
+      "body_end_line": 278,
+      "body_line": 278,
       "end_line": 278,
       "file": "token/token.go",
       "id": "token.Type.IsOperator",
@@ -73076,6 +74938,8 @@
       "test": false
     },
     {
+      "body_end_line": 200,
+      "body_line": 193,
       "end_line": 201,
       "file": "token/token.go",
       "id": "token.Type.String",
@@ -73118,6 +74982,8 @@
       "test": false
     },
     {
+      "body_end_line": 209,
+      "body_line": 206,
       "end_line": 210,
       "file": "token/token.go",
       "id": "token.init",

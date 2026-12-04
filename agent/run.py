@@ -9,11 +9,19 @@ Run from the repository root:
     python3 agent/run.py plan                print the order the graph implies (no AI)
     python3 agent/run.py skeleton            Java stubs of every package -> translated/
     python3 agent/run.py skeleton --package token   one package only
+    python3 agent/run.py tests               translate the tests and check them
+                                             (back translation + mutation)
+    python3 agent/run.py tests --package ast --seed 7   one package, fixed sample
+    python3 agent/run.py tests --isolation-check        can the back-translator
+                                             reach the original tests? (must not)
 
 Code layout (agent/pipeline/):
     config.py        project settings (paths, model, attempts)
     util.py          call log, prompts (language placeholders filled in), shell
-    agent_call.py    calling Claude Code (claude -p), logged
+    agent_call.py    calling Claude Code (claude -p) on Claude or DeepSeek; with
+                     tools, or as an "envelope" (no tools, prompt in, text out)
+    sandbox.py       throwaway copies of the original to run its tests
+    junit.py         reading test results (JUnit XML, any language)
     step.py          agent -> check -> retry with the error (max 3) -> needs_human.md
     graphs.py        cycles, levels, translation units (any language)
     report.py        readable reports in agent/reports/ (committed)
@@ -34,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline.phases.analyse import cmd_analyse  # noqa: E402
 from pipeline.phases.plan import cmd_plan  # noqa: E402
 from pipeline.phases.skeleton import cmd_skeleton  # noqa: E402
+from pipeline.phases.tests import cmd_tests  # noqa: E402
 from pipeline.util import UsageLimit  # noqa: E402
 
 
@@ -47,9 +56,15 @@ def main() -> int:
     sub.add_parser("plan", help="print the order the graph implies")
     s = sub.add_parser("skeleton", help="Java stubs of every package -> translated/")
     s.add_argument("--package", help="only this package (e.g. token)")
+    t = sub.add_parser("tests", help="translate the tests and check them")
+    t.add_argument("--package", help="only this package (e.g. ast)")
+    t.add_argument("--seed", type=int, help="sample seed (default: a new random one)")
+    t.add_argument("--isolation-check", action="store_true",
+                   help="only check that the back-translator cannot reach the original tests")
     args = ap.parse_args()
     try:
-        {"analyse": cmd_analyse, "plan": cmd_plan, "skeleton": cmd_skeleton}[args.cmd](args)
+        {"analyse": cmd_analyse, "plan": cmd_plan, "skeleton": cmd_skeleton,
+         "tests": cmd_tests}[args.cmd](args)
     except UsageLimit as e:
         print(f"\nUsage limit reached; accepted work is saved. Rerun later to continue.\n{e}")
         return 3

@@ -1,0 +1,6 @@
+{"prepare": "mkdir -p $SANDBOX/src/github.com/goruby && ln -s $PROJECT $SANDBOX/src/github.com/goruby/goruby",
+ "run_all": "export GO111MODULE=off GOPATH=$SANDBOX GOFLAGS=-vet=off; cd $SANDBOX/src/github.com/goruby/goruby && go test -v ./ast ./evaluator ./interpreter ./lexer ./object ./parser > $SANDBOX/out.txt 2>&1; cat $SANDBOX/out.txt; /root/go/bin/go-junit-report < $SANDBOX/out.txt > $REPORT",
+ "run_package": "export GO111MODULE=off GOPATH=$SANDBOX GOFLAGS=-vet=off; cd $SANDBOX/src/github.com/goruby/goruby && go test -v ./$PACKAGE > $SANDBOX/out.txt 2>&1; cat $SANDBOX/out.txt; /root/go/bin/go-junit-report < $SANDBOX/out.txt > $REPORT",
+ "run_one": "export GO111MODULE=off GOPATH=$SANDBOX GOFLAGS=-vet=off; cd $SANDBOX/src/github.com/goruby/goruby && go test -v -run \"^$TEST\\$\" ./$PACKAGE > $SANDBOX/out.txt 2>&1; cat $SANDBOX/out.txt; /root/go/bin/go-junit-report < $SANDBOX/out.txt > $REPORT",
+ "header_pattern": "^package \\w+$",
+ "notes": "GOPATH-mode (GO111MODULE=off): SANDBOX is the GOPATH with a symlink to the project at github.com/goruby/goruby; go test -v output is saved, printed (cat) so build errors are visible, and converted by go-junit-report (in /root/go/bin)."}

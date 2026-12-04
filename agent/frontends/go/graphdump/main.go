@@ -41,6 +41,12 @@ type Node struct {
 	Test      bool   `json:"test"`
 	Receiver  string `json:"receiver,omitempty"`
 	Signature string `json:"signature,omitempty"`
+	// lines holding the body's statements (funcs/methods with a non-empty body)
+	BodyLine    int `json:"body_line,omitempty"`
+	BodyEndLine int `json:"body_end_line,omitempty"`
+	// packages: import paths from outside the project (standard library and
+	// third-party), imported by the package's non-test files
+	ExternalImports []string `json:"external_imports,omitempty"`
 
 	key string // position of the declared name: "file:line:col"
 }
@@ -223,6 +229,14 @@ func collectNodes(p *pkgInfo) map[string][]decl {
 				}
 				n := add(kind, name, d.Name, d.Pos(), d.End())
 				n.Receiver = recv
+				if d.Body != nil {
+					lb, rb := line(d.Body.Lbrace), line(d.Body.Rbrace)
+					if lb == rb { // one-line function: its line
+						n.BodyLine, n.BodyEndLine = lb, rb
+					} else if rb-lb >= 2 { // the lines between { and }
+						n.BodyLine, n.BodyEndLine = lb+1, rb-1
+					}
+				}
 				out[fname] = append(out[fname], decl{nodes: []*Node{n}, root: d})
 			case *ast.GenDecl:
 				if d.Tok == token.IMPORT {
@@ -354,22 +368,31 @@ func pkgNode(rel string) *Node {
 }
 
 // importEdges: package -> internal package, from non-test files only (what
-// `go list` reports as Imports).
+// `go list` reports as Imports). Imports from outside the project (standard
+// library, third-party) become the package node's ExternalImports.
 func importEdges(p *pkgInfo) {
 	from := pkgNode(p.rel)
 	prefix := strings.TrimSuffix(p.importPath, "/"+p.rel)
 	if p.rel == "." {
 		prefix = p.importPath
 	}
+	external := map[string]bool{}
 	for _, fname := range append(append([]string{}, p.bp.GoFiles...), p.bp.CgoFiles...) {
 		for _, is := range p.files[fname].Imports {
 			path := strings.Trim(is.Path.Value, "\"`")
 			if !strings.HasPrefix(path, prefix+"/") || strings.Contains(path, "/vendor/") {
+				if path != "C" {
+					external[path] = true
+				}
 				continue
 			}
 			addEdge(from, pkgNode(strings.TrimPrefix(path, prefix+"/")), "imports", is.Path.Pos(), is.Path.Value)
 		}
 	}
+	for path := range external {
+		from.ExternalImports = append(from.ExternalImports, path)
+	}
+	sort.Strings(from.ExternalImports)
 }
 
 // target maps a referenced object to the node it belongs to, and the edge kind.
