@@ -1,124 +1,234 @@
-# Members:
-
-- **Musa Trawally: mt2239861@gmail.com**
-- **Leah Zerezghi: leahyoseph2005@gmail.com**
-
-# Translate-repo
+# goruby in Java: an agentic Go → Java translation
 
 - **Project:** [goruby](https://github.com/goruby/goruby), a Ruby interpreter written in Go
 - **Commit hash:** `9834360071855fb833f07b59d23302b5607d4867`
-- **Language pair:** Go → Java
+- **Language pair:** Go → Java 21
 
-The original project is in `original/goruby-master/` (MIT License, © 2021 GoRuby, see
-`original/goruby-master/LICENSE`). All credit for goruby goes to its authors.
+The original project is in `original/goruby-master/` (MIT License, © 2021 GoRuby; see
+`original/goruby-master/LICENSE`). All credit for goruby goes to its authors. The Java
+translation in `translated/` is a derivative work under the same license.
 
-## Procedure for translation
+## Contents
 
-The translation runs in phases. Each phase uses agents for the work and plain code to check
-the result. A failed check goes back to the agent with the error; what it cannot fix after a few
-tries goes to `agent/needs_human.md`.
-
-1. **Map the code.** Go's own parser and type checker build a graph of every package,
-   function and type, and how they depend on each other. An agent adds the links the type
-   checker cannot see, such as lookups by name. Each added link must quote the line that
-   proves it.
-2. **Order the work.** The graph gives the order: what everything else depends on comes first.
-3. **Build a skeleton.** Agents write every Java class and method signature with empty bodies,
-   plus a `CONVENTIONS.md` recording how Go names and constructs map to Java. The skeleton
-   must compile.
-4. **Port and verify the tests first.** The original tests are the measure of correctness, so
-   they are translated before the code. Then they are checked:
-   - a second model translates them back to Go without seeing the originals, and they must
-     pass on the original code;
-   - they must catch the same planted bugs as the originals.
-5. **Translate the code** package by package in graph order, until the ported tests pass:
-   - agents fill in the stubs (up to 3 at once, never two in one file), package values and
-     setup code first; each may change only the code of its own declarations (checked by
-     code, using the `// go:` markers);
-   - failing tests go to a repair agent, which must first diagnose which declarations differ
-     from the Go original. Its fix may touch only those, must not break a passing test, and is
-     judged by an independent reviewer that compares it with the Go code and never sees the
-     tests;
-   - the tests, build files and the original are locked: any change is undone;
-   - a package whose tests still fail after a last attempt halts the run, so problems do not
-     spread into the packages built on it.
-
-The pipeline is meant to be reusable: only the frontend that reads Go
-(`agent/frontends/`) and the agent-written settings are specific to this project.
-
-## Status
-
-| Phase       | What it does                                                                                   | Status                                                |
-| ----------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `analyse`   | Dependency graph of the Go code (Go's own type checker) plus an agent review for runtime links | done                                                  |
-| `plan`      | Translation order from the graph                                                               | done                                                  |
-| `skeleton`  | Java declarations of every package, bodies are stubs                                           | done                                                  |
-| `tests`     | All 168 Go tests translated to Java, then checked (below)                                      | done: 168/168 verified, 121/121 planted breaks caught |
-| `translate` | Fill in the stub bodies until the ported tests pass                                            | built, not run yet                                    |
-
-The Java tests compile and run. Until the code is translated they fail on the stubs (`TODO: ...`), as expected.
+1. [Setup](#setup)
+2. [Build and test the translation](#build-and-test-the-translation)
+3. [Run the interpreter](#run-the-interpreter)
+4. [Result](#result)
+5. [Repository layout](#repository-layout)
+6. [Continuous integration](#continuous-integration)
+7. [How the translation was made](#how-the-translation-was-made)
+   - [How the tests are checked](#how-the-tests-are-checked)
+   - [Agents and models](#agents-and-models)
+   - [Reusable on other projects](#reusable-on-other-projects)
+8. [Rerun the agent setup](#rerun-the-agent-setup)
+   - [Run the phases](#run-the-phases)
+9. [Cost](#cost)
+10. [Known limits](#known-limits)
 
 ## Setup
 
-1. `docker build -t translate-env .`
-2. Create `.env` in the repo root (gitignored, never commit it):
-   - `CLAUDE_CODE_OAUTH_TOKEN`: your own token, from `docker run --rm -it translate-env claude setup-token`
-   - `DEEPSEEK_API_KEY`: for the `tests` phase (back-translator and mutator run on DeepSeek; paid per use on your DeepSeek account)
+Everything runs in Docker, so Docker is the only thing to install. Run all commands from the
+repository root (PowerShell or bash).
 
-## Run the pipeline
+1. Build the image (Java 21, Go, Python, Claude Code):
+
+   ```
+   docker build -t translate-env .
+   ```
+
+2. Only to rerun the agents: create `.env` in the repository root (gitignored, never commit it):
+   - `CLAUDE_CODE_OAUTH_TOKEN`: your own token, from `docker run --rm -it translate-env claude setup-token`
+   - `DEEPSEEK_API_KEY`: for the `tests` phase (paid per use on your DeepSeek account)
+
+Building, testing and running the translation need no `.env`.
+
+## Build and test the translation
 
 ```
-docker run --rm -it --env-file .env -v "${PWD}:/work" translate-env python3 agent/run.py analyse
-docker run --rm -it -v "${PWD}:/work" translate-env python3 agent/run.py plan
+docker run --rm -it -v "${PWD}:/work" -v translate-home:/root -w /work/translated translate-env ./mvnw -B clean test
+```
+
+- Expected: `Tests run: 500, Failures: 0, Errors: 0, Skipped: 2` and `BUILD SUCCESS`.
+- One package's tests: add `-Dtest=ParserTest` (or `AstTest`, `LexerTest`, `ObjectTest`,
+  `EvaluatorTest`, `InterpreterTest`).
+- Only compile: `./mvnw -B clean compile`.
+- `-v translate-home:/root` keeps Maven's downloads in a Docker volume between runs.
+- Without Docker: with Java 21 installed, run `./mvnw -B clean test` inside `translated/`.
+  Maven 3.9.9 is pinned by the wrapper, and every dependency version is pinned in `pom.xml`.
+
+## Run the interpreter in Java
+
+After a build, the compiled classes are in `translated/target/classes`.
+
+```
+# a one-line Ruby program
+docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes main.MainPackage -e 'puts 1 + 2'
+
+# a Ruby script file (path relative to translated/)
+docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes main.MainPackage path/to/script.rb
+
+# the interactive console (girb); leave with Ctrl+D
+docker run --rm -it -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes cmd.girb.GirbPackage
+```
+
+goruby supports a subset of Ruby; code outside it gives the same errors as the Go original.
+
+## Result
+
+| | |
+| --- | --- |
+| Packages translated | 10 of 10 (`token`, `ast`, `lexer`, `parser`, `object`, `evaluator`, `interpreter`, `main`, `repl`, `cmd/girb`) |
+| Ported tests | **168 of 168 pass** (500 JUnit cases with sub-cases; 2 skipped, as in Go) |
+| Test verification | all 168 checked by back translation; 121 of 121 planted bugs caught |
+| Build | compiles from scratch; no stubs left |
+| CI | GitHub Actions: clean build and full test suite on every push |
+| Size | Go: about 8,300 lines (plus about 13,000 lines of tests); Java: 154 files, about 11,800 lines |
+| Cost | `<costs>` |
+
+## Repository layout
+
+```
+original/goruby-master/   the Go project, unchanged (with its LICENSE)
+translated/               the Java translation (Maven project)
+  src/main/java/            translated code; `// go: <id>` markers link each part to its Go original
+  src/test/java/            the ported tests (one class per Go package with tests)
+  CONVENTIONS.md            how Go names and constructs map to Java (written and kept by the agents)
+  build.json                build, test and clean commands (written by an agent)
+agent/                    the agent setup that produced the translation
+  run.py                    entry point: one subcommand per phase
+  pipeline/                 the pipeline (language-neutral); phases/ holds one module per phase
+  prompts/                  every agent prompt
+  frontends/                the only Go-specific part: reads Go code into the dependency graph
+  graph.py, checks/         the graph tool and its independent check
+  graph_reviewed.json       the dependency graph the translation followed
+  source_tests.json         how to run the original Go tests (written by an agent)
+  reports/                  what each phase did: per package, with diffs of every repair
+  needs_human.md            anything the agents could not solve
+.github/workflows/ci.yml  the CI workflow
+Dockerfile                the environment: Java 21, Go, Python, Claude Code
+```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push (every branch and tag, including the
+`submission` tag), on pull requests and by hand from the Actions tab. It sets up Java 21
+(Temurin), runs `./mvnw -B clean test` in `translated/`, writes a per-class test summary to
+the run page and keeps the JUnit reports as a downloadable artifact.
+
+## How the translation was made
+
+The translation was produced by a pipeline of agents, in phases. Each agent job is checked by
+plain code (no AI); a failed check goes back to the agent with the error, at most 3 times, and
+what it still cannot fix goes to `agent/needs_human.md`. Every phase remembers which packages
+are done, so a rerun continues where it stopped.
+
+1. **`analyse`: map the code.** Go's own parser and type checker build a graph of every
+   package, function and type and what uses what (1,246 declarations, 5,272 edges). An agent
+   adds links the type checker cannot see, such as lookups by name; each must quote the source
+   line that proves it, and code checks the quote.
+2. **`plan`: order the work.** The graph gives the order: dependencies first, cycles kept
+   together, package-level values and setup code before functions.
+3. **`skeleton`: build the frame.** An agent chooses the build tool (Maven) and writes
+   `translated/build.json`. Agents write every Java class and method signature with stub bodies,
+   plus `CONVENTIONS.md`; a second agent reviews. The skeleton must compile.
+4. **`tests`: port and verify the tests first.** The original tests are the measure of
+   correctness, so they are translated before the code and then checked (see below). Plain code
+   then gives the Java tests the same run order as Go (file by file, top to bottom).
+5. **`translate`: fill in the code**, package by package in graph order:
+   - agents fill in the stubs of one Java file at a time (up to 3 at once, never two in one
+     file); each may change only the code of its own declarations, checked through the
+     `// go:` markers;
+   - failing tests go to a repair agent, which must first diagnose which declarations differ
+     from the Go original; its fix may touch only those and must not break a passing test;
+   - an independent reviewer compares every fix with the Go code, never seeing the tests;
+   - if repairs fail, an Opus agent makes a last attempt, and then may make a recorded design
+     decision (a dated entry in `CONVENTIONS.md`); if that fails too, the package halts the run,
+     so problems do not spread into the packages built on it;
+   - tests, build files, the original and `CONVENTIONS.md` are locked: any change is undone;
+   - before a package counts as done, the project must build from scratch (clean build); the
+     phase ends with a final check: clean build and every ported test.
+
+### How the tests are checked
+
+1. **Forward (Claude):** the Go tests of a package are translated to JUnit and must compile
+   against the skeleton.
+2. **Back (DeepSeek):** a second model translates the Java tests back to Go. It has no tools
+   and never sees the original tests, only the Java tests and the package's declarations; the
+   result must pass on the original Go code. `tests --isolation-check` verifies that it cannot
+   reach the original tests.
+3. **Planted bugs (DeepSeek):** for a random 25% sample of tests, an agent plants small bugs in
+   the Go code each test uses. The back-translated test must catch every bug the original
+   catches. Bugs are validated by code: only inside function bodies, never in tests.
+4. **Repair (Claude):** a test that fails a check is repaired; every change is shown as a diff
+   in `agent/reports/tests_report.md`.
+
+### Agents and models
+
+| Role | Model | Tools |
+| --- | --- | --- |
+| Graph review, build setup, skeleton writer and reviewer, test setup, forward test translation, test repair | Claude Sonnet | read, write, shell |
+| Back-translator, bug planter (mutator) | DeepSeek (`deepseek-flash`) | none |
+| Unit translator | Claude Haiku (small units), Claude Sonnet (others and retries) | read, edit |
+| Repair, compile fix, reviewer | Claude Sonnet | read, edit (reviewer: none) |
+| Last attempt, design decision | Claude Opus | read, edit |
+
+All agents run through Claude Code (`claude -p`) in the Docker container; DeepSeek is reached
+through its Anthropic-compatible API. Models and limits are set in `agent/pipeline/config.py`.
+
+### Reusable on other projects
+
+Only the frontend that reads Go (`agent/frontends/`, contract in `agent/frontends/README.md`)
+knows the source language. How to build and test the target and how to run the original's
+tests are written by agents into `translated/build.json` and `agent/source_tests.json`, and test
+results are read as JUnit XML. A new project needs `agent/pipeline/config.py` and, for a new
+source language, a new frontend.
+
+## Rerun the agent setup
+
+### Run the phases
+
+This needs the image and the `.env` file from [Setup](#setup). Run the phases in order, from
+the repository root:
+
+```
+docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py analyse
+docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py plan
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py skeleton
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py tests
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py translate
 ```
 
-- **`analyse`** writes `agent/graph_reviewed.json`. Use `--no-agent` for the static graph only (no token needed).
-- **`plan`** prints the translation order.
-- **`skeleton`** first lets an agent set up the build tool (`translated/build.json`). Then it writes Java stubs of every package to `translated/`. Use `--package token` for one package only.
-- **`-v translate-home:/root`** keeps the build tool's downloads between runs. It is a Docker volume, so nothing is installed on your computer.
-- **`tests`** works through the packages in order.
-  - `--package object` runs one package; `--seed N` fixes the mutation sample.
-  - Packages already marked done in `build/tests/state.json` are skipped. Delete `build/tests/` to start over.
-- **`translate`** works through the packages in order and halts at a package whose tests still
-  fail after repairs; the reasons are in `agent/reports/translate_report.md` and
-  `agent/needs_human.md`. Rerun to continue (finished packages are skipped).
-  - `--package parser` runs one package; `--keep-going` continues past a failing package;
-    `--fresh` forgets which packages are done (the translated code is kept).
-  - Claude models per role (Haiku for small pieces, Sonnet, Opus for the last attempt) are set
-    in `agent/pipeline/config.py`.
+| Phase | Options |
+| --- | --- |
+| `analyse` | `--no-agent`: static graph only, no AI; `--fresh`: review every package again |
+| `skeleton` | `--package token`: one package only |
+| `tests` | `--package object`, `--seed N` (fixes the mutation sample), `--isolation-check`, `--order-only` (reapply the Go test order, no AI) |
+| `translate` | `--package parser`, `--keep-going` (continue past a failing package), `--fresh` (forget which packages are done; the code is kept) |
 
-## Build and test the translation
+- **Resuming:** finished packages are skipped on a rerun (`build/tests/state.json`,
+  `build/translate/state.json`). If Claude's usage limit is reached, accepted work is kept and
+  the command exits with code 3; run the same command again after the limit resets.
+- **Results:** `agent/reports/` (one report per phase, with every repair as a diff),
+  `agent/needs_human.md` (open problems) and `agent/logs/calls.jsonl` (every agent call with its
+  model, tokens and cost; not committed).
 
-Maven runs in the container; nothing is installed on your computer.
-
-```
-docker run --rm -it -v "${PWD}:/work" -v translate-home:/root -w /work/translated translate-env ./mvnw -B clean compile
-docker run --rm -it -v "${PWD}:/work" -v translate-home:/root -w /work/translated translate-env ./mvnw -B test
-```
-
-Add `-Dtest=ParserTest` (or `AstTest`, `LexerTest`, `ObjectTest`, `EvaluatorTest`, `InterpreterTest`) to run one package's tests.
-
-## How the tests are checked
-
-The ported tests are the measure of correctness, so the pipeline checks them before any code is translated:
-
-1. **Forward (Claude):** the Go tests of a package are translated to Java. They must compile against the skeleton.
-2. **Back (DeepSeek):** a second model translates the Java tests back to Go.
-   - It has no tools and never sees the original tests. It gets only the Java tests and the declarations (non-test code) of the package.
-   - The result must pass on the original Go code.
-   - `--isolation-check` verifies it cannot reach the original tests.
-3. **Mutation (DeepSeek):** on a random 25% sample, an agent plants small breaks in the code each test uses.
-   - Breaks the original test catches are kept.
-   - The back-translated test must catch them too.
-   - Breaks are validated by code: only inside function bodies, never in tests.
-4. **Repair (Claude):** a test that fails a check is repaired. Each change is shown in the report as a diff for a person to review.
-
-Results are in `agent/reports/tests_report.md`. Anything the agents could not solve goes to `agent/needs_human.md`.
 
 ## Cost
 
-- **Claude** (via Claude Code, model pinned in `agent/pipeline/config.py`): a Claude Pro subscription. There is no per-use cost.
-- **DeepSeek** (`deepseek-flash`, back-translator and mutator in the `tests` phase): paid per use. **$2.23** so far, including development runs (from `agent/logs/calls.jsonl`).
+| Item | Value |
+| --- | --- |
+| Models | Claude Haiku, Sonnet and Opus (via Claude Code); DeepSeek `deepseek-flash` |
+| Cost of a full run | `<costs>` |
+
+Claude ran on a Claude Pro subscription; DeepSeek is paid per use. Every agent call is logged
+with its cost in `agent/logs/calls.jsonl`.
+
+## Known limits
+
+- **Deep recursion:** the Java version overflows its stack at about 300 nested Ruby calls;
+  Go's growing stacks handle 3,000 and more.
+- **Error text:** syntax-error messages carry an extra `java.lang.RuntimeException:` prefix.
+- **Console:** `girb` reads plain lines; Java has no portable terminal raw mode (no
+  arrow-key editing).
+- **Coverage:** the ported tests are the measure of correctness; behaviour they do not exercise
+  is not checked automatically.
