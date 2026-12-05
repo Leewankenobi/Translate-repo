@@ -1,11 +1,13 @@
+# Members:
+
+- **Musa Trawally: mt2239861@gmail.com**
+- **Leah Zerezghi: leahyoseph2005@gmail.com**
+
 # Translate-repo
 
 - **Project:** [goruby](https://github.com/goruby/goruby), a Ruby interpreter written in Go
-- **Commit:** `TODO: goruby commit hash`
+- **Commit hash:** `9834360071855fb833f07b59d23302b5607d4867`
 - **Language pair:** Go → Java
-
-An agent pipeline that translates goruby into Java. Agents do the translating; plain code
-(no AI) checks every step they take.
 
 The original project is in `original/goruby-master/` (MIT License, © 2021 GoRuby, see
 `original/goruby-master/LICENSE`). All credit for goruby goes to its authors.
@@ -46,13 +48,13 @@ The pipeline is meant to be reusable: only the frontend that reads Go
 
 ## Status
 
-| Phase | What it does | Status |
-|---|---|---|
-| `analyse` | Dependency graph of the Go code (Go's own type checker) plus an agent review for runtime links | done |
-| `plan` | Translation order from the graph | done |
-| `skeleton` | Java declarations of every package, bodies are stubs | done |
-| `tests` | All 168 Go tests translated to Java, then checked (below) | done: 168/168 verified, 121/121 planted breaks caught |
-| `translate` | Fill in the stub bodies until the ported tests pass | built, not run yet |
+| Phase       | What it does                                                                                   | Status                                                |
+| ----------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `analyse`   | Dependency graph of the Go code (Go's own type checker) plus an agent review for runtime links | done                                                  |
+| `plan`      | Translation order from the graph                                                               | done                                                  |
+| `skeleton`  | Java declarations of every package, bodies are stubs                                           | done                                                  |
+| `tests`     | All 168 Go tests translated to Java, then checked (below)                                      | done: 168/168 verified, 121/121 planted breaks caught |
+| `translate` | Fill in the stub bodies until the ported tests pass                                            | built, not run yet                                    |
 
 The Java tests compile and run. Until the code is translated they fail on the stubs (`TODO: ...`), as expected.
 
