@@ -6,6 +6,7 @@ final class prompt_ {
 
     // go: repl.prompt.prompt
     String prompt() {
-        throw new Error("TODO: repl.prompt.prompt");
+        counter++;
+        return String.format(ReplPackage.PROMPT_TEMPLATE, counter);
     }
 }

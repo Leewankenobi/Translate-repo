@@ -29,8 +29,17 @@ tries goes to `agent/needs_human.md`.
    - a second model translates them back to Go without seeing the originals, and they must
      pass on the original code;
    - they must catch the same planted bugs as the originals.
-5. **Translate the code** package by package in graph order, until the ported tests pass
-   (next phase).
+5. **Translate the code** package by package in graph order, until the ported tests pass:
+   - agents fill in the stubs (up to 3 at once, never two in one file), package values and
+     setup code first; each may change only the code of its own declarations (checked by
+     code, using the `// go:` markers);
+   - failing tests go to a repair agent, which must first diagnose which declarations differ
+     from the Go original. Its fix may touch only those, must not break a passing test, and is
+     judged by an independent reviewer that compares it with the Go code and never sees the
+     tests;
+   - the tests, build files and the original are locked: any change is undone;
+   - a package whose tests still fail after a last attempt halts the run, so problems do not
+     spread into the packages built on it.
 
 The pipeline is meant to be reusable: only the frontend that reads Go
 (`agent/frontends/`) and the agent-written settings are specific to this project.
@@ -43,7 +52,7 @@ The pipeline is meant to be reusable: only the frontend that reads Go
 | `plan` | Translation order from the graph | done |
 | `skeleton` | Java declarations of every package, bodies are stubs | done |
 | `tests` | All 168 Go tests translated to Java, then checked (below) | done: 168/168 verified, 121/121 planted breaks caught |
-| code translation | Fill in the stub bodies | not built yet |
+| `translate` | Fill in the stub bodies until the ported tests pass | built, not run yet |
 
 The Java tests compile and run. Until the code is translated they fail on the stubs (`TODO: ...`), as expected.
 
@@ -61,6 +70,7 @@ docker run --rm -it --env-file .env -v "${PWD}:/work" translate-env python3 agen
 docker run --rm -it -v "${PWD}:/work" translate-env python3 agent/run.py plan
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py skeleton
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py tests
+docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py translate
 ```
 
 - **`analyse`** writes `agent/graph_reviewed.json`. Use `--no-agent` for the static graph only (no token needed).
@@ -70,6 +80,13 @@ docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root tr
 - **`tests`** works through the packages in order.
   - `--package object` runs one package; `--seed N` fixes the mutation sample.
   - Packages already marked done in `build/tests/state.json` are skipped. Delete `build/tests/` to start over.
+- **`translate`** works through the packages in order and halts at a package whose tests still
+  fail after repairs; the reasons are in `agent/reports/translate_report.md` and
+  `agent/needs_human.md`. Rerun to continue (finished packages are skipped).
+  - `--package parser` runs one package; `--keep-going` continues past a failing package;
+    `--fresh` forgets which packages are done (the translated code is kept).
+  - Claude models per role (Haiku for small pieces, Sonnet, Opus for the last attempt) are set
+    in `agent/pipeline/config.py`.
 
 ## Build and test the translation
 

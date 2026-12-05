@@ -1,5 +1,6 @@
 package ast;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.MultiAssignment
@@ -9,32 +10,38 @@ public final class MultiAssignment implements Expression, literal {
 
     // go: ast.MultiAssignment.String
     public String string() {
-        throw new Error("TODO: ast.MultiAssignment.String");
+        List<String> vars = new ArrayList<>(variables.size());
+        for (Identifier v : variables) {
+            vars.add(v.value);
+        }
+        List<String> valueStrings = new ArrayList<>(values.size());
+        for (Expression v : values) {
+            valueStrings.add(v.string());
+        }
+        return String.join(", ", vars) + " = " + String.join(", ", valueStrings);
     }
 
     // go: ast.MultiAssignment.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.MultiAssignment.literalNode");
     }
 
     // go: ast.MultiAssignment.Pos
     public int pos() {
-        throw new Error("TODO: ast.MultiAssignment.Pos");
+        return variables.get(0).pos();
     }
 
     // go: ast.MultiAssignment.End
     public int end() {
-        throw new Error("TODO: ast.MultiAssignment.End");
+        return values.get(values.size() - 1).end();
     }
 
     // go: ast.MultiAssignment.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.MultiAssignment.expressionNode");
     }
 
     // go: ast.MultiAssignment.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.MultiAssignment.TokenLiteral");
+        return variables.get(0).token.literal();
     }
 
     /** Go prints nodes through their String method. */

@@ -748,6 +748,57 @@ def report(s: dict) -> None:
     append_section(CONFIG["tests_report"], "Tests report", f"{s['package']}", summary, blocks)
 
 
+# -------------------------------------------------------------- test order --
+def order_tests(g: dict, pkg: str, test_ids) -> list[str]:
+    """Give the ported tests of pkg the order the source's test tool runs them in
+    (graph file, then line), with CONFIG["test_order"]. Plain code; safe to run again.
+    Returns the changed files."""
+    spec = CONFIG.get("test_order")
+    if not spec:
+        return []
+    by_id = {n["id"]: n for n in g["nodes"]}
+    ids = sorted((i for i in test_ids if i in by_id and by_id[i]["package"] == pkg),
+                 key=lambda i: (by_id[i]["file"], by_id[i]["line"]))
+    pos = {i: n for n, i in enumerate(ids, 1)}
+    head, tail = spec["mark"].split("{n}")
+    mark_line = re.compile(r"^\s*" + re.escape(head) + r"\d+" + re.escape(tail) + r"\s*$")
+    marker_line = re.compile(r"^(\s*)(?://|#|--|;;?)\s*" + re.escape(CONFIG["marker"]) + r"\s*(\S+)")
+    changed = []
+    for f in source_files():
+        old = f.read_text(encoding="utf-8")
+        lines, out, ours = old.splitlines(keepends=True), [], False
+        for line in lines:
+            if ours and mark_line.match(line):
+                continue                                # an earlier mark of ours: written anew
+            out.append(line)
+            m = marker_line.match(line)
+            ours = bool(m and m.group(2) in pos)
+            if ours:
+                out.append(f"{m.group(1)}{head}{pos[m.group(2)]}{tail}\n")
+        new = "".join(out)
+        if new != old:
+            f.write_text(new, encoding="utf-8", newline="")
+            changed.append(rel(f))
+    for path, text in spec.get("settings", {}).items():
+        p = CONFIG["translated"] / path
+        if not p.exists() or p.read_text(encoding="utf-8") != text:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8", newline="")
+            changed.append(path)
+    return changed
+
+
+def order_all_tests(g: dict) -> None:
+    """order_tests for every package with a verified test list (build/tests/<pkg>.json)."""
+    for p in sorted(CONFIG["work"].glob("*.json")):
+        if p.name == "state.json":
+            continue
+        s = json.loads(p.read_text())
+        if s.get("package") and s.get("result"):
+            changed = order_tests(g, s["package"], s["result"])
+            print(f"  {s['package']}: test order " + (", ".join(changed) if changed else "unchanged"))
+
+
 # -------------------------------------------------------------------- main --
 def isolation_check() -> bool:
     """Ask the back-translator to reach the original tests; it must not manage."""
@@ -775,6 +826,10 @@ def cmd_tests(args) -> None:
     TODO_ID = re.compile(re.escape(CONFIG["todo_text"]) + r"\s*([^\s\"')]+)")
     if args.isolation_check:
         print("isolation check: " + ("PASS" if isolation_check() else "FAIL"))
+        return
+    if args.order_only:
+        print("tests: setting the test order")
+        order_all_tests(load_graph())
         return
     if not ensure_test_setup():
         print("Stopping.")
@@ -809,6 +864,8 @@ def cmd_tests(args) -> None:
             done_ids += ids
             continue
         s = do_package(pkg, ids, g, cfg, seed, tgt, done_ids + ids, work)
+        if s.get("result"):
+            s["order_changed"] = order_tests(g, pkg, s["result"])
         report(s)
         state[pkg] = {"status": s.get("status"), "seed": seed, "time": now()}
         state_file.write_text(json.dumps(state, indent=2))

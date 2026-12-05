@@ -2,5 +2,6 @@
   "tool": "maven",
   "compile": "./mvnw -B -q compile",
   "test": "./mvnw -B test",
+  "clean": "./mvnw -B -q clean",
   "test_reports": "target/surefire-reports/TEST-*.xml"
 }

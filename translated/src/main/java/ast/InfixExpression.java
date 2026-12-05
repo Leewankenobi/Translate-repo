@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import token.TokenPackage;
 
 // go: ast.InfixExpression
 public final class InfixExpression implements Expression {
@@ -11,37 +12,42 @@ public final class InfixExpression implements Expression {
 
     // go: ast.InfixExpression.MustEvaluateRight
     public boolean mustEvaluateRight() {
-        throw new Error("TODO: ast.InfixExpression.MustEvaluateRight");
+        return token.type() != TokenPackage.LOGICALOR;
     }
 
     // go: ast.InfixExpression.IsControlExpression
     public boolean isControlExpression() {
-        throw new Error("TODO: ast.InfixExpression.IsControlExpression");
+        return token.type() == TokenPackage.LOGICALOR || token.type() == TokenPackage.LOGICALAND;
     }
 
     // go: ast.InfixExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.InfixExpression.expressionNode");
     }
 
     // go: ast.InfixExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.InfixExpression.Pos");
+        return left.pos();
     }
 
     // go: ast.InfixExpression.End
     public int end() {
-        throw new Error("TODO: ast.InfixExpression.End");
+        return right.end();
     }
 
     // go: ast.InfixExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.InfixExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.InfixExpression.String
     public String string() {
-        throw new Error("TODO: ast.InfixExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append("(");
+        out.append(left.string());
+        out.append(" " + operator + " ");
+        out.append(right.string());
+        out.append(")");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

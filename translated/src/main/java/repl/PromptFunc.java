@@ -13,6 +13,6 @@ public final class PromptFunc implements Prompt {
     // go: repl.PromptFunc.SetPrompt
     @Override
     public void setPrompt(String prompt) {
-        throw new Error("TODO: repl.PromptFunc.SetPrompt");
+        f.accept(prompt);
     }
 }

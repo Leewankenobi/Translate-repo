@@ -11,27 +11,34 @@ public final class BlockStatement implements Statement {
 
     // go: ast.BlockStatement.statementNode
     public void statementNode() {
-        throw new Error("TODO: ast.BlockStatement.statementNode");
     }
 
     // go: ast.BlockStatement.Pos
     public int pos() {
-        throw new Error("TODO: ast.BlockStatement.Pos");
+        return token.pos();
     }
 
     // go: ast.BlockStatement.End
     public int end() {
-        throw new Error("TODO: ast.BlockStatement.End");
+        return endToken.pos();
     }
 
     // go: ast.BlockStatement.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.BlockStatement.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.BlockStatement.String
     public String string() {
-        throw new Error("TODO: ast.BlockStatement.String");
+        StringBuilder out = new StringBuilder();
+        if (statements != null) {
+            for (Statement s : statements) {
+                if (s != null) {
+                    out.append(s.string());
+                }
+            }
+        }
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

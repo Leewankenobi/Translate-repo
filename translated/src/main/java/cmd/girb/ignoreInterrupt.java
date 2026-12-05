@@ -10,7 +10,16 @@ final class ignoreInterrupt extends java.io.Writer implements repl.Input, repl.P
     // go: cmd/girb.ignoreInterrupt.Readline
     @Override
     public String readline() {
-        throw new Error("TODO: cmd/girb.ignoreInterrupt.Readline");
+        try {
+            return instance.readline();
+        } catch (java.io.UncheckedIOException err) {
+            // readline.ErrInterrupt is ignored (Go returns the line with a nil error);
+            // any other read error is returned (thrown here).
+            if (err.getCause() instanceof java.io.InterruptedIOException) {
+                return "";
+            }
+            throw err;
+        }
     }
 
     // promoted from the embedded Instance

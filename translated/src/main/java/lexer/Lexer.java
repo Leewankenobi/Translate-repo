@@ -2,6 +2,7 @@ package lexer;
 
 import java.util.concurrent.BlockingQueue;
 import token.Token;
+import token.TokenPackage;
 
 /** Pointer struct: mutable class with identity semantics. */
 // go: lexer.Lexer
@@ -16,41 +17,65 @@ public final class Lexer {
 
     // go: lexer.Lexer.NextToken
     public Token nextToken() {
-        throw new Error("TODO: lexer.Lexer.NextToken");
+        while (true) {
+            Token item = tokens.poll();
+            if (item != null) {
+                return item;
+            }
+            if (state == null) {
+                // closed channel (state is nil once the scan has ended) and no items left
+                throw new RuntimeException("No items left");
+            }
+            state = state.invoke(this);
+            // state == null: the scan has ended; the channel is "closed" implicitly
+        }
     }
 
     // go: lexer.Lexer.HasNext
     public boolean hasNext() {
-        throw new Error("TODO: lexer.Lexer.HasNext");
+        return state != null;
     }
 
     // go: lexer.Lexer.emit
     void emit(int t) {
-        throw new Error("TODO: lexer.Lexer.emit");
+        Token tok = TokenPackage.newToken(t, input.substring(start, pos), start);
+        lastToken = tok;
+        tokens.add(tok);
+        start = pos;
     }
 
     // go: lexer.Lexer.next
     int next() {
-        throw new Error("TODO: lexer.Lexer.next");
+        if (pos >= input.length()) {
+            width = 0;
+            return LexerPackage.EOF;
+        }
+        int r = input.codePointAt(pos);
+        width = Character.charCount(r);
+        pos += width;
+        return r;
     }
 
     // go: lexer.Lexer.ignore
     void ignore() {
-        throw new Error("TODO: lexer.Lexer.ignore");
+        start = pos;
     }
 
     // go: lexer.Lexer.backup
     void backup() {
-        throw new Error("TODO: lexer.Lexer.backup");
+        pos -= width;
     }
 
     // go: lexer.Lexer.peek
     int peek() {
-        throw new Error("TODO: lexer.Lexer.peek");
+        int r = next();
+        backup();
+        return r;
     }
 
     // go: lexer.Lexer.errorf
     StateFn errorf(String format, Object... args) {
-        throw new Error("TODO: lexer.Lexer.errorf");
+        tokens.add(TokenPackage.newToken(TokenPackage.ILLEGAL, String.format(format, args), start));
+        return null;
     }
 }

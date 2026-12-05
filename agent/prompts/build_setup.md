@@ -27,8 +27,12 @@ suits this project best and add it to `translated/`, so every later step
 
    ```json
    {"tool": "<name>", "compile": "<command>", "test": "<command>",
-    "test_reports": "<glob>"}
+    "clean": "<command>", "test_reports": "<glob>"}
    ```
+
+   `clean` deletes everything the build tool produced (compiled files, reports),
+   so that the next `compile` starts from the sources alone. The pipeline uses it
+   before it calls work done: leftover build output can hide a missing source file.
 
    `test_reports` is a glob, relative to `translated/`, of the JUnit XML files
    the `test` command writes (enable that output if it is not on by default).
@@ -42,8 +46,8 @@ suits this project best and add it to `translated/`, so every later step
 
 ## Rules (checked by code; a failing check comes back to you with the errors)
 
-- `translated/build.json` exists, is valid JSON and has `tool`, `compile` and
-  `test` strings.
+- `translated/build.json` exists, is valid JSON and has `tool`, `compile`,
+  `test` and `clean` strings.
 - The `compile` command succeeds when run from `translated/`.
 - Only write inside `translated/`. Never change `original/` or `agent/`.
 

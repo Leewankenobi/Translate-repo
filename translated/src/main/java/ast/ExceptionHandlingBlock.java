@@ -12,27 +12,37 @@ public final class ExceptionHandlingBlock implements Expression {
 
     // go: ast.ExceptionHandlingBlock.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ExceptionHandlingBlock.expressionNode");
     }
 
     // go: ast.ExceptionHandlingBlock.Pos
     public int pos() {
-        throw new Error("TODO: ast.ExceptionHandlingBlock.Pos");
+        return beginToken.pos();
     }
 
     // go: ast.ExceptionHandlingBlock.End
     public int end() {
-        throw new Error("TODO: ast.ExceptionHandlingBlock.End");
+        return endToken.pos();
     }
 
     // go: ast.ExceptionHandlingBlock.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ExceptionHandlingBlock.TokenLiteral");
+        return beginToken.literal();
     }
 
     // go: ast.ExceptionHandlingBlock.String
     public String string() {
-        throw new Error("TODO: ast.ExceptionHandlingBlock.String");
+        StringBuilder out = new StringBuilder();
+        out.append(beginToken.literal());
+        out.append("\n");
+        out.append(tryBody.string());
+        out.append("\n");
+        if (rescues != null) {
+            for (RescueBlock r : rescues) {
+                out.append(r.string());
+            }
+        }
+        out.append("end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

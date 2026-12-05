@@ -9,27 +9,31 @@ public final class ReturnStatement implements Statement {
 
     // go: ast.ReturnStatement.String
     public String string() {
-        throw new Error("TODO: ast.ReturnStatement.String");
+        StringBuilder out = new StringBuilder();
+        out.append(tokenLiteral()).append(" ");
+        if (returnValue != null) {
+            out.append(returnValue.string());
+        }
+        return out.toString();
     }
 
     // go: ast.ReturnStatement.statementNode
     public void statementNode() {
-        throw new Error("TODO: ast.ReturnStatement.statementNode");
     }
 
     // go: ast.ReturnStatement.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ReturnStatement.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.ReturnStatement.Pos
     public int pos() {
-        throw new Error("TODO: ast.ReturnStatement.Pos");
+        return token.pos();
     }
 
     // go: ast.ReturnStatement.End
     public int end() {
-        throw new Error("TODO: ast.ReturnStatement.End");
+        return returnValue.end();
     }
 
     /** Go prints nodes through their String method. */

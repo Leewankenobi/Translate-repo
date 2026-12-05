@@ -10,27 +10,31 @@ public final class PrefixExpression implements Expression {
 
     // go: ast.PrefixExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.PrefixExpression.expressionNode");
     }
 
     // go: ast.PrefixExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.PrefixExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.PrefixExpression.End
     public int end() {
-        throw new Error("TODO: ast.PrefixExpression.End");
+        return right.end();
     }
 
     // go: ast.PrefixExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.PrefixExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.PrefixExpression.String
     public String string() {
-        throw new Error("TODO: ast.PrefixExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append("(");
+        out.append(operator);
+        out.append(right.string());
+        out.append(")");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

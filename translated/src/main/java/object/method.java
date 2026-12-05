@@ -7,11 +7,11 @@ final class method implements RubyMethod {
 
     // go: object.method.Call
     public RubyObject call(CallContext context, RubyObject... args) {
-        throw new Error("TODO: object.method.Call");
+        return fn.invoke(context, args);
     }
 
     // go: object.method.Visibility
     public int visibility() {
-        throw new Error("TODO: object.method.Visibility");
+        return visibility;
     }
 }

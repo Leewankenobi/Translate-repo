@@ -61,10 +61,13 @@ def provider_cost(provider: str, usage: dict | None) -> float | None:
 
 
 def call_agent(prompt: str, session: str | None, step: str, attempt: int,
-               tools: str | None = None, provider: str = "claude") -> dict:
+               tools: str | None = None, provider: str = "claude",
+               model: str | None = None) -> dict:
     """One agent call. With `session`, it continues that conversation (retries).
     res["call_cost_usd"] is the cost of this call alone. `tools`: the allowed tools
     (default: read-only, CONFIG['analyse_tools']); "" = envelope, no tools at all.
+    `model`: a Claude model for this call only (default CONFIG['model']).
+    A call longer than CONFIG['agent_timeout_s'] is stopped and counts as an error.
     The prompt goes in on stdin (no length limit). Every call is logged."""
     claude = shutil.which("claude")
     if not claude:
@@ -75,8 +78,9 @@ def call_agent(prompt: str, session: str | None, step: str, attempt: int,
     if envelope:
         cmd += ["--tools", ""]
     else:
-        cmd += ["--allowedTools", tools, "--permission-mode", "acceptEdits"]
-    model = CONFIG["model"] if provider == "claude" else CONFIG["providers"][provider]["model"]
+        # --tools limits which tools exist at all; --allowedTools only pre-approves them
+        cmd += ["--tools", tools, "--allowedTools", tools, "--permission-mode", "acceptEdits"]
+    model = (model or CONFIG["model"]) if provider == "claude" else CONFIG["providers"][provider]["model"]
     if model:
         cmd += ["--model", model]
     if session:
@@ -84,16 +88,20 @@ def call_agent(prompt: str, session: str | None, step: str, attempt: int,
     # an envelope agent runs in an empty folder: no project files, no project settings
     cwd = tempfile.mkdtemp(prefix="envelope_") if envelope else None
     t0 = time.monotonic()
+    timeout = CONFIG.get("agent_timeout_s")
     try:
         r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", env=provider_env(provider), cwd=cwd)
+                           errors="replace", env=provider_env(provider), cwd=cwd, timeout=timeout)
+        stdout, stderr = r.stdout, r.stderr
+    except subprocess.TimeoutExpired:
+        stdout, stderr = "", f"the agent call was stopped after {timeout} s (time limit)"
     finally:
         if cwd:
             shutil.rmtree(cwd, ignore_errors=True)
     try:
-        res = json.loads(r.stdout)
+        res = json.loads(stdout)
     except json.JSONDecodeError:
-        res = {"is_error": True, "result": (r.stdout + r.stderr)[-2000:]}
+        res = {"is_error": True, "result": (stdout + stderr)[-2000:]}
     text = str(res.get("result", ""))
     sid, total = res.get("session_id"), res.get("total_cost_usd") or 0.0
     own = provider_cost(provider, res.get("usage")) if provider != "claude" else None
@@ -114,7 +122,7 @@ def call_agent(prompt: str, session: str | None, step: str, attempt: int,
          **({"error": text[-1500:]} if res.get("is_error") else {})})
     if res.get("is_error"):
         print(f"  [{step}] agent error: {text[:300]}")
-    if res.get("is_error") and re.search(r"usage limit|rate limit|limit reached|insufficient balance",
+    if res.get("is_error") and re.search(r"usage limit|rate limit|limit reached|hit your .{0,20}limit|insufficient balance",
                                          text, re.I):
         raise UsageLimit(text[:300])
     return res

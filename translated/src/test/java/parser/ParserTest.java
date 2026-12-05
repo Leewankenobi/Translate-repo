@@ -509,6 +509,7 @@ class ParserTest {
     // ---- tests ----
 
     // go: parser.TestBlockCapture
+    @org.junit.jupiter.api.Order(5)
     @TestFactory
     Stream<DynamicTest> TestBlockCapture() {
         record Case(String desc, String input, Supplier<Expression> result, Throwable err) {}
@@ -583,6 +584,7 @@ class ParserTest {
     }
 
     // go: parser.TestAssignment
+    @org.junit.jupiter.api.Order(6)
     @TestFactory
     Stream<DynamicTest> TestAssignment() {
         record Case(String name, String input, Class<?> leftType, Class<?> rightType) {}
@@ -607,6 +609,7 @@ class ParserTest {
     }
 
     // go: parser.TestAssignmentOperator
+    @org.junit.jupiter.api.Order(7)
     @TestFactory
     Stream<DynamicTest> TestAssignmentOperator() {
         record Case(String name, String input, Class<?> leftType, String rightOperator) {}
@@ -630,6 +633,7 @@ class ParserTest {
     }
 
     // go: parser.TestVariableExpression
+    @org.junit.jupiter.api.Order(8)
     @TestFactory
     Stream<DynamicNode> TestVariableExpression() {
         record Valid(String input, String expectedIdentifier, String expectedValue) {}
@@ -684,6 +688,7 @@ class ParserTest {
     }
 
     // go: parser.TestWhileExpression
+    @org.junit.jupiter.api.Order(9)
     @TestFactory
     Stream<DynamicTest> TestWhileExpression() {
         record Case(String name, String input) {}
@@ -703,6 +708,7 @@ class ParserTest {
     }
 
     // go: parser.TestGlobalAssignment
+    @org.junit.jupiter.api.Order(10)
     @Test
     void TestGlobalAssignment() {
         String input = "$foo = 3";
@@ -728,6 +734,7 @@ class ParserTest {
     }
 
     // go: parser.TestParseMultiAssignment
+    @org.junit.jupiter.api.Order(11)
     @TestFactory
     Stream<DynamicTest> TestParseMultiAssignment() {
         record Case(String input, List<String> variables, List<String> values) {}
@@ -759,6 +766,7 @@ class ParserTest {
     }
 
     // go: parser.TestInstanceVariable
+    @org.junit.jupiter.api.Order(12)
     @Test
     void TestInstanceVariable() {
         String input = "@foo";
@@ -773,6 +781,7 @@ class ParserTest {
     }
 
     // go: parser.TestExceptionHandling
+    @org.junit.jupiter.api.Order(13)
     @Test
     void TestExceptionHandling() {
         record Rescue(List<String> classes, String exception, String body) {}
@@ -824,6 +833,7 @@ class ParserTest {
     }
 
     // go: parser.TestReturnStatements
+    @org.junit.jupiter.api.Order(14)
     @Test
     void TestReturnStatements() {
         record Case(String input, Object expectedValue) {}
@@ -851,6 +861,7 @@ class ParserTest {
     }
 
     // go: parser.TestParseComment
+    @org.junit.jupiter.api.Order(15)
     @TestFactory
     Stream<DynamicTest> TestParseComment() {
         record Case(String input, String commentValue) {}
@@ -895,6 +906,7 @@ class ParserTest {
     }
 
     // go: parser.TestIdentifierExpression
+    @org.junit.jupiter.api.Order(16)
     @TestFactory
     Stream<DynamicTest> TestIdentifierExpression() {
         return Stream.of(
@@ -925,6 +937,7 @@ class ParserTest {
     }
 
     // go: parser.TestGlobalExpression
+    @org.junit.jupiter.api.Order(17)
     @Test
     void TestGlobalExpression() {
         String input = "$foobar;";
@@ -940,6 +953,7 @@ class ParserTest {
     }
 
     // go: parser.TestScopedIdentifierExpression
+    @org.junit.jupiter.api.Order(18)
     @Test
     void TestScopedIdentifierExpression() {
         String input = "A::B";
@@ -953,6 +967,7 @@ class ParserTest {
     }
 
     // go: parser.TestSelfExpression
+    @org.junit.jupiter.api.Order(19)
     @Test
     void TestSelfExpression() {
         String input = "self;";
@@ -966,6 +981,7 @@ class ParserTest {
     }
 
     // go: parser.TestKeyword__FILE__
+    @org.junit.jupiter.api.Order(20)
     @TestFactory
     Stream<DynamicTest> TestKeyword__FILE__() {
         return Stream.of(
@@ -1000,6 +1016,7 @@ class ParserTest {
     }
 
     // go: parser.TestYieldExpression
+    @org.junit.jupiter.api.Order(21)
     @Test
     void TestYieldExpression() {
         record Case(String input, String expectedIdent, List<String> expectedArgs) {}
@@ -1029,6 +1046,7 @@ class ParserTest {
     }
 
     // go: parser.TestIntegerLiteralExpression
+    @org.junit.jupiter.api.Order(22)
     @Test
     void TestIntegerLiteralExpression() {
         String input = "5;";
@@ -1044,6 +1062,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingPrefixExpressions
+    @org.junit.jupiter.api.Order(23)
     @Test
     void TestParsingPrefixExpressions() {
         record Case(String input, String operator, Object value) {}
@@ -1071,6 +1090,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingInfixExpressions
+    @org.junit.jupiter.api.Order(24)
     @TestFactory
     Stream<DynamicTest> TestParsingInfixExpressions() {
         record Case(String input, Object leftValue, String operator, Object rightValue) {}
@@ -1175,6 +1195,7 @@ class ParserTest {
     }
 
     // go: parser.TestOperatorPrecedenceParsing
+    @org.junit.jupiter.api.Order(25)
     @TestFactory
     Stream<DynamicTest> TestOperatorPrecedenceParsing() {
         record Case(String input, String expected) {}
@@ -1225,6 +1246,7 @@ class ParserTest {
     }
 
     // go: parser.TestBlockExpression
+    @org.junit.jupiter.api.Order(26)
     @Test
     void TestBlockExpression() {
         record Case(String input, List<Identifier> expectedArguments, String expectedBody) {}
@@ -1267,6 +1289,7 @@ class ParserTest {
     }
 
     // go: parser.TestBooleanExpression
+    @org.junit.jupiter.api.Order(27)
     @Test
     void TestBooleanExpression() {
         record Case(String input, boolean expectedBoolean) {}
@@ -1287,6 +1310,7 @@ class ParserTest {
     }
 
     // go: parser.TestNilExpression
+    @org.junit.jupiter.api.Order(28)
     @Test
     void TestNilExpression() {
         String input = "nil;";
@@ -1300,6 +1324,7 @@ class ParserTest {
     }
 
     // go: parser.TestConditionalExpression
+    @org.junit.jupiter.api.Order(29)
     @TestFactory
     Stream<DynamicNode> TestConditionalExpression() {
         record OpCase(
@@ -1418,6 +1443,7 @@ class ParserTest {
     }
 
     // go: parser.TestConditionalExpressionWithAlternative
+    @org.junit.jupiter.api.Order(30)
     @TestFactory
     Stream<DynamicTest> TestConditionalExpressionWithAlternative() {
         record Case(String name, String input, String[] condition, String consequence, String alternative) {}
@@ -1502,6 +1528,7 @@ class ParserTest {
     }
 
     // go: parser.TestFunctionLiteralParsing
+    @org.junit.jupiter.api.Order(31)
     @TestFactory
     Stream<DynamicTest> TestFunctionLiteralParsing() {
         record FuncParam(String name, Object defaultValue) {}
@@ -1592,6 +1619,7 @@ class ParserTest {
     }
 
     // go: parser.TestBlockExpressionParsing
+    @org.junit.jupiter.api.Order(32)
     @TestFactory
     Stream<DynamicTest> TestBlockExpressionParsing() {
         record Case(String input, List<String> parameters, String bodyStatement) {}
@@ -1643,6 +1671,7 @@ class ParserTest {
     }
 
     // go: parser.TestFunctionParameterParsing
+    @org.junit.jupiter.api.Order(33)
     @TestFactory
     Stream<DynamicTest> TestFunctionParameterParsing() {
         record FuncParam(String name, Object defaultValue) {}
@@ -1697,6 +1726,7 @@ class ParserTest {
     }
 
     // go: parser.TestBlockParameterParsing
+    @org.junit.jupiter.api.Order(34)
     @TestFactory
     Stream<DynamicTest> TestBlockParameterParsing() {
         record FuncParam(String name, Object defaultValue) {}
@@ -1766,6 +1796,7 @@ class ParserTest {
     }
 
     // go: parser.TestCallExpressionParsing
+    @org.junit.jupiter.api.Order(35)
     // The four empty t.Run subtests at the end of the Go test check nothing and are not translated.
     @TestFactory
     Stream<DynamicTest> TestCallExpressionParsing() {
@@ -1829,6 +1860,7 @@ class ParserTest {
     }
 
     // go: parser.TestCallExpressionParameterParsing
+    @org.junit.jupiter.api.Order(36)
     @TestFactory
     Stream<DynamicTest> TestCallExpressionParameterParsing() {
         record Case(String input, String expectedIdent, List<String> expectedArgs) {}
@@ -1864,6 +1896,7 @@ class ParserTest {
     }
 
     // go: parser.TestContextCallExpression
+    @org.junit.jupiter.api.Order(37)
     @TestFactory
     Stream<DynamicTest> TestContextCallExpression() {
         return Stream.of(
@@ -2177,6 +2210,7 @@ class ParserTest {
     }
 
     // go: parser.TestStringLiteralExpression
+    @org.junit.jupiter.api.Order(38)
     @Test
     void TestStringLiteralExpression() {
         String input = "\"hello world\";";
@@ -2191,6 +2225,7 @@ class ParserTest {
     }
 
     // go: parser.TestSymbolExpression
+    @org.junit.jupiter.api.Order(39)
     @Test
     void TestSymbolExpression() {
         record Case(String input, String value) {}
@@ -2212,6 +2247,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingArrayLiterals
+    @org.junit.jupiter.api.Order(40)
     @Test
     void TestParsingArrayLiterals() {
         String input = "[1, 2 * 2, 3 + 3, {'foo'=>2}]";
@@ -2232,6 +2268,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingIndexExpressions
+    @org.junit.jupiter.api.Order(41)
     @TestFactory
     Stream<DynamicNode> TestParsingIndexExpressions() {
         return Stream.<DynamicNode>of(
@@ -2315,6 +2352,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingModuleExpressions
+    @org.junit.jupiter.api.Order(42)
     @Test
     void TestParsingModuleExpressions() {
         String input = "module A\n3\nend\n";
@@ -2327,6 +2365,7 @@ class ParserTest {
     }
 
     // go: parser.TestParsingClassExpressions
+    @org.junit.jupiter.api.Order(43)
     @TestFactory
     Stream<DynamicTest> TestParsingClassExpressions() {
         return Stream.of(
@@ -2367,6 +2406,7 @@ class ParserTest {
     }
 
     // go: parser.TestParseHash
+    @org.junit.jupiter.api.Order(44)
     @Test
     void TestParseHash() {
         record Case(String input, Map<String, String> hashMap) {}
@@ -2389,6 +2429,7 @@ class ParserTest {
     // ---- error_test.go ----
 
     // go: parser.TestIsEOF
+    @org.junit.jupiter.api.Order(1)
     @TestFactory
     Stream<DynamicTest> TestIsEOF() {
         return Stream.of(
@@ -2446,6 +2487,7 @@ class ParserTest {
     }
 
     // go: parser.TestIsEOFInsteadOfNewline
+    @org.junit.jupiter.api.Order(2)
     @TestFactory
     Stream<DynamicTest> TestIsEOFInsteadOfNewline() {
         return Stream.of(
@@ -2514,6 +2556,7 @@ class ParserTest {
     // ---- example_test.go ----
 
     // go: parser.ExampleParseFile
+    @org.junit.jupiter.api.Order(3)
     @Test
     void ExampleParseFile() {
         go.token.FileSet fset = new go.token.FileSet(); // positions are relative to fset
@@ -2539,6 +2582,7 @@ class ParserTest {
     }
 
     // go: parser.ExampleParseExpr
+    @org.junit.jupiter.api.Order(4)
     @Test
     void ExampleParseExpr() {
         String src = String.join("\n", "def bar()", "\tputs \"Hello world\"", "end");

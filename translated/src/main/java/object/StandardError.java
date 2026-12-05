@@ -6,27 +6,27 @@ public final class StandardError extends RuntimeException implements RubyObject,
 
     // go: object.StandardError.Type
     public String type() {
-        throw new Error("TODO: object.StandardError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.StandardError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.StandardError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.StandardError.Error
     public String error() {
-        throw new Error("TODO: object.StandardError.Error");
+        return message;
     }
 
     // go: object.StandardError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.StandardError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.StandardError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.StandardError.Class");
+        return ObjectPackage.standardErrorClass;
     }
 
     /** Go prints errors through their Error method. */

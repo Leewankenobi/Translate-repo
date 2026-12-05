@@ -11,27 +11,32 @@ public final class LoopExpression implements Expression {
 
     // go: ast.LoopExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.LoopExpression.expressionNode");
     }
 
     // go: ast.LoopExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.LoopExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.LoopExpression.End
     public int end() {
-        throw new Error("TODO: ast.LoopExpression.End");
+        return endToken.pos();
     }
 
     // go: ast.LoopExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.LoopExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.LoopExpression.String
     public String string() {
-        throw new Error("TODO: ast.LoopExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(token.literal());
+        out.append(condition.string());
+        out.append(" do ");
+        out.append(block.string());
+        out.append(" end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

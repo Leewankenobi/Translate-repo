@@ -12,12 +12,12 @@ public final class Self implements RubyObject {
 
     // go: object.Self.Type
     public String type() {
-        throw new Error("TODO: object.Self.Type");
+        return ObjectPackage.SELF;
     }
 
     // go: object.Self.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Self.Inspect");
+        return name;
     }
 
     // Promoted method of the embedded RubyObject (no Go declaration of its own).

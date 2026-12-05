@@ -10,16 +10,16 @@ final class callContext_ implements CallContext {
 
     // go: object.callContext.Env
     public Environment env() {
-        throw new Error("TODO: object.callContext.Env");
+        return env;
     }
 
     // go: object.callContext.Eval
     public RubyObject eval(ast.Node node, Environment env) {
-        throw new Error("TODO: object.callContext.Eval");
+        return eval.apply(node, env);
     }
 
     // go: object.callContext.Receiver
     public RubyObject receiver() {
-        throw new Error("TODO: object.callContext.Receiver");
+        return receiver;
     }
 }

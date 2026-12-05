@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.RescueBlock
@@ -12,27 +13,42 @@ public final class RescueBlock implements Expression {
 
     // go: ast.RescueBlock.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.RescueBlock.expressionNode");
     }
 
     // go: ast.RescueBlock.Pos
     public int pos() {
-        throw new Error("TODO: ast.RescueBlock.Pos");
+        return token.pos();
     }
 
     // go: ast.RescueBlock.End
     public int end() {
-        throw new Error("TODO: ast.RescueBlock.End");
+        return body.end();
     }
 
     // go: ast.RescueBlock.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.RescueBlock.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.RescueBlock.String
     public String string() {
-        throw new Error("TODO: ast.RescueBlock.String");
+        StringBuilder out = new StringBuilder();
+        out.append(token.literal());
+        if (exceptionClasses != null && !exceptionClasses.isEmpty()) {
+            List<String> classes = new ArrayList<>();
+            for (Identifier c : exceptionClasses) {
+                classes.add(c.string());
+            }
+            out.append(String.join(", ", classes));
+        }
+        if (exception != null) {
+            out.append(" => ");
+            out.append(exception.string());
+        }
+        out.append("\n");
+        out.append(body.string());
+        out.append("\n");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

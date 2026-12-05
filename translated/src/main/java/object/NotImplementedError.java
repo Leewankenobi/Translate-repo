@@ -6,27 +6,27 @@ public final class NotImplementedError extends RuntimeException implements RubyO
 
     // go: object.NotImplementedError.Type
     public String type() {
-        throw new Error("TODO: object.NotImplementedError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.NotImplementedError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.NotImplementedError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.NotImplementedError.Error
     public String error() {
-        throw new Error("TODO: object.NotImplementedError.Error");
+        return message;
     }
 
     // go: object.NotImplementedError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.NotImplementedError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.NotImplementedError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.NotImplementedError.Class");
+        return ObjectPackage.notImplementedErrorClass;
     }
 
     /** Go prints errors through their Error method. */

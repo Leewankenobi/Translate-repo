@@ -69864,6 +69864,7 @@
       "line": 16,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69877,6 +69878,7 @@
       "line": 15,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69890,6 +69892,7 @@
       "line": 14,
       "loc": 4,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69903,6 +69906,7 @@
       "line": 22,
       "loc": 4,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69916,6 +69920,7 @@
       "line": 5,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69929,6 +69934,7 @@
       "line": 128,
       "loc": 13,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69942,6 +69948,7 @@
       "line": 17,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69955,6 +69962,7 @@
       "line": 19,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69968,6 +69976,7 @@
       "line": 9,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69981,6 +69990,7 @@
       "line": 18,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -69994,6 +70004,7 @@
       "line": 18,
       "loc": 4,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -70007,6 +70018,7 @@
       "line": 11,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -70020,6 +70032,7 @@
       "line": 13,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -70033,6 +70046,7 @@
       "line": 17,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -70046,6 +70060,7 @@
       "line": 18,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -70059,6 +70074,7 @@
       "line": 15,
       "loc": 3,
       "package": "object",
+      "setup": true,
       "signature": "func()",
       "test": false
     },
@@ -74991,6 +75007,7 @@
       "line": 205,
       "loc": 6,
       "package": "token",
+      "setup": true,
       "signature": "func()",
       "test": false
     },

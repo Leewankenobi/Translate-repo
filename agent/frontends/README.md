@@ -27,7 +27,10 @@ def extract(original: Path, import_path: str) -> dict:
   included; test code is never shown to the mutator. For packages, optional
   `external_imports`: the import paths from outside the project (standard
   library and third-party) that the package's non-test files import; the
-  back-translator is told them, so it uses the right libraries. Ids are `<package>.<Name>` or
+  back-translator is told them, so it uses the right libraries. Optional
+  `setup: true` on code that runs on its own when the package is loaded (Go:
+  `func init`); the translate phase translates it first, with the package's
+  variables, because the rest of the package depends on it. Ids are `<package>.<Name>` or
   `<package>.<Receiver>.<Name>`, `pkg:<package>` for packages, with
   `#<file>:<line>` appended when names clash.
 - **edges**: `from` depends on `to`. Kinds: `imports` (package level),

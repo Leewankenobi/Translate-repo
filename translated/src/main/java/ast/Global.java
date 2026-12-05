@@ -9,32 +9,30 @@ public final class Global implements Expression, literal {
 
     // go: ast.Global.String
     public String string() {
-        throw new Error("TODO: ast.Global.String");
+        return value;
     }
 
     // go: ast.Global.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Global.expressionNode");
     }
 
     // go: ast.Global.Pos
     public int pos() {
-        throw new Error("TODO: ast.Global.Pos");
+        return token.pos();
     }
 
     // go: ast.Global.End
     public int end() {
-        throw new Error("TODO: ast.Global.End");
+        return token.pos() + value.length();
     }
 
     // go: ast.Global.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Global.literalNode");
     }
 
     // go: ast.Global.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Global.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

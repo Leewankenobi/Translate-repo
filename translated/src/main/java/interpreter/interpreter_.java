@@ -7,6 +7,12 @@ final class interpreter_ implements Interpreter {
     // go: interpreter.interpreter.Interpret
     @Override
     public object.RubyObject interpret(String filename, Object input) {
-        throw new Error("TODO: interpreter.interpreter.Interpret");
+        ast.Program node;
+        try {
+            node = parser.ParserPackage.parseFile(new go.token.FileSet(), filename, input, 0);
+        } catch (RuntimeException e) {
+            throw object.ObjectPackage.newSyntaxError(e);
+        }
+        return evaluator.EvaluatorPackage.eval(node, environment);
     }
 }

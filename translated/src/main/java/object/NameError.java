@@ -6,27 +6,27 @@ public final class NameError extends RuntimeException implements RubyObject, exc
 
     // go: object.NameError.Type
     public String type() {
-        throw new Error("TODO: object.NameError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.NameError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.NameError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.NameError.Error
     public String error() {
-        throw new Error("TODO: object.NameError.Error");
+        return message;
     }
 
     // go: object.NameError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.NameError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.NameError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.NameError.Class");
+        return ObjectPackage.nameErrorClass;
     }
 
     /** Go prints errors through their Error method. */

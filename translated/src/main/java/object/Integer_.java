@@ -6,21 +6,21 @@ public final class Integer_ implements RubyObject, hashable {
 
     // go: object.Integer.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Integer.Inspect");
+        return Long.toString(value);
     }
 
     // go: object.Integer.Type
     public String type() {
-        throw new Error("TODO: object.Integer.Type");
+        return ObjectPackage.INTEGER_OBJ;
     }
 
     // go: object.Integer.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Integer.Class");
+        return ObjectPackage.integerClass;
     }
 
     // go: object.Integer.hashKey
     public hashKey hashKey() {
-        throw new Error("TODO: object.Integer.hashKey");
+        return new hashKey(type(), value);
     }
 }

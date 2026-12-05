@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.FunctionLiteral
@@ -16,32 +17,58 @@ public final class FunctionLiteral implements Expression, literal {
 
     // go: ast.FunctionLiteral.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.FunctionLiteral.expressionNode");
     }
 
     // go: ast.FunctionLiteral.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.FunctionLiteral.literalNode");
     }
 
     // go: ast.FunctionLiteral.Pos
     public int pos() {
-        throw new Error("TODO: ast.FunctionLiteral.Pos");
+        return token.pos();
     }
 
     // go: ast.FunctionLiteral.End
     public int end() {
-        throw new Error("TODO: ast.FunctionLiteral.End");
+        return endToken.pos();
     }
 
     // go: ast.FunctionLiteral.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.FunctionLiteral.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.FunctionLiteral.String
     public String string() {
-        throw new Error("TODO: ast.FunctionLiteral.String");
+        StringBuilder out = new StringBuilder();
+        List<String> params = new ArrayList<>();
+        if (parameters != null) {
+            for (FunctionParameter p : parameters) {
+                params.add(p.string());
+            }
+        }
+        if (capturedBlock != null) {
+            params.add(capturedBlock.string());
+        }
+        out.append("def ");
+        if (receiver != null) {
+            out.append(receiver.string());
+            out.append(".");
+        }
+        out.append(name.string());
+        out.append("(");
+        out.append(String.join(", ", params));
+        out.append(") ");
+        if (body != null) {
+            out.append(body.string());
+        }
+        if (rescues != null) {
+            for (RescueBlock r : rescues) {
+                out.append(r.string());
+            }
+        }
+        out.append(" end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

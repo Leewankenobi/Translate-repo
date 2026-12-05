@@ -1,7 +1,9 @@
 package object;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 
 // go: object.environment
 final class environment_ implements Environment {
@@ -10,52 +12,80 @@ final class environment_ implements Environment {
 
     // go: object.environment.Get
     public Optional<RubyObject> get(String name) {
-        throw new Error("TODO: object.environment.Get");
+        // A stored nil cannot be told from an absent key (accepted, see CONVENTIONS.md).
+        RubyObject obj = store.get(name);
+        if (obj == null && outer != null) {
+            return outer.get(name);
+        }
+        return Optional.ofNullable(obj);
     }
 
     // go: object.environment.GetAll
     public Map<String, RubyObject> getAll() {
-        throw new Error("TODO: object.environment.GetAll");
+        return clone_().store;
     }
 
     // go: object.environment.Set
     public RubyObject set(String name, RubyObject val) {
-        throw new Error("TODO: object.environment.Set");
+        store.put(name, val);
+        return val;
     }
 
     // go: object.environment.SetGlobal
     public RubyObject setGlobal(String name, RubyObject val) {
-        throw new Error("TODO: object.environment.SetGlobal");
+        Environment env = this;
+        while (env.outer() != null) {
+            env = env.outer();
+        }
+        env.set(name, val);
+        return val;
     }
 
     // go: object.environment.Unset
     public RubyObject unset(String key) {
-        throw new Error("TODO: object.environment.Unset");
+        // Go returns nil for a missing key; Map.remove does the same.
+        return store.remove(key);
     }
 
     // go: object.environment.Outer
     public Environment outer() {
-        throw new Error("TODO: object.environment.Outer");
+        return outer;
     }
 
     // go: object.environment.Enclose
     public Environment enclose(Environment outer) {
-        throw new Error("TODO: object.environment.Enclose");
+        environment_ env = clone_();
+        env.outer = outer;
+        return env;
     }
 
     // go: object.environment.Clone
     public Environment clone() {
-        throw new Error("TODO: object.environment.Clone");
+        return clone_();
     }
 
     // go: object.environment.clone
     environment_ clone_() {
-        throw new Error("TODO: object.environment.clone");
+        environment_ env = new environment_();
+        env.store = new HashMap<>(store);
+        env.outer = null;
+        return env;
     }
 
     // go: object.environment.String
     public String string() {
-        throw new Error("TODO: object.environment.String");
+        // Mirrors fmt's %v on a map: "map[k1:v1 k2:v2]" with keys in sorted order.
+        StringBuilder out = new StringBuilder("map[");
+        boolean first = true;
+        for (Map.Entry<String, RubyObject> entry : new TreeMap<>(store).entrySet()) {
+            if (!first) {
+                out.append(' ');
+            }
+            first = false;
+            RubyObject val = entry.getValue();
+            out.append(entry.getKey()).append(':').append(val == null ? "<nil>" : val.toString());
+        }
+        return out.append(']').toString();
     }
 
     /** Go prints values through their String method. */

@@ -14,6 +14,6 @@ public final class VisitorFunc implements Visitor {
     // go: ast.VisitorFunc.Visit
     @Override
     public Visitor visit(Node n) {
-        throw new Error("TODO: ast.VisitorFunc.Visit");
+        return f.apply(n);
     }
 }

@@ -39,7 +39,14 @@ def prompt_file(name: str) -> str:
     return (p.read_text(encoding="utf-8")
             .replace("{source}", CONFIG["source_language"])
             .replace("{target}", CONFIG["target_language"])
+            .replace("{cont_marker}", cont_marker())
             .replace("{marker}", CONFIG["marker"]))
+
+
+def cont_marker() -> str:
+    """The continuation marker, e.g. "go+:" for the marker "go:": more code of the same id."""
+    m = CONFIG["marker"]
+    return m[:-1] + "+:" if m.endswith(":") else m + "+"
 
 
 def context(**sections: str) -> str:

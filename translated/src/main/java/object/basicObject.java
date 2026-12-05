@@ -6,16 +6,17 @@ final class basicObject implements RubyObject {
 
     // go: object.basicObject.Inspect
     public String inspect() {
-        throw new Error("TODO: object.basicObject.Inspect");
+        System.out.println("(Object doesn't support #inspect)");
+        return "";
     }
 
     // go: object.basicObject.Type
     public String type() {
-        throw new Error("TODO: object.basicObject.Type");
+        return ObjectPackage.BASIC_OBJECT_OBJ;
     }
 
     // go: object.basicObject.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.basicObject.Class");
+        return ObjectPackage.basicObjectClass;
     }
 }

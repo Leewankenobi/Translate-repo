@@ -10,32 +10,30 @@ public final class ScopedIdentifier implements Expression, literal {
 
     // go: ast.ScopedIdentifier.String
     public String string() {
-        throw new Error("TODO: ast.ScopedIdentifier.String");
+        return outer.string() + token.literal() + inner.string();
     }
 
     // go: ast.ScopedIdentifier.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ScopedIdentifier.expressionNode");
     }
 
     // go: ast.ScopedIdentifier.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.ScopedIdentifier.literalNode");
     }
 
     // go: ast.ScopedIdentifier.Pos
     public int pos() {
-        throw new Error("TODO: ast.ScopedIdentifier.Pos");
+        return outer.pos();
     }
 
     // go: ast.ScopedIdentifier.End
     public int end() {
-        throw new Error("TODO: ast.ScopedIdentifier.End");
+        return inner.end();
     }
 
     // go: ast.ScopedIdentifier.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ScopedIdentifier.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

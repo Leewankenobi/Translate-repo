@@ -134,6 +134,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestInterpreterInterpret
+    @org.junit.jupiter.api.Order(1)
     @TestFactory
     Stream<DynamicTest> TestInterpreterInterpret() {
         return Stream.of(dynamicTest("return proper result", () -> {
@@ -162,6 +163,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestModuleInEnv
+    @org.junit.jupiter.api.Order(2)
     @Test
     void TestModuleInEnv() {
         String input = String.join("\n",
@@ -178,6 +180,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestInterpretModules
+    @org.junit.jupiter.api.Order(3)
     @TestFactory
     Stream<DynamicTest> TestInterpretModules() {
         return Stream.of(
@@ -271,6 +274,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestInterpretClasses
+    @org.junit.jupiter.api.Order(4)
     @TestFactory
     Stream<DynamicTest> TestInterpretClasses() {
         return Stream.of(
@@ -377,6 +381,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestLoadPath
+    @org.junit.jupiter.api.Order(5)
     @TestFactory
     Stream<DynamicTest> TestLoadPath() {
         // Each case creates (and removes) its own temp dir: dynamic tests run after this method returns.
@@ -421,6 +426,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestMainMethodCalls
+    @org.junit.jupiter.api.Order(6)
     @TestFactory
     Stream<DynamicTest> TestMainMethodCalls() {
         record Case(String name, String input, long expected) {}
@@ -462,6 +468,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestMethodBlockLeakage
+    @org.junit.jupiter.api.Order(7)
     @TestFactory
     Stream<DynamicTest> TestMethodBlockLeakage() {
         return Stream.of(
@@ -512,6 +519,7 @@ class InterpreterTest {
     }
 
     // go: interpreter.TestKernelTap
+    @org.junit.jupiter.api.Order(8)
     @Test
     void TestKernelTap() {
         String input = String.join("\n",

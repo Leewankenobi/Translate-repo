@@ -9,32 +9,30 @@ public final class Boolean_ implements Expression, literal {
 
     // go: ast.Boolean.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Boolean.expressionNode");
     }
 
     // go: ast.Boolean.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Boolean.literalNode");
     }
 
     // go: ast.Boolean.Pos
     public int pos() {
-        throw new Error("TODO: ast.Boolean.Pos");
+        return token.pos();
     }
 
     // go: ast.Boolean.End
     public int end() {
-        throw new Error("TODO: ast.Boolean.End");
+        return token.pos() + string().length();
     }
 
     // go: ast.Boolean.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Boolean.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.Boolean.String
     public String string() {
-        throw new Error("TODO: ast.Boolean.String");
+        return String.valueOf(value);
     }
 
     /** Go prints nodes through their String method. */

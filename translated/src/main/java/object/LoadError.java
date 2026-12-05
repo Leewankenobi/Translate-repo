@@ -6,27 +6,27 @@ public final class LoadError extends RuntimeException implements RubyObject, exc
 
     // go: object.LoadError.Type
     public String type() {
-        throw new Error("TODO: object.LoadError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.LoadError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.LoadError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.LoadError.Error
     public String error() {
-        throw new Error("TODO: object.LoadError.Error");
+        return message;
     }
 
     // go: object.LoadError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.LoadError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.LoadError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.LoadError.Class");
+        return ObjectPackage.loadErrorClass;
     }
 
     /** Go prints errors through their Error method. */

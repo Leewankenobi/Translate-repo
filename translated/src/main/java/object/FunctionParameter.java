@@ -8,7 +8,13 @@ public final class FunctionParameter {
 
     // go: object.FunctionParameter.String
     public String string() {
-        throw new Error("TODO: object.FunctionParameter.String");
+        StringBuilder out = new StringBuilder();
+        out.append(name);
+        if (default_ != null) {
+            out.append(" = ");
+            out.append(default_.inspect());
+        }
+        return out.toString();
     }
 
     /** Go prints values through their String method. */

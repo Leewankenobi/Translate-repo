@@ -44,6 +44,8 @@ type Node struct {
 	// lines holding the body's statements (funcs/methods with a non-empty body)
 	BodyLine    int `json:"body_line,omitempty"`
 	BodyEndLine int `json:"body_end_line,omitempty"`
+	// code that runs on its own when the package is loaded (Go: func init)
+	Setup bool `json:"setup,omitempty"`
 	// packages: import paths from outside the project (standard library and
 	// third-party), imported by the package's non-test files
 	ExternalImports []string `json:"external_imports,omitempty"`
@@ -229,6 +231,7 @@ func collectNodes(p *pkgInfo) map[string][]decl {
 				}
 				n := add(kind, name, d.Name, d.Pos(), d.End())
 				n.Receiver = recv
+				n.Setup = d.Recv == nil && d.Name.Name == "init"
 				if d.Body != nil {
 					lb, rb := line(d.Body.Lbrace), line(d.Body.Rbrace)
 					if lb == rb { // one-line function: its line

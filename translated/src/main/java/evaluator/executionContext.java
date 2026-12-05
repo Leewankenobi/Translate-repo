@@ -7,12 +7,16 @@ final class executionContext {
 
     // go: evaluator.executionContext.addStackFrame
     void addStackFrame(String name, int position) {
-        throw new Error("TODO: evaluator.executionContext.addStackFrame");
+        go.token.Position epos = file.position(position);
+        if (epos.filename.isEmpty() || !epos.isValid()) {
+            throw new RuntimeException("Error finding context within file \"" + file.name().replace("\\", "\\\\").replace("\"", "\\\"") + "\"");
+        }
+        frame = new frame(name, epos);
     }
 
     // go: evaluator.executionContext.String
     public String string() {
-        throw new Error("TODO: evaluator.executionContext.String");
+        return frame.string() + "\n";
     }
 
     /** Go prints through String. */

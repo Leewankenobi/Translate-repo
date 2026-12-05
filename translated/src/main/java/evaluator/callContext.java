@@ -21,6 +21,6 @@ final class callContext implements object.CallContext {
     // go: evaluator.callContext.Eval
     @Override
     public object.RubyObject eval(ast.Node node, object.Environment env) {
-        throw new Error("TODO: evaluator.callContext.Eval");
+        return EvaluatorPackage.eval(node, env);
     }
 }

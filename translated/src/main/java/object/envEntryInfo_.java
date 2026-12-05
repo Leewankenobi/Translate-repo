@@ -7,11 +7,11 @@ final class envEntryInfo_ implements EnvEntryInfo {
 
     // go: object.envEntryInfo.Name
     public String name() {
-        throw new Error("TODO: object.envEntryInfo.Name");
+        return name;
     }
 
     // go: object.envEntryInfo.Env
     public Environment env() {
-        throw new Error("TODO: object.envEntryInfo.Env");
+        return env;
     }
 }

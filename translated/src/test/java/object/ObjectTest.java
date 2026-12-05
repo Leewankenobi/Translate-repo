@@ -238,6 +238,7 @@ class ObjectTest {
     // ---- array_test.go ----
 
     // go: object.TestArrayPush
+    @org.junit.jupiter.api.Order(1)
     @TestFactory
     Stream<DynamicTest> TestArrayPush() {
         return Stream.of(
@@ -276,6 +277,7 @@ class ObjectTest {
     }
 
     // go: object.TestArrayUnshift
+    @org.junit.jupiter.api.Order(2)
     @TestFactory
     Stream<DynamicTest> TestArrayUnshift() {
         return Stream.of(
@@ -316,6 +318,7 @@ class ObjectTest {
     // ---- basic_object_test.go ----
 
     // go: object.TestBasicObjectMethodMissing
+    @org.junit.jupiter.api.Order(3)
     @Test
     void TestBasicObjectMethodMissing() {
         callContext_ context = callContext(null, null, ObjectPackage.NIL);
@@ -329,6 +332,7 @@ class ObjectTest {
     }
 
     // go: object.TestBasicObjectInitialize
+    @org.junit.jupiter.api.Order(4)
     @Test
     void TestBasicObjectInitialize() {
         classInstance instance = new classInstance();
@@ -348,6 +352,7 @@ class ObjectTest {
     // ---- boolean_test.go ----
 
     // go: object.TestBoolean_hashKey
+    @org.junit.jupiter.api.Order(5)
     @Test
     void TestBoolean_hashKey() {
         Boolean_ hello1 = bool(true);
@@ -365,6 +370,7 @@ class ObjectTest {
     private record boolean_Case(RubyObject[] arguments, RubyObject result, Throwable err) {}
 
     // go: object.TestBooleanEq
+    @org.junit.jupiter.api.Order(6)
     @Test
     void TestBooleanEq() {
         List<boolean_Case> tests = List.of(
@@ -385,6 +391,7 @@ class ObjectTest {
     }
 
     // go: object.TestBooleanNeq
+    @org.junit.jupiter.api.Order(7)
     @Test
     void TestBooleanNeq() {
         List<boolean_Case> tests = List.of(
@@ -407,6 +414,7 @@ class ObjectTest {
     // ---- class_test.go ----
 
     // go: object.TestNewClass
+    @org.junit.jupiter.api.Order(8)
     @TestFactory
     Stream<DynamicTest> TestNewClass() {
         return Stream.of(
@@ -446,6 +454,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassInspect
+    @org.junit.jupiter.api.Order(9)
     @Test
     void TestClassInspect() {
         class_ context = class_Named("Foo");
@@ -458,6 +467,7 @@ class ObjectTest {
     }
 
     // go: object.TestClass_hashKey
+    @org.junit.jupiter.api.Order(10)
     @Test
     void TestClass_hashKey() {
         class_ hello1 = class_Named("Hello World");
@@ -473,6 +483,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassInstanceInspect
+    @org.junit.jupiter.api.Order(11)
     @Test
     void TestClassInstanceInspect() {
         classInstance context = new classInstance();
@@ -486,6 +497,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassClass
+    @org.junit.jupiter.api.Order(12)
     @Test
     void TestClassClass() {
         class_ clazz = new class_();
@@ -501,6 +513,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassSuperClass
+    @org.junit.jupiter.api.Order(13)
     @Test
     void TestClassSuperClass() {
         class_ context = new class_();
@@ -514,6 +527,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassMethods
+    @org.junit.jupiter.api.Order(14)
     @Test
     void TestClassMethods() {
         Map<String, RubyMethod> contextMethods = new HashMap<>();
@@ -530,6 +544,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassType
+    @org.junit.jupiter.api.Order(15)
     @Test
     void TestClassType() {
         class_ context = new class_();
@@ -542,6 +557,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassSuperclass
+    @org.junit.jupiter.api.Order(16)
     @TestFactory
     Stream<DynamicTest> TestClassSuperclass() {
         return Stream.of(
@@ -576,6 +592,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassNew
+    @org.junit.jupiter.api.Order(17)
     @Test
     void TestClassNew() {
         CallContext[] initializeContext = new CallContext[1];
@@ -616,6 +633,7 @@ class ObjectTest {
     }
 
     // go: object.TestClassInitialize
+    @org.junit.jupiter.api.Order(18)
     @Test
     void TestClassInitialize() {
         Environment env = ObjectPackage.newEnvironment();
@@ -640,6 +658,7 @@ class ObjectTest {
     }
 
     // go: object.TestExceptionInitialize
+    @org.junit.jupiter.api.Order(29)
     @TestFactory
     Stream<DynamicNode> TestExceptionInitialize() {
         Supplier<callContext_> context = new misc_Memo<>(() -> {
@@ -673,6 +692,7 @@ class ObjectTest {
     }
 
     // go: object.TestExceptionClassException
+    @org.junit.jupiter.api.Order(30)
     @TestFactory
     Stream<DynamicTest> TestExceptionClassException() {
         Supplier<callContext_> context = new misc_Memo<>(
@@ -695,6 +715,7 @@ class ObjectTest {
     }
 
     // go: object.TestExceptionException
+    @org.junit.jupiter.api.Order(31)
     @TestFactory
     Stream<DynamicTest> TestExceptionException() {
         Exception_ contextObject = exception_New("x");
@@ -728,6 +749,7 @@ class ObjectTest {
     }
 
     // go: object.TestExceptionToS
+    @org.junit.jupiter.api.Order(32)
     @Test
     void TestExceptionToS() {
         Exception_ contextObject = exception_New("x");
@@ -750,6 +772,7 @@ class ObjectTest {
     }
 
     // go: object.TestFileExpandPath
+    @org.junit.jupiter.api.Order(33)
     @TestFactory
     Stream<DynamicTest> TestFileExpandPath() {
         return Stream.of(
@@ -785,6 +808,7 @@ class ObjectTest {
     }
 
     // go: object.TestFileDirname
+    @org.junit.jupiter.api.Order(34)
     @Test
     void TestFileDirname() {
         callContext_ context = callContext(ObjectPackage.newEnvironment(), null, file_Receiver());
@@ -802,6 +826,7 @@ class ObjectTest {
     // ---- hash_test.go ----
 
     // go: object.TestHashSet
+    @org.junit.jupiter.api.Order(35)
     @TestFactory
     Stream<DynamicTest> TestHashSet() {
         return Stream.of(
@@ -844,6 +869,7 @@ class ObjectTest {
     }
 
     // go: object.TestHashGet
+    @org.junit.jupiter.api.Order(36)
     @TestFactory
     Stream<DynamicTest> TestHashGet() {
         return Stream.of(
@@ -883,6 +909,7 @@ class ObjectTest {
     }
 
     // go: object.TestHashMap
+    @org.junit.jupiter.api.Order(37)
     @TestFactory
     Stream<DynamicTest> TestHashMap() {
         return Stream.of(
@@ -925,6 +952,7 @@ class ObjectTest {
     }
 
     // go: object.Test_hash
+    @org.junit.jupiter.api.Order(38)
     @TestFactory
     Stream<DynamicTest> Test_hash() {
         return Stream.of(
@@ -957,6 +985,7 @@ class ObjectTest {
     private record methodSet_Case(int arity, RubyObject[] arguments, RubyObject result, Throwable err) {}
 
     // go: object.TestWithArity
+    @org.junit.jupiter.api.Order(62)
     @Test
     void TestWithArity() {
         RubyMethod wrappedMethod = ObjectPackage.publicMethod((context, args) -> ObjectPackage.newInteger(1));
@@ -989,6 +1018,7 @@ class ObjectTest {
     // ---- nil_test.go ----
 
     // go: object.TestNilIsNil
+    @org.junit.jupiter.api.Order(70)
     @Test
     void TestNilIsNil() {
         callContext_ context = callContext(null, null, ObjectPackage.NIL);
@@ -1005,6 +1035,7 @@ class ObjectTest {
     // ---- string_test.go ----
 
     // go: object.TestString_hashKey
+    @org.junit.jupiter.api.Order(76)
     @Test
     void TestString_hashKey() {
         String_ hello1 = str("Hello World");
@@ -1020,6 +1051,7 @@ class ObjectTest {
     }
 
     // go: object.Test_stringify
+    @org.junit.jupiter.api.Order(77)
     @TestFactory
     Stream<DynamicTest> Test_stringify() {
         return Stream.of(
@@ -1068,6 +1100,7 @@ class ObjectTest {
     private record string_Case(RubyObject[] arguments, RubyObject result, Throwable err) {}
 
     // go: object.TestStringAdd
+    @org.junit.jupiter.api.Order(78)
     @Test
     void TestStringAdd() {
         List<string_Case> tests = List.of(
@@ -1091,6 +1124,7 @@ class ObjectTest {
     // ---- symbol_test.go ----
 
     // go: object.TestSymbol_hashKey
+    @org.junit.jupiter.api.Order(79)
     @Test
     void TestSymbol_hashKey() {
         Symbol hello1 = sym("Hello World");
@@ -1106,6 +1140,7 @@ class ObjectTest {
     }
 
     // go: object.TestSymbolToS
+    @org.junit.jupiter.api.Order(80)
     @Test
     void TestSymbolToS() {
         callContext_ context = callContext(null, null, sym("foo"));
@@ -1140,6 +1175,7 @@ class ObjectTest {
     }
 
     // go: object.TestInteger_hashKey
+    @org.junit.jupiter.api.Order(39)
     @Test
     void TestInteger_hashKey() {
         Integer_ hello1 = integer(1);
@@ -1161,6 +1197,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerDiv
+    @org.junit.jupiter.api.Order(40)
     @Test
     void TestIntegerDiv() {
         List<int_Case> tests = List.of(
@@ -1171,6 +1208,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerMul
+    @org.junit.jupiter.api.Order(41)
     @Test
     void TestIntegerMul() {
         List<int_Case> tests = List.of(
@@ -1180,6 +1218,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerAdd
+    @org.junit.jupiter.api.Order(42)
     @Test
     void TestIntegerAdd() {
         List<int_Case> tests = List.of(
@@ -1189,6 +1228,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerSub
+    @org.junit.jupiter.api.Order(43)
     @Test
     void TestIntegerSub() {
         List<int_Case> tests = List.of(
@@ -1198,6 +1238,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerModulo
+    @org.junit.jupiter.api.Order(44)
     @Test
     void TestIntegerModulo() {
         List<int_Case> tests = List.of(
@@ -1207,6 +1248,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerLt
+    @org.junit.jupiter.api.Order(45)
     @Test
     void TestIntegerLt() {
         List<int_Case> tests = List.of(
@@ -1218,6 +1260,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerGt
+    @org.junit.jupiter.api.Order(46)
     @Test
     void TestIntegerGt() {
         List<int_Case> tests = List.of(
@@ -1229,6 +1272,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerEq
+    @org.junit.jupiter.api.Order(47)
     @Test
     void TestIntegerEq() {
         List<int_Case> tests = List.of(
@@ -1240,6 +1284,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerNeq
+    @org.junit.jupiter.api.Order(48)
     @Test
     void TestIntegerNeq() {
         List<int_Case> tests = List.of(
@@ -1251,6 +1296,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerGte
+    @org.junit.jupiter.api.Order(49)
     @Test
     void TestIntegerGte() {
         List<int_Case> tests = List.of(
@@ -1263,6 +1309,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerLte
+    @org.junit.jupiter.api.Order(50)
     @Test
     void TestIntegerLte() {
         List<int_Case> tests = List.of(
@@ -1275,6 +1322,7 @@ class ObjectTest {
     }
 
     // go: object.TestIntegerSpaceship
+    @org.junit.jupiter.api.Order(51)
     @Test
     void TestIntegerSpaceship() {
         List<int_Case> tests = List.of(
@@ -1310,6 +1358,7 @@ class ObjectTest {
     }
 
     // go: object.TestEnvStat
+    @org.junit.jupiter.api.Order(19)
     @TestFactory
     Stream<DynamicTest> TestEnvStat() {
         return Stream.of(
@@ -1393,6 +1442,7 @@ class ObjectTest {
     }
 
     // go: object.TestEnvironmentSet
+    @org.junit.jupiter.api.Order(20)
     @Test
     void TestEnvironmentSet() {
         environment_ env = env_new(env_map(), null);
@@ -1406,6 +1456,7 @@ class ObjectTest {
     }
 
     // go: object.TestEnvironmentSetGlobal
+    @org.junit.jupiter.api.Order(21)
     @TestFactory
     Stream<DynamicTest> TestEnvironmentSetGlobal() {
         return Stream.of(
@@ -1451,6 +1502,7 @@ class ObjectTest {
     }
 
     // go: object.TestEnvironmentGet
+    @org.junit.jupiter.api.Order(22)
     @TestFactory
     Stream<DynamicTest> TestEnvironmentGet() {
         return Stream.of(
@@ -1494,6 +1546,7 @@ class ObjectTest {
     }
 
     // go: object.TestWithScopedLocalVariables
+    @org.junit.jupiter.api.Order(23)
     @Test
     void TestWithScopedLocalVariables() {
         environment_ env = env_new(env_map("foo", ObjectPackage.TRUE, "Bar", ObjectPackage.TRUE), null);
@@ -1510,6 +1563,7 @@ class ObjectTest {
     }
 
     // go: object.Test_localVariableGuardSet
+    @org.junit.jupiter.api.Order(24)
     @TestFactory
     Stream<DynamicTest> Test_localVariableGuardSet() {
         localVariableGuard env = env_guard(env_new(env_map(), null), env_new(env_map(), null));
@@ -1541,6 +1595,7 @@ class ObjectTest {
     }
 
     // go: object.Test_localVariableGuardGet
+    @org.junit.jupiter.api.Order(25)
     @TestFactory
     Stream<DynamicTest> Test_localVariableGuardGet() {
         environment_ embeddedEnv = env_new(env_map(
@@ -1585,6 +1640,7 @@ class ObjectTest {
     }
 
     // go: object.Test_localVariableGuardGetAll
+    @org.junit.jupiter.api.Order(26)
     @Test
     void Test_localVariableGuardGetAll() {
         environment_ embeddedEnv = env_new(env_map(
@@ -1610,6 +1666,7 @@ class ObjectTest {
     }
 
     // go: object.Test_localVariableGuardUnset
+    @org.junit.jupiter.api.Order(27)
     @TestFactory
     Stream<DynamicTest> Test_localVariableGuardUnset() {
         environment_ embeddedEnv = env_new(env_map(
@@ -1652,6 +1709,7 @@ class ObjectTest {
     }
 
     // go: object.Test_localVariableGuardClone
+    @org.junit.jupiter.api.Order(28)
     @Test
     void Test_localVariableGuardClone() {
         environment_ embeddedEnv = env_new(env_map(
@@ -1704,6 +1762,7 @@ class ObjectTest {
     }
 
     // go: object.TestGetMethods
+    @org.junit.jupiter.api.Order(52)
     @TestFactory
     Stream<DynamicTest> TestGetMethods() {
         Supplier<Map<String, RubyMethod>> superClassMethods = intro_memo(() -> {
@@ -1787,6 +1846,7 @@ class ObjectTest {
     }
 
     // go: object.TestExtractBlockFromArgs
+    @org.junit.jupiter.api.Order(71)
     @TestFactory
     Stream<DynamicTest> TestExtractBlockFromArgs() {
         return Stream.of(
@@ -1872,6 +1932,7 @@ class ObjectTest {
     }
 
     // go: object.TestProcCall
+    @org.junit.jupiter.api.Order(72)
     @TestFactory
     Stream<DynamicTest> TestProcCall() {
         return Stream.of(
@@ -2063,6 +2124,7 @@ class ObjectTest {
     // ---- tests ----
 
     // go: object.TestKernelMethods
+    @org.junit.jupiter.api.Order(53)
     @TestFactory
     Stream<DynamicTest> TestKernelMethods() {
         return Stream.of(
@@ -2117,6 +2179,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelIsNil
+    @org.junit.jupiter.api.Order(54)
     @Test
     void TestKernelIsNil() {
         callContext_ context = callContext(null, null, ObjectPackage.TRUE);
@@ -2131,6 +2194,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelClass
+    @org.junit.jupiter.api.Order(55)
     @TestFactory
     Stream<DynamicTest> TestKernelClass() {
         return Stream.of(
@@ -2178,6 +2242,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelRequire
+    @org.junit.jupiter.api.Order(56)
     @TestFactory
     Stream<DynamicTest> TestKernelRequire() {
         return Stream.of(
@@ -2362,6 +2427,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelExtend
+    @org.junit.jupiter.api.Order(57)
     @Test
     void TestKernelExtend() {
         Object_ objectToExtend = new Object_();
@@ -2407,6 +2473,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelBlockGiven
+    @org.junit.jupiter.api.Order(58)
     @TestFactory
     Stream<DynamicTest> TestKernelBlockGiven() {
         return Stream.of(
@@ -2460,6 +2527,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelTap
+    @org.junit.jupiter.api.Order(59)
     @TestFactory
     Stream<DynamicTest> TestKernelTap() {
         return Stream.of(
@@ -2522,6 +2590,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelToS
+    @org.junit.jupiter.api.Order(60)
     @TestFactory
     Stream<DynamicTest> TestKernelToS() {
         return Stream.of(
@@ -2553,6 +2622,7 @@ class ObjectTest {
     }
 
     // go: object.TestKernelRaise
+    @org.junit.jupiter.api.Order(61)
     @TestFactory
     Stream<DynamicNode> TestKernelRaise() {
         // Go builds the shared context once up front; here lazily on first use inside a test (stubs may fail).
@@ -2639,6 +2709,7 @@ class ObjectTest {
     }
 
     // go: object.TestFunctionCall
+    @org.junit.jupiter.api.Order(73)
     @TestFactory
     Stream<DynamicNode> TestFunctionCall() {
         return Stream.<DynamicNode>of(
@@ -3000,6 +3071,7 @@ class ObjectTest {
     // ---- module_test.go ----
 
     // go: object.TestModule_hashKey
+    @org.junit.jupiter.api.Order(63)
     @Test
     void TestModule_hashKey() {
         Module_ hello1 = new Module_();
@@ -3017,6 +3089,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleToS
+    @org.junit.jupiter.api.Order(64)
     @TestFactory
     Stream<DynamicTest> TestModuleToS() {
         return Stream.of(
@@ -3057,6 +3130,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleAncestors
+    @org.junit.jupiter.api.Order(65)
     @TestFactory
     Stream<DynamicNode> TestModuleAncestors() {
         record Case(Supplier<RubyClassObject> clazz, List<String> expectedAncestors) {}
@@ -3103,6 +3177,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleIncludedModules
+    @org.junit.jupiter.api.Order(66)
     @Test
     void TestModuleIncludedModules() {
         callContext_ context = callContext(
@@ -3121,6 +3196,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleInstanceMethods
+    @org.junit.jupiter.api.Order(67)
     @TestFactory
     Stream<DynamicTest> TestModuleInstanceMethods() {
         return Stream.of(
@@ -3186,6 +3262,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleAppendFeatures
+    @org.junit.jupiter.api.Order(68)
     @TestFactory
     Stream<DynamicTest> TestModuleAppendFeatures() {
         return Stream.of(
@@ -3296,6 +3373,7 @@ class ObjectTest {
     }
 
     // go: object.TestModuleInclude
+    @org.junit.jupiter.api.Order(69)
     @TestFactory
     Stream<DynamicTest> TestModuleInclude() {
         return Stream.of(
@@ -3359,6 +3437,7 @@ class ObjectTest {
     // ---- send_test.go ----
 
     // go: object.TestSend
+    @org.junit.jupiter.api.Order(74)
     @TestFactory
     Stream<DynamicTest> TestSend() {
         record Case(String method, RubyObject expectedResult, Throwable expectedError) {}
@@ -3424,6 +3503,7 @@ class ObjectTest {
     }
 
     // go: object.TestAddMethod
+    @org.junit.jupiter.api.Order(75)
     @TestFactory
     Stream<DynamicTest> TestAddMethod() {
         return Stream.of(

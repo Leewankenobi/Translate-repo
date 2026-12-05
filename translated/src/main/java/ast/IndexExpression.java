@@ -11,27 +11,37 @@ public final class IndexExpression implements Expression {
 
     // go: ast.IndexExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.IndexExpression.expressionNode");
     }
 
     // go: ast.IndexExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.IndexExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.IndexExpression.End
     public int end() {
-        throw new Error("TODO: ast.IndexExpression.End");
+        return index.end();
     }
 
     // go: ast.IndexExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.IndexExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.IndexExpression.String
     public String string() {
-        throw new Error("TODO: ast.IndexExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append("(");
+        out.append(left.string());
+        out.append("[");
+        out.append(index.string());
+        if (length != null) {
+            out.append(", ");
+            // Same as the Go source: it writes Index again here, not Length.
+            out.append(index.string());
+        }
+        out.append("])");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

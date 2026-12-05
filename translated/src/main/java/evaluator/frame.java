@@ -6,7 +6,7 @@ record frame(String context, go.token.Position position) {
 
     // go: evaluator.frame.String
     public String string() {
-        throw new Error("TODO: evaluator.frame.String");
+        return position.string() + ":in `" + context + "'";
     }
 
     /** Go prints through String. */

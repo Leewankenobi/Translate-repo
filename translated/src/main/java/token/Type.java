@@ -7,26 +7,33 @@ public final class Type {
 
     // go: token.Type.String
     public static String string(int tok) {
-        throw new Error("TODO: token.Type.String");
+        String s = "";
+        if (0 <= tok && tok < TokenPackage.tokens.length) {
+            s = TokenPackage.tokens[tok];
+        }
+        if (s.isEmpty()) {
+            s = "token(" + Integer.toString(tok) + ")";
+        }
+        return s;
     }
 
     // go: token.Type.IsLiteral
     public static boolean isLiteral(int tok) {
-        throw new Error("TODO: token.Type.IsLiteral");
+        return TokenPackage.LITERAL_BEG < tok && tok < TokenPackage.LITERAL_END;
     }
 
     // go: token.Type.IsOperator
     public static boolean isOperator(int tok) {
-        throw new Error("TODO: token.Type.IsOperator");
+        return TokenPackage.OPERATOR_BEG < tok && tok < TokenPackage.OPERATOR_END;
     }
 
     // go: token.Type.IsAssignOperator
     public static boolean isAssignOperator(int tok) {
-        throw new Error("TODO: token.Type.IsAssignOperator");
+        return TokenPackage.OPERATOR_ASSIGN_BEG < tok && tok < TokenPackage.OPERATOR_ASSIGN_END;
     }
 
     // go: token.Type.IsKeyword
     public static boolean isKeyword(int tok) {
-        throw new Error("TODO: token.Type.IsKeyword");
+        return TokenPackage.KEYWORD_BEG < tok && tok < TokenPackage.KEYWORD_END;
     }
 }

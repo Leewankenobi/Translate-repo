@@ -12,6 +12,7 @@ class LexerTest {
     private record Case(int expectedType, String expectedLiteral) {}
 
     // go: lexer.TestLexerNextToken
+    @org.junit.jupiter.api.Order(1)
     @Test
     void TestLexerNextToken() {
         String input = String.join(

@@ -9,32 +9,30 @@ public final class StringLiteral implements Expression, literal {
 
     // go: ast.StringLiteral.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.StringLiteral.expressionNode");
     }
 
     // go: ast.StringLiteral.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.StringLiteral.literalNode");
     }
 
     // go: ast.StringLiteral.Pos
     public int pos() {
-        throw new Error("TODO: ast.StringLiteral.Pos");
+        return token.pos();
     }
 
     // go: ast.StringLiteral.End
     public int end() {
-        throw new Error("TODO: ast.StringLiteral.End");
+        return token.pos() + value.length();
     }
 
     // go: ast.StringLiteral.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.StringLiteral.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.StringLiteral.String
     public String string() {
-        throw new Error("TODO: ast.StringLiteral.String");
+        return value;
     }
 
     /** Go prints nodes through their String method. */

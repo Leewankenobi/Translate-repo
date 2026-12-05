@@ -12,12 +12,12 @@ final class extendedObject implements extendableRubyObject, Environment {
 
     // go: object.extendedObject.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.extendedObject.Class");
+        return class_;
     }
 
     // go: object.extendedObject.addMethod
     public void addMethod(String name, RubyMethod method) {
-        throw new Error("TODO: object.extendedObject.addMethod");
+        class_.addMethod(name, method);
     }
 
     // Promoted methods of the embedded RubyObject (no Go declaration of their own).

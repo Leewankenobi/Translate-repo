@@ -10,22 +10,37 @@ public final class Program implements Node {
 
     // go: ast.Program.Pos
     public int pos() {
-        throw new Error("TODO: ast.Program.Pos");
+        return pos;
     }
 
     // go: ast.Program.End
     public int end() {
-        throw new Error("TODO: ast.Program.End");
+        if (statements == null || statements.isEmpty()) {
+            return pos;
+        }
+        return statements.get(statements.size() - 1).end();
     }
 
     // go: ast.Program.String
     public String string() {
-        throw new Error("TODO: ast.Program.String");
+        String[] stmts = new String[statements == null ? 0 : statements.size()];
+        for (int i = 0; i < stmts.length; i++) {
+            Statement s = statements.get(i);
+            if (s != null) {
+                stmts[i] = s.string();
+            } else {
+                stmts[i] = "";
+            }
+        }
+        return String.join("\n", stmts);
     }
 
     // go: ast.Program.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Program.TokenLiteral");
+        if (statements != null && !statements.isEmpty()) {
+            return statements.get(0).tokenLiteral();
+        }
+        return "";
     }
 
     /** Go prints nodes through their String method. */

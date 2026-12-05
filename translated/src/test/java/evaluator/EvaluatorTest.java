@@ -189,6 +189,7 @@ class EvaluatorTest {
     // ======== tests ========
 
     // go: evaluator.TestEvalComment
+    @org.junit.jupiter.api.Order(1)
     @Test
     void TestEvalComment() {
         String input = "5 # five";
@@ -201,6 +202,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestEvalIntegerExpression
+    @org.junit.jupiter.api.Order(2)
     @Test
     void TestEvalIntegerExpression() {
         record Case(String input, long expected) {}
@@ -231,6 +233,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestEvalBooleanExpression
+    @org.junit.jupiter.api.Order(3)
     @Test
     void TestEvalBooleanExpression() {
         record Case(String input, boolean expected) {}
@@ -268,6 +271,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestBangOperator
+    @org.junit.jupiter.api.Order(4)
     @Test
     void TestBangOperator() {
         record Case(String input, boolean expected) {}
@@ -288,6 +292,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestConditionalExpression
+    @org.junit.jupiter.api.Order(5)
     @Test
     void TestConditionalExpression() {
         record Case(String input, Object expected) {}
@@ -320,6 +325,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestReturnStatements
+    @org.junit.jupiter.api.Order(6)
     @Test
     void TestReturnStatements() {
         record Case(String input, long expected) {}
@@ -346,6 +352,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestErrorHandling
+    @org.junit.jupiter.api.Order(7)
     @Test
     void TestErrorHandling() {
         record Case(String input, String expectedMessage) {}
@@ -397,6 +404,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestExceptionHandlingBlock
+    @org.junit.jupiter.api.Order(8)
     @TestFactory
     Stream<DynamicTest> TestExceptionHandlingBlock() {
         record Case(String input, Supplier<Throwable> err, Supplier<RubyObject> output) {}
@@ -453,6 +461,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestScopedIdentifierExpression
+    @org.junit.jupiter.api.Order(9)
     @Test
     void TestScopedIdentifierExpression() {
         Optional<RubyObject> objectClassObject = ObjectPackage.newMainEnvironment().get("Object");
@@ -508,6 +517,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestInstanceVariable
+    @org.junit.jupiter.api.Order(10)
     @Test
     void TestInstanceVariable() {
         record Case(String input, RubyObject output) {}
@@ -527,6 +537,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestAssignment
+    @org.junit.jupiter.api.Order(11)
     @TestFactory
     Stream<DynamicTest> TestAssignment() {
         return Stream.of(
@@ -639,6 +650,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestMultiAssignment
+    @org.junit.jupiter.api.Order(12)
     @TestFactory
     Stream<DynamicTest> TestMultiAssignment() {
         record Case(String name, String input, Supplier<Array> output) {}
@@ -676,6 +688,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestGlobalAssignmentExpression
+    @org.junit.jupiter.api.Order(13)
     @TestFactory
     Stream<DynamicNode> TestGlobalAssignmentExpression() {
         record Case(String input, long expected) {}
@@ -714,6 +727,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestModuleObject
+    @org.junit.jupiter.api.Order(14)
     @TestFactory
     Stream<DynamicTest> TestModuleObject() {
         return Stream.of(
@@ -791,6 +805,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestClassObject
+    @org.junit.jupiter.api.Order(15)
     @Test
     void TestClassObject() {
         record Case(
@@ -849,6 +864,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestFunctionObject
+    @org.junit.jupiter.api.Order(16)
     @TestFactory
     Stream<DynamicTest> TestFunctionObject() {
         record funcParam(String name, RubyObject defaultValue) {}
@@ -958,6 +974,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestFunctionApplication
+    @org.junit.jupiter.api.Order(17)
     @Test
     void TestFunctionApplication() {
         record Case(String input, long expected) {}
@@ -981,6 +998,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestGlobalLiteral
+    @org.junit.jupiter.api.Order(18)
     @Test
     void TestGlobalLiteral() {
         String input = "$foo = 'bar'; $foo";
@@ -993,6 +1011,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestStringLiteral
+    @org.junit.jupiter.api.Order(19)
     @Test
     void TestStringLiteral() {
         String input = "\"Hello World!\"";
@@ -1005,6 +1024,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestStringConcatenation
+    @org.junit.jupiter.api.Order(20)
     @Test
     void TestStringConcatenation() {
         String input = "\"Hello\" + \" \" + \"World!\"";
@@ -1017,6 +1037,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestSymbolLiteral
+    @org.junit.jupiter.api.Order(21)
     @Test
     void TestSymbolLiteral() {
         String input = ":foobar;";
@@ -1029,6 +1050,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestMethodCalls
+    @org.junit.jupiter.api.Order(22)
     @Test
     void TestMethodCalls() {
         String input = "x = 2; x.foo :bar";
@@ -1041,6 +1063,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestArrayLiterals
+    @org.junit.jupiter.api.Order(23)
     @Test
     void TestArrayLiterals() {
         String input = "[1, 2 * 2, 3 + 3]";
@@ -1055,6 +1078,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestArrayIndexExpressions
+    @org.junit.jupiter.api.Order(24)
     @Test
     void TestArrayIndexExpressions() {
         record Case(String input, Object expected) {}
@@ -1086,6 +1110,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestNilExpression
+    @org.junit.jupiter.api.Order(25)
     @Test
     void TestNilExpression() {
         String input = "nil";
@@ -1095,6 +1120,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestSelfExpression
+    @org.junit.jupiter.api.Order(26)
     @Test
     void TestSelfExpression() {
         String input = "self";
@@ -1111,6 +1137,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestHashLiteral
+    @org.junit.jupiter.api.Order(27)
     @Test
     void TestHashLiteral() {
         String input = "{\"foo\" => 42, :bar => 2, true => false, nil => true, 2 => 2}";
@@ -1140,6 +1167,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestHashIndexExpressions
+    @org.junit.jupiter.api.Order(28)
     @Test
     void TestHashIndexExpressions() {
         record Case(String input, Object expected) {}
@@ -1171,6 +1199,7 @@ class EvaluatorTest {
     }
 
     // go: evaluator.TestKeyword__File__
+    @org.junit.jupiter.api.Order(29)
     @Test
     void TestKeyword__File__() {
         String input = "__FILE__";

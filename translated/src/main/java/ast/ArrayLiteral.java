@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.ArrayLiteral
@@ -11,32 +12,36 @@ public final class ArrayLiteral implements Expression, literal {
 
     // go: ast.ArrayLiteral.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ArrayLiteral.expressionNode");
     }
 
     // go: ast.ArrayLiteral.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.ArrayLiteral.literalNode");
     }
 
     // go: ast.ArrayLiteral.Pos
     public int pos() {
-        throw new Error("TODO: ast.ArrayLiteral.Pos");
+        return token.pos();
     }
 
     // go: ast.ArrayLiteral.End
     public int end() {
-        throw new Error("TODO: ast.ArrayLiteral.End");
+        return rbracket.pos();
     }
 
     // go: ast.ArrayLiteral.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ArrayLiteral.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.ArrayLiteral.String
     public String string() {
-        throw new Error("TODO: ast.ArrayLiteral.String");
+        List<String> parts = new ArrayList<>();
+        if (elements != null) {
+            for (Expression el : elements) {
+                parts.add(el.string());
+            }
+        }
+        return "[" + String.join(", ", parts) + "]";
     }
 
     /** Go prints nodes through their String method. */

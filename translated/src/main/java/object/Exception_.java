@@ -6,27 +6,27 @@ public final class Exception_ extends RuntimeException implements RubyObject, ex
 
     // go: object.Exception.Type
     public String type() {
-        throw new Error("TODO: object.Exception.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.Exception.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Exception.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.Exception.Error
     public String error() {
-        throw new Error("TODO: object.Exception.Error");
+        return message;
     }
 
     // go: object.Exception.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.Exception.setErrorMessage");
+        message = msg;
     }
 
     // go: object.Exception.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Exception.Class");
+        return ObjectPackage.exceptionClass;
     }
 
     /** Go prints errors through their Error method. */

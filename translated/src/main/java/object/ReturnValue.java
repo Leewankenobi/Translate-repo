@@ -7,16 +7,16 @@ public final class ReturnValue implements RubyObject {
 
     // go: object.ReturnValue.Type
     public String type() {
-        throw new Error("TODO: object.ReturnValue.Type");
+        return ObjectPackage.RETURN_VALUE_OBJ;
     }
 
     // go: object.ReturnValue.Inspect
     public String inspect() {
-        throw new Error("TODO: object.ReturnValue.Inspect");
+        return value.inspect();
     }
 
     // go: object.ReturnValue.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.ReturnValue.Class");
+        return value.class_();
     }
 }

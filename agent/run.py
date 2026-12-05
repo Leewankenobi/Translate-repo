@@ -14,6 +14,13 @@ Run from the repository root:
     python3 agent/run.py tests --package ast --seed 7   one package, fixed sample
     python3 agent/run.py tests --isolation-check        can the back-translator
                                              reach the original tests? (must not)
+    python3 agent/run.py tests --order-only             give the ported tests the original's
+                                             run order (no AI; also done after each package)
+    python3 agent/run.py translate           fill in the stubs package by package until
+                                             the ported tests pass; halts at a package
+                                             whose tests still fail (rerun continues)
+    python3 agent/run.py translate --package token  one package only
+    python3 agent/run.py translate --keep-going     continue past a failing package
 
 Code layout (agent/pipeline/):
     config.py        project settings (paths, model, attempts)
@@ -43,6 +50,7 @@ from pipeline.phases.analyse import cmd_analyse  # noqa: E402
 from pipeline.phases.plan import cmd_plan  # noqa: E402
 from pipeline.phases.skeleton import cmd_skeleton  # noqa: E402
 from pipeline.phases.tests import cmd_tests  # noqa: E402
+from pipeline.phases.translate import cmd_translate  # noqa: E402
 from pipeline.util import UsageLimit  # noqa: E402
 
 
@@ -61,10 +69,18 @@ def main() -> int:
     t.add_argument("--seed", type=int, help="sample seed (default: a new random one)")
     t.add_argument("--isolation-check", action="store_true",
                    help="only check that the back-translator cannot reach the original tests")
+    t.add_argument("--order-only", action="store_true",
+                   help="only give the ported tests the original's run order (no AI)")
+    tr = sub.add_parser("translate", help="fill in the stubs until the ported tests pass")
+    tr.add_argument("--package", help="only this package (e.g. token)")
+    tr.add_argument("--fresh", action="store_true",
+                    help="forget which packages are done (translated code is kept)")
+    tr.add_argument("--keep-going", action="store_true",
+                    help="continue past a package whose tests still fail, instead of halting")
     args = ap.parse_args()
     try:
         {"analyse": cmd_analyse, "plan": cmd_plan, "skeleton": cmd_skeleton,
-         "tests": cmd_tests}[args.cmd](args)
+         "tests": cmd_tests, "translate": cmd_translate}[args.cmd](args)
     except UsageLimit as e:
         print(f"\nUsage limit reached; accepted work is saved. Rerun later to continue.\n{e}")
         return 3

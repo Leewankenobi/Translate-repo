@@ -9,27 +9,29 @@ public final class ExpressionStatement implements Statement {
 
     // go: ast.ExpressionStatement.String
     public String string() {
-        throw new Error("TODO: ast.ExpressionStatement.String");
+        if (expression != null) {
+            return expression.string();
+        }
+        return "";
     }
 
     // go: ast.ExpressionStatement.statementNode
     public void statementNode() {
-        throw new Error("TODO: ast.ExpressionStatement.statementNode");
     }
 
     // go: ast.ExpressionStatement.Pos
     public int pos() {
-        throw new Error("TODO: ast.ExpressionStatement.Pos");
+        return expression.pos();
     }
 
     // go: ast.ExpressionStatement.End
     public int end() {
-        throw new Error("TODO: ast.ExpressionStatement.End");
+        return expression.end();
     }
 
     // go: ast.ExpressionStatement.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ExpressionStatement.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

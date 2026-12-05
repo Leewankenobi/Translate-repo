@@ -7,27 +7,35 @@ public final class FunctionParameter implements Expression {
 
     // go: ast.FunctionParameter.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.FunctionParameter.expressionNode");
     }
 
     // go: ast.FunctionParameter.Pos
     public int pos() {
-        throw new Error("TODO: ast.FunctionParameter.Pos");
+        return name.pos();
     }
 
     // go: ast.FunctionParameter.End
     public int end() {
-        throw new Error("TODO: ast.FunctionParameter.End");
+        if (default_ != null) {
+            return default_.end();
+        }
+        return name.end();
     }
 
     // go: ast.FunctionParameter.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.FunctionParameter.TokenLiteral");
+        return name.tokenLiteral();
     }
 
     // go: ast.FunctionParameter.String
     public String string() {
-        throw new Error("TODO: ast.FunctionParameter.String");
+        StringBuilder out = new StringBuilder();
+        out.append(name.string());
+        if (default_ != null) {
+            out.append(" = ");
+            out.append(AstPackage.encloseInParensIfNeeded(default_));
+        }
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

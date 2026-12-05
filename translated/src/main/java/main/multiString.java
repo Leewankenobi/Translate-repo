@@ -6,7 +6,11 @@ import java.util.ArrayList;
 final class multiString extends ArrayList<String> {
     // go: ..multiString.String
     public String string() {
-        throw new Error("TODO: ..multiString.String");
+        String out = "";
+        for (String s : this) {
+            out += s;
+        }
+        return out;
     }
 
     @Override
@@ -16,6 +20,6 @@ final class multiString extends ArrayList<String> {
 
     // go: ..multiString.Set
     public void set(String s) {
-        throw new Error("TODO: ..multiString.Set");
+        this.add(s);
     }
 }

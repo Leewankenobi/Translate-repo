@@ -6,16 +6,16 @@ final class classInstance implements RubyObject {
 
     // go: object.classInstance.Inspect
     public String inspect() {
-        throw new Error("TODO: object.classInstance.Inspect");
+        return "#<" + class_.inspect() + ":0x" + Long.toHexString(System.identityHashCode(this)) + ">";
     }
 
     // go: object.classInstance.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.classInstance.Class");
+        return class_;
     }
 
     // go: object.classInstance.Type
     public String type() {
-        throw new Error("TODO: object.classInstance.Type");
+        return ObjectPackage.CLASS_INSTANCE_OBJ;
     }
 }

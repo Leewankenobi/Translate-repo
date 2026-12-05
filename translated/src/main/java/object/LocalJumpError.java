@@ -6,27 +6,27 @@ public final class LocalJumpError extends RuntimeException implements RubyObject
 
     // go: object.LocalJumpError.Type
     public String type() {
-        throw new Error("TODO: object.LocalJumpError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.LocalJumpError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.LocalJumpError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.LocalJumpError.Error
     public String error() {
-        throw new Error("TODO: object.LocalJumpError.Error");
+        return message;
     }
 
     // go: object.LocalJumpError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.LocalJumpError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.LocalJumpError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.LocalJumpError.Class");
+        return ObjectPackage.notImplementedErrorClass;
     }
 
     /** Go prints errors through their Error method. */

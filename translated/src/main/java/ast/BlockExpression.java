@@ -1,6 +1,8 @@
 package ast;
 
 import token.Token;
+import token.TokenPackage;
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.BlockExpression
@@ -12,27 +14,45 @@ public final class BlockExpression implements Expression {
 
     // go: ast.BlockExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.BlockExpression.expressionNode");
     }
 
     // go: ast.BlockExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.BlockExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.BlockExpression.End
     public int end() {
-        throw new Error("TODO: ast.BlockExpression.End");
+        return endToken.pos();
     }
 
     // go: ast.BlockExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.BlockExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.BlockExpression.String
     public String string() {
-        throw new Error("TODO: ast.BlockExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(token.literal());
+        if (parameters != null && !parameters.isEmpty()) {
+            List<String> args = new ArrayList<>();
+            for (FunctionParameter a : parameters) {
+                args.add(a.string());
+            }
+            out.append("|");
+            out.append(String.join(", ", args));
+            out.append("|");
+            out.append("\n");
+        }
+        out.append(body.string());
+        out.append("\n");
+        if (token.type() == TokenPackage.LBRACE) {
+            out.append("}");
+        } else {
+            out.append("end");
+        }
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

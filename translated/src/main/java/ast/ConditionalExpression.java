@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import token.TokenPackage;
 
 // go: ast.ConditionalExpression
 public final class ConditionalExpression implements Expression {
@@ -12,32 +13,47 @@ public final class ConditionalExpression implements Expression {
 
     // go: ast.ConditionalExpression.IsNegated
     public boolean isNegated() {
-        throw new Error("TODO: ast.ConditionalExpression.IsNegated");
+        return token.type() == TokenPackage.UNLESS;
     }
 
     // go: ast.ConditionalExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ConditionalExpression.expressionNode");
     }
 
     // go: ast.ConditionalExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.ConditionalExpression.Pos");
+        if (endToken.type() == TokenPackage.ILLEGAL) {
+            return consequence.pos();
+        }
+        return token.pos();
     }
 
     // go: ast.ConditionalExpression.End
     public int end() {
-        throw new Error("TODO: ast.ConditionalExpression.End");
+        if (endToken.type() == TokenPackage.ILLEGAL) {
+            return consequence.pos();
+        }
+        return endToken.pos();
     }
 
     // go: ast.ConditionalExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ConditionalExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.ConditionalExpression.String
     public String string() {
-        throw new Error("TODO: ast.ConditionalExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(token.literal());
+        out.append(condition.string());
+        out.append(" ");
+        out.append(consequence.string());
+        if (alternative != null) {
+            out.append("else ");
+            out.append(alternative.string());
+        }
+        out.append(" end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

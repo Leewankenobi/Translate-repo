@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import token.TokenPackage;
 
 // go: ast.Identifier
 public final class Identifier implements Expression, literal {
@@ -9,37 +10,35 @@ public final class Identifier implements Expression, literal {
 
     // go: ast.Identifier.String
     public String string() {
-        throw new Error("TODO: ast.Identifier.String");
+        return value;
     }
 
     // go: ast.Identifier.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Identifier.expressionNode");
     }
 
     // go: ast.Identifier.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Identifier.literalNode");
     }
 
     // go: ast.Identifier.Pos
     public int pos() {
-        throw new Error("TODO: ast.Identifier.Pos");
+        return token.pos();
     }
 
     // go: ast.Identifier.End
     public int end() {
-        throw new Error("TODO: ast.Identifier.End");
+        return token.pos() + value.length();
     }
 
     // go: ast.Identifier.IsConstant
     public boolean isConstant() {
-        throw new Error("TODO: ast.Identifier.IsConstant");
+        return token.type() == TokenPackage.CONST;
     }
 
     // go: ast.Identifier.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Identifier.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

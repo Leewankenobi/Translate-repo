@@ -8,32 +8,30 @@ public final class Nil implements Expression, literal {
 
     // go: ast.Nil.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Nil.expressionNode");
     }
 
     // go: ast.Nil.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Nil.literalNode");
     }
 
     // go: ast.Nil.Pos
     public int pos() {
-        throw new Error("TODO: ast.Nil.Pos");
+        return token.pos();
     }
 
     // go: ast.Nil.End
     public int end() {
-        throw new Error("TODO: ast.Nil.End");
+        return token.pos() + 3;
     }
 
     // go: ast.Nil.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Nil.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.Nil.String
     public String string() {
-        throw new Error("TODO: ast.Nil.String");
+        return "nil";
     }
 
     /** Go prints nodes through their String method. */

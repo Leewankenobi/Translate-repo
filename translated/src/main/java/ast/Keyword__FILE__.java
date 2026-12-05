@@ -9,32 +9,30 @@ public final class Keyword__FILE__ implements Expression, literal {
 
     // go: ast.Keyword__FILE__.String
     public String string() {
-        throw new Error("TODO: ast.Keyword__FILE__.String");
+        return token.literal();
     }
 
     // go: ast.Keyword__FILE__.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Keyword__FILE__.expressionNode");
     }
 
     // go: ast.Keyword__FILE__.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Keyword__FILE__.literalNode");
     }
 
     // go: ast.Keyword__FILE__.Pos
     public int pos() {
-        throw new Error("TODO: ast.Keyword__FILE__.Pos");
+        return token.pos();
     }
 
     // go: ast.Keyword__FILE__.End
     public int end() {
-        throw new Error("TODO: ast.Keyword__FILE__.End");
+        return token.pos() + 8;
     }
 
     // go: ast.Keyword__FILE__.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Keyword__FILE__.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

@@ -1,5 +1,9 @@
 package evaluator;
 
+import ast.AstPackage;
+import java.util.LinkedList;
+import java.util.Optional;
+
 /** Pointer struct implementing {@code error}: unchecked exception with identity semantics. */
 // go: evaluator.stackError
 final class stackError extends RuntimeException {
@@ -10,17 +14,27 @@ final class stackError extends RuntimeException {
 
     // go: evaluator.stackError.Cause
     public Throwable cause() {
-        throw new Error("TODO: evaluator.stackError.Cause");
+        return underlyingError;
     }
 
     // go: evaluator.stackError.Error
     public String error() {
-        throw new Error("TODO: evaluator.stackError.Error");
+        // Go's underlyingError.Error(): every error type's toString() returns its error() text.
+        return underlyingError.toString();
     }
 
     // go: evaluator.stackError.buildStack
     void buildStack() {
-        throw new Error("TODO: evaluator.stackError.buildStack");
+        Optional<LinkedList<ast.Node>> path = AstPackage.path(root, node);
+        if (path.isEmpty()) {
+            return;
+        }
+        for (ast.Node n : path.get()) {
+            go.token.Position pos = file.position(n.pos());
+            System.out.println(pos.string());
+            System.out.println("Node: " + n);
+            // ast.Print(nil, n)
+        }
     }
 
     /** Go prints an error through Error. */

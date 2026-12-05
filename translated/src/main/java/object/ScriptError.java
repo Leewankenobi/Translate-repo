@@ -6,27 +6,27 @@ public final class ScriptError extends RuntimeException implements RubyObject, e
 
     // go: object.ScriptError.Type
     public String type() {
-        throw new Error("TODO: object.ScriptError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.ScriptError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.ScriptError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.ScriptError.Error
     public String error() {
-        throw new Error("TODO: object.ScriptError.Error");
+        return message;
     }
 
     // go: object.ScriptError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.ScriptError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.ScriptError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.ScriptError.Class");
+        return ObjectPackage.scriptErrorClass;
     }
 
     /** Go prints errors through their Error method. */

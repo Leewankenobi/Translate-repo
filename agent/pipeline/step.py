@@ -9,6 +9,13 @@ from .config import CONFIG
 from .util import FILE_LOCK, log, now
 
 
+class GiveUp(Exception):
+    """Raised by a check when the agent says, with reasons, that no correct output
+    exists for this job (for example: the code already matches the original). Asking
+    again cannot help, so run_step stops at once; unlike PipelineFault this is no fault
+    of the pipeline, and the message is kept as the check output."""
+
+
 class PipelineFault(Exception):
     """Raised by a check when the fault is the pipeline's, not the agent's: for example,
     the check cannot see why the agent's output failed. Retrying cannot help, so
@@ -32,7 +39,8 @@ def clear_needs_human(step: str) -> None:
 
 def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = None,
              session: str | None = None, info: dict | None = None,
-             provider: str = "claude", max_attempts: int | None = None) -> bool:
+             provider: str = "claude", max_attempts: int | None = None,
+             model: str | None = None, retry_model: str | None = None) -> bool:
     """Run one agent job until `check()` passes, at most CONFIG['max_attempts'] times.
 
     check(res) -> (passed, feedback): no AI, decides whether the result is kept;
@@ -46,6 +54,8 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
                 agent's last final answer), attempts, passed, cost_usd, duration_s.
     provider -> "claude" or another provider in CONFIG['providers'] (DeepSeek).
     max_attempts -> default CONFIG['max_attempts'].
+    model / retry_model -> Claude model for the first attempt / for retries
+                (default CONFIG['model']; a retry continues the same conversation).
     Retries resume the same agent session and send it the check's output.
     After the last failure the job is written to needs_human.md and the
     pipeline moves on; when it later passes, its old entries are taken off. A failed check with empty feedback, or a PipelineFault,
@@ -53,12 +63,14 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
     gets "fault"). Nothing is committed automatically."""
     info = {} if info is None else info
     info.update(session=session, answer="", attempts=0, passed=False, cost_usd=0.0)
-    t0, feedback, fault = time.monotonic(), "", ""
+    t0, feedback, fault, gave_up = time.monotonic(), "", "", False
     for attempt in range(1, (max_attempts or CONFIG["max_attempts"]) + 1):
         text = prompt if attempt == 1 else (
             "The check failed. Fix your output (not the check) so it passes.\n\n"
             f"## Check output\n```\n{feedback[-6000:]}\n```")
-        res = call_agent(text, session, step, attempt, tools, provider)
+        res = call_agent(text, session, step, attempt, tools, provider,
+                         model=(retry_model or model) if attempt > 1 else model)
+        info["model"] = (retry_model or model) if attempt > 1 else model
         session = res.get("session_id") or session
         info.update(session=session, answer=str(res.get("result", "")), attempts=attempt)
         info["cost_usd"] += res.get("call_cost_usd") or 0
@@ -66,6 +78,8 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
             passed, feedback = check(res)
         except PipelineFault as e:
             passed, feedback, fault = False, "", str(e)
+        except GiveUp as e:
+            passed, feedback, gave_up = False, str(e), True
         if not passed and not fault and not feedback.strip():
             fault = "the check failed without saying why (empty check output)"
         log({"phase": "check", "step": step, "attempt": attempt, "passed": passed,
@@ -76,7 +90,7 @@ def run_step(step: str, prompt: str, check, on_fail=None, tools: str | None = No
             info.update(passed=True, duration_s=round(time.monotonic() - t0))
             clear_needs_human(step)
             return True
-        if fault:
+        if fault or gave_up:
             break
     info.update(duration_s=round(time.monotonic() - t0), last_check=(fault or feedback)[-3000:])
     if fault:

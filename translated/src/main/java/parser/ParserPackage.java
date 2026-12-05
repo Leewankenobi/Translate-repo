@@ -17,22 +17,89 @@ public final class ParserPackage {
 
     // go: parser.NewErrors
     public static Errors newErrors(String context, Throwable... errors) {
-        throw new Error("TODO: parser.NewErrors");
+        Errors e = new Errors();
+        e.context = context;
+        e.errors = new java.util.ArrayList<>(java.util.Arrays.asList(errors));
+        return e;
     }
 
     // go: parser.IsEOFError
     public static boolean isEOFError(Throwable err) {
-        throw new Error("TODO: parser.IsEOFError");
+        if (err instanceof Errors errors) {
+            for (Throwable e : errors.errors) {
+                if (isEOFError(e)) {
+                    return true;
+                }
+            }
+        }
+
+        Throwable cause = err;
+        while (cause != null && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        if (!(cause instanceof unexpectedTokenError tokenErr)) {
+            return false;
+        }
+        return tokenErr.actualToken == token.TokenPackage.EOF;
     }
 
     // go: parser.IsEOFInsteadOfNewlineError
     public static boolean isEOFInsteadOfNewlineError(Throwable err) {
-        throw new Error("TODO: parser.IsEOFInsteadOfNewlineError");
+        if (!isEOFError(err)) {
+            return false;
+        }
+
+        if (err instanceof Errors errors) {
+            for (Throwable e : errors.errors) {
+                if (isEOFInsteadOfNewlineError(e)) {
+                    return true;
+                }
+            }
+        }
+
+        Throwable cause = err;
+        while (cause != null && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        unexpectedTokenError tokenErr = (unexpectedTokenError) cause;
+
+        for (int expectedToken : tokenErr.expectedTokens) {
+            if (expectedToken == token.TokenPackage.NEWLINE) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // go: parser.readSource
     static byte[] readSource(String filename, Object src) {
-        throw new Error("TODO: parser.readSource");
+        if (src != null) {
+            try {
+                if (src instanceof String s) {
+                    return s.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                } else if (src instanceof byte[] b) {
+                    return b;
+                } else if (src instanceof java.io.ByteArrayOutputStream buf) {
+                    // is already available in []byte form
+                    return buf.toByteArray();
+                } else if (src instanceof java.io.InputStream in) {
+                    return in.readAllBytes();
+                } else if (src instanceof java.io.Reader r) {
+                    java.io.StringWriter w = new java.io.StringWriter();
+                    r.transferTo(w);
+                    return w.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                }
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+            throw new RuntimeException("invalid source");
+        }
+        try {
+            return java.nio.file.Files.readAllBytes(java.nio.file.Path.of(filename));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     // go: parser.ParseComments
@@ -52,17 +119,49 @@ public final class ParserPackage {
 
     // go: parser.ParseFile
     public static Program parseFile(go.token.FileSet fset, String filename, Object src, int mode) {
-        throw new Error("TODO: parser.ParseFile");
+        if (fset == null) {
+            throw new IllegalStateException("parser.ParseFile: no token.FileSet provided (fset == nil)");
+        }
+
+        // get source
+        byte[] text = readSource(filename, src);
+
+        parser p = new parser();
+        p.init(fset, filename, text, mode);
+
+        return p.parseProgram();
     }
 
     // go: parser.ParseExprFrom
     public static Expression parseExprFrom(go.token.FileSet fset, String filename, Object src, int mode) {
-        throw new Error("TODO: parser.ParseExprFrom");
+        if (fset == null) {
+            throw new IllegalStateException("parser.ParseExprFrom: no token.FileSet provided (fset == nil)");
+        }
+
+        // get source
+        byte[] text = readSource(filename, src);
+
+        parser p = new parser();
+        p.init(fset, filename, text, mode);
+
+        Program program = p.parseProgram();
+
+        if (program.statements == null || program.statements.isEmpty()) {
+            throw new RuntimeException("source did not contain any expressions to parse");
+        }
+
+        for (ast.Statement stmt : program.statements) {
+            if (stmt instanceof ast.ExpressionStatement exprStmt) {
+                return exprStmt.expression;
+            }
+        }
+
+        throw new RuntimeException("source only contains statements");
     }
 
     // go: parser.ParseExpr
     public static Expression parseExpr(String x) {
-        throw new Error("TODO: parser.ParseExpr");
+        return parseExprFrom(new go.token.FileSet(), "", x.getBytes(java.nio.charset.StandardCharsets.UTF_8), 0);
     }
 
     /** Blank iota placeholder: keeps the iota chain starting at 0. */
@@ -209,21 +308,24 @@ public final class ParserPackage {
     static java.util.function.UnaryOperator<String> integerLiteralReplacer = buildIntegerLiteralReplacer();
 
     private static java.util.function.UnaryOperator<String> buildIntegerLiteralReplacer() {
-        throw new Error("TODO: parser.integerLiteralReplacer");
+        return s -> s.replace("_", "");
     }
 
     // go: parser.trace
     static parser trace(parser p, String msg) {
-        throw new Error("TODO: parser.trace");
+        p.printTrace(msg, "(");
+        p.indent++;
+        return p;
     }
 
     // go: parser.un
     static void un(parser p) {
-        throw new Error("TODO: parser.un");
+        p.indent--;
+        p.printTrace(")");
     }
 
     // go: parser.precedenceForToken
     static int precedenceForToken(int t) {
-        throw new Error("TODO: parser.precedenceForToken");
+        return precedences.getOrDefault(t, PREC_LOWEST);
     }
 }

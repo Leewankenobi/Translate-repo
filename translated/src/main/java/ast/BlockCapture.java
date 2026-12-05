@@ -9,32 +9,30 @@ public final class BlockCapture implements Expression, literal {
 
     // go: ast.BlockCapture.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.BlockCapture.expressionNode");
     }
 
     // go: ast.BlockCapture.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.BlockCapture.literalNode");
     }
 
     // go: ast.BlockCapture.Pos
     public int pos() {
-        throw new Error("TODO: ast.BlockCapture.Pos");
+        return token.pos();
     }
 
     // go: ast.BlockCapture.End
     public int end() {
-        throw new Error("TODO: ast.BlockCapture.End");
+        return name.end();
     }
 
     // go: ast.BlockCapture.String
     public String string() {
-        throw new Error("TODO: ast.BlockCapture.String");
+        return "&" + name.value;
     }
 
     // go: ast.BlockCapture.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.BlockCapture.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

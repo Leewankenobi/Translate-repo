@@ -6,7 +6,10 @@ record hashKey(String type, long value) {
 
     // go: object.hashKey.bytes
     byte[] bytes() {
-        throw new Error("TODO: object.hashKey.bytes");
+        byte[] typeBytes = type.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] result = java.util.Arrays.copyOf(typeBytes, typeBytes.length + 1);
+        result[typeBytes.length] = (byte) value;
+        return result;
     }
 
     /** Go prints a struct as {@code {f1 f2}}; value is unsigned. */

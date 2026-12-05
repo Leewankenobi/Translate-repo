@@ -8,16 +8,16 @@ public final class File implements RubyObject {
 
     // go: object.File.Type
     public String type() {
-        throw new Error("TODO: object.File.Type");
+        return ObjectPackage.OBJECT_OBJ;
     }
 
     // go: object.File.Inspect
     public String inspect() {
-        throw new Error("TODO: object.File.Inspect");
+        return "";
     }
 
     // go: object.File.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.File.Class");
+        return ObjectPackage.fileClass;
     }
 }

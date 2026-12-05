@@ -31,14 +31,14 @@ def build_commands() -> tuple[dict | None, str]:
         return None, f"{p} is not valid JSON: {e}"
     if not isinstance(b, dict):
         return None, f"{p} must be a JSON object."
-    bad = [k for k in ("tool", "compile", "test") if not isinstance(b.get(k), str) or not b[k].strip()]
+    bad = [k for k in ("tool", "compile", "test", "clean") if not isinstance(b.get(k), str) or not b[k].strip()]
     if bad:
         return None, f"{p} needs non-empty strings for: {', '.join(bad)}"
     return b, ""
 
 
 def run_build(command: str) -> tuple[bool, str]:
-    """Run build.json's "compile" or "test" command inside translated/."""
+    """Run build.json's "compile", "test" or "clean" command inside translated/."""
     b, problem = build_commands()
     if not b:
         return False, problem

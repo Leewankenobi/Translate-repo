@@ -9,32 +9,30 @@ public final class IntegerLiteral implements Expression, literal {
 
     // go: ast.IntegerLiteral.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.IntegerLiteral.expressionNode");
     }
 
     // go: ast.IntegerLiteral.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.IntegerLiteral.literalNode");
     }
 
     // go: ast.IntegerLiteral.Pos
     public int pos() {
-        throw new Error("TODO: ast.IntegerLiteral.Pos");
+        return token.pos();
     }
 
     // go: ast.IntegerLiteral.End
     public int end() {
-        throw new Error("TODO: ast.IntegerLiteral.End");
+        return token.pos() + string().length();
     }
 
     // go: ast.IntegerLiteral.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.IntegerLiteral.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.IntegerLiteral.String
     public String string() {
-        throw new Error("TODO: ast.IntegerLiteral.String");
+        return Long.toString(value);
     }
 
     /** Go prints nodes through their String method. */

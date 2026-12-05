@@ -8,32 +8,30 @@ public final class Self implements Expression, literal {
 
     // go: ast.Self.String
     public String string() {
-        throw new Error("TODO: ast.Self.String");
+        return token.literal();
     }
 
     // go: ast.Self.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Self.expressionNode");
     }
 
     // go: ast.Self.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.Self.literalNode");
     }
 
     // go: ast.Self.Pos
     public int pos() {
-        throw new Error("TODO: ast.Self.Pos");
+        return token.pos();
     }
 
     // go: ast.Self.End
     public int end() {
-        throw new Error("TODO: ast.Self.End");
+        return token.pos() + "self".length();
     }
 
     // go: ast.Self.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Self.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

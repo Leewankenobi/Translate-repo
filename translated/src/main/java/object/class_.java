@@ -1,5 +1,6 @@
 package object;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Optional;
 
@@ -15,47 +16,56 @@ final class class_ implements RubyClassObject, extendable, hashable, Environment
 
     // go: object.class.Inspect
     public String inspect() {
-        throw new Error("TODO: object.class.Inspect");
+        return name;
     }
 
     // go: object.class.Type
     public String type() {
-        throw new Error("TODO: object.class.Type");
+        return ObjectPackage.CLASS_OBJ;
     }
 
     // go: object.class.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.class.Class");
+        if (class_ != null) {
+            return class_;
+        }
+        return ObjectPackage.classClass;
     }
 
     // go: object.class.SuperClass
     public RubyClass superClass() {
-        throw new Error("TODO: object.class.SuperClass");
+        return superClass;
     }
 
     // go: object.class.Methods
     public MethodSet methods() {
-        throw new Error("TODO: object.class.Methods");
+        return instanceMethods;
     }
 
     // go: object.class.hashKey
     public hashKey hashKey() {
-        throw new Error("TODO: object.class.hashKey");
+        // FNV-1a 64, as Go's hash/fnv New64a over the UTF-8 bytes of the name.
+        long h = 0xcbf29ce484222325L;
+        for (byte b : name.getBytes(StandardCharsets.UTF_8)) {
+            h ^= (b & 0xffL);
+            h *= 0x100000001b3L;
+        }
+        return new hashKey(type(), h);
     }
 
     // go: object.class.addMethod
     public void addMethod(String name, RubyMethod method) {
-        throw new Error("TODO: object.class.addMethod");
+        instanceMethods.set(name, method);
     }
 
     // go: object.class.New
     public RubyObject new_(RubyObject... args) {
-        throw new Error("TODO: object.class.New");
+        return builder.invoke(this);
     }
 
     // go: object.class.Name
     public String name() {
-        throw new Error("TODO: object.class.Name");
+        return name;
     }
 
     // Promoted methods of the embedded Environment (no Go declaration of their own).

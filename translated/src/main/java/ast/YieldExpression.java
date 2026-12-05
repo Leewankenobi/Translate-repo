@@ -1,6 +1,7 @@
 package ast;
 
 import token.Token;
+import java.util.ArrayList;
 import java.util.List;
 
 // go: ast.YieldExpression
@@ -10,27 +11,39 @@ public final class YieldExpression implements Expression {
 
     // go: ast.YieldExpression.String
     public String string() {
-        throw new Error("TODO: ast.YieldExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(token.literal());
+        if (arguments != null && !arguments.isEmpty()) {
+            List<String> args = new ArrayList<>();
+            for (Expression a : arguments) {
+                args.add(a.string());
+            }
+            out.append(" ");
+            out.append(String.join(", ", args));
+        }
+        return out.toString();
     }
 
     // go: ast.YieldExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.YieldExpression.expressionNode");
     }
 
     // go: ast.YieldExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.YieldExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.YieldExpression.End
     public int end() {
-        throw new Error("TODO: ast.YieldExpression.End");
+        if (arguments == null || arguments.isEmpty()) {
+            return pos() + 5;
+        }
+        return arguments.get(arguments.size() - 1).end();
     }
 
     // go: ast.YieldExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.YieldExpression.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

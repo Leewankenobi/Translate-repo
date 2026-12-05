@@ -10,7 +10,15 @@ public final class Errors extends RuntimeException {
 
     // go: parser.Errors.Error
     public String error() {
-        throw new Error("TODO: parser.Errors.Error");
+        StringBuilder buf = new StringBuilder();
+        buf.append(context).append(":\n");
+        if (errors != null) {
+            for (Throwable err : errors) {
+                // Go's err.Error(): every error type here returns its message from toString().
+                buf.append("\t").append(err.toString()).append("\n");
+            }
+        }
+        return buf.toString();
     }
 
     /** Go prints errors through their Error method. */

@@ -6,27 +6,27 @@ public final class TypeError extends RuntimeException implements RubyObject, exc
 
     // go: object.TypeError.Type
     public String type() {
-        throw new Error("TODO: object.TypeError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.TypeError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.TypeError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.TypeError.Error
     public String error() {
-        throw new Error("TODO: object.TypeError.Error");
+        return message;
     }
 
     // go: object.TypeError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.TypeError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.TypeError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.TypeError.Class");
+        return ObjectPackage.typeErrorClass;
     }
 
     /** Go prints errors through their Error method. */

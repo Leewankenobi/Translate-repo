@@ -7,21 +7,25 @@ public final class Boolean_ implements RubyObject, hashable {
 
     // go: object.Boolean.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Boolean.Inspect");
+        return String.valueOf(value);
     }
 
     // go: object.Boolean.Type
     public String type() {
-        throw new Error("TODO: object.Boolean.Type");
+        return ObjectPackage.BOOLEAN_OBJ;
     }
 
     // go: object.Boolean.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Boolean.Class");
+        if (value) {
+            return ObjectPackage.trueClass;
+        }
+        return ObjectPackage.falseClass;
     }
 
     // go: object.Boolean.hashKey
     public hashKey hashKey() {
-        throw new Error("TODO: object.Boolean.hashKey");
+        long hash = value ? 1 : 0;
+        return new hashKey(type(), hash);
     }
 }

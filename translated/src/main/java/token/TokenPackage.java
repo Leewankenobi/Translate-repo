@@ -243,16 +243,26 @@ public final class TokenPackage {
     }
 
     private static void init() {
-        throw new Error("TODO: token.init");
+        keywords = new java.util.HashMap<>();
+        for (int i = KEYWORD_BEG + 1; i < KEYWORD_END; i++) {
+            keywords.put(tokens[i], i);
+        }
     }
 
     // go: token.LookupIdent
     public static int lookupIdent(String ident) {
-        throw new Error("TODO: token.LookupIdent");
+        Integer tok = keywords.get(ident);
+        if (tok != null) {
+            return tok;
+        }
+        if (Character.isUpperCase(ident.codePointAt(0))) {
+            return CONST;
+        }
+        return IDENT;
     }
 
     // go: token.NewToken
     public static Token newToken(int typ, String literal, int pos) {
-        throw new Error("TODO: token.NewToken");
+        return new Token(typ, literal, pos);
     }
 }

@@ -1,6 +1,7 @@
 package parser;
 
 import java.util.List;
+import token.Type;
 
 // go: parser.unexpectedTokenError
 final class unexpectedTokenError extends RuntimeException {
@@ -10,7 +11,12 @@ final class unexpectedTokenError extends RuntimeException {
 
     // go: parser.unexpectedTokenError.Error
     public String error() {
-        throw new Error("TODO: parser.unexpectedTokenError.Error");
+        String msg = "unexpected " + Type.string(actualToken)
+            + ", expecting " + new tokens(expectedTokens == null ? List.of() : expectedTokens).string();
+        if (!pos.filename.isEmpty() || pos.isValid()) {
+            return pos.string() + ": " + msg;
+        }
+        return msg;
     }
 
     /** Go prints errors through their Error method. */

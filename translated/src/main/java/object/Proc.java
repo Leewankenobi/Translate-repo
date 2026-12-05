@@ -11,26 +11,44 @@ public final class Proc implements RubyObject {
 
     // go: object.Proc.Type
     public String type() {
-        throw new Error("TODO: object.Proc.Type");
+        return "";
     }
 
     // go: object.Proc.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Proc.Inspect");
+        List<String> params = new java.util.ArrayList<>();
+        for (ast.FunctionParameter p : parameters) {
+            params.add(p.string());
+        }
+        return "do |" + String.join(", ", params) + "| \n" + body.string() + "\nend";
     }
 
     // go: object.Proc.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Proc.Class");
+        return ObjectPackage.procClass;
     }
 
     // go: object.Proc.Call
     public RubyObject call(CallContext context, RubyObject... args) {
-        throw new Error("TODO: object.Proc.Call");
+        if (argumentCountMandatory && args.length != parameters.size()) {
+            throw ObjectPackage.newWrongNumberOfArgumentsError(parameters.size(), args.length);
+        }
+        Environment extendedEnv = extendProcEnv(java.util.Arrays.asList(args));
+        return context.eval(body, extendedEnv);
     }
 
     // go: object.Proc.extendProcEnv
     Environment extendProcEnv(List<RubyObject> args) {
-        throw new Error("TODO: object.Proc.extendProcEnv");
+        Environment env = ObjectPackage.newEnclosedEnvironment(this.env);
+        List<RubyObject> arguments = new java.util.ArrayList<>(args);
+        if (args.size() < parameters.size()) {
+            for (int i = 0; i < (parameters.size() - args.size()); i++) {
+                arguments.add(ObjectPackage.NIL);
+            }
+        }
+        for (int paramIdx = 0; paramIdx < parameters.size(); paramIdx++) {
+            env.set(parameters.get(paramIdx).name.value, arguments.get(paramIdx));
+        }
+        return env;
     }
 }

@@ -12,27 +12,40 @@ public final class ClassExpression implements Expression {
 
     // go: ast.ClassExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ClassExpression.expressionNode");
     }
 
     // go: ast.ClassExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.ClassExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.ClassExpression.End
     public int end() {
-        throw new Error("TODO: ast.ClassExpression.End");
+        return endToken.pos();
     }
 
     // go: ast.ClassExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ClassExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.ClassExpression.String
     public String string() {
-        throw new Error("TODO: ast.ClassExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(tokenLiteral());
+        out.append(" ");
+        out.append(name.string());
+        if (superClass != null) {
+            out.append(" ");
+            out.append("<");
+            out.append(" ");
+            out.append(superClass.string());
+        }
+        out.append("\n");
+        out.append(body.string());
+        out.append("\n");
+        out.append(" end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

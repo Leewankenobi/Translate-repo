@@ -11,27 +11,34 @@ public final class ModuleExpression implements Expression {
 
     // go: ast.ModuleExpression.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ModuleExpression.expressionNode");
     }
 
     // go: ast.ModuleExpression.Pos
     public int pos() {
-        throw new Error("TODO: ast.ModuleExpression.Pos");
+        return token.pos();
     }
 
     // go: ast.ModuleExpression.End
     public int end() {
-        throw new Error("TODO: ast.ModuleExpression.End");
+        return endToken.pos();
     }
 
     // go: ast.ModuleExpression.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ModuleExpression.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.ModuleExpression.String
     public String string() {
-        throw new Error("TODO: ast.ModuleExpression.String");
+        StringBuilder out = new StringBuilder();
+        out.append(tokenLiteral());
+        out.append(" ");
+        out.append(name.string());
+        out.append("\n");
+        out.append(body.string());
+        out.append("\n");
+        out.append("end");
+        return out.toString();
     }
 
     /** Go prints nodes through their String method. */

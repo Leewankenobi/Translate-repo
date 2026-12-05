@@ -6,16 +6,16 @@ public final class Object_ implements RubyObject {
 
     // go: object.Object.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Object.Inspect");
+        return "";
     }
 
     // go: object.Object.Type
     public String type() {
-        throw new Error("TODO: object.Object.Type");
+        return ObjectPackage.OBJECT_OBJ;
     }
 
     // go: object.Object.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Object.Class");
+        return ObjectPackage.objectClass;
     }
 }

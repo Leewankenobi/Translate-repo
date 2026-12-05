@@ -9,32 +9,30 @@ public final class SymbolLiteral implements Expression, literal {
 
     // go: ast.SymbolLiteral.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.SymbolLiteral.expressionNode");
     }
 
     // go: ast.SymbolLiteral.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.SymbolLiteral.literalNode");
     }
 
     // go: ast.SymbolLiteral.Pos
     public int pos() {
-        throw new Error("TODO: ast.SymbolLiteral.Pos");
+        return token.pos();
     }
 
     // go: ast.SymbolLiteral.End
     public int end() {
-        throw new Error("TODO: ast.SymbolLiteral.End");
+        return value.end();
     }
 
     // go: ast.SymbolLiteral.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.SymbolLiteral.TokenLiteral");
+        return token.literal();
     }
 
     // go: ast.SymbolLiteral.String
     public String string() {
-        throw new Error("TODO: ast.SymbolLiteral.String");
+        return ":" + value.string();
     }
 
     /** Go prints nodes through their String method. */

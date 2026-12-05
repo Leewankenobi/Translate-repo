@@ -1,5 +1,6 @@
 package object;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Optional;
 
@@ -11,27 +12,36 @@ public final class Module_ implements RubyObject, extendable, hashable, Environm
 
     // go: object.Module.Inspect
     public String inspect() {
-        throw new Error("TODO: object.Module.Inspect");
+        return name;
     }
 
     // go: object.Module.Type
     public String type() {
-        throw new Error("TODO: object.Module.Type");
+        return ObjectPackage.MODULE_OBJ;
     }
 
     // go: object.Module.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.Module.Class");
+        if (class_ != null) {
+            return class_;
+        }
+        return ObjectPackage.moduleClass;
     }
 
     // go: object.Module.hashKey
     public hashKey hashKey() {
-        throw new Error("TODO: object.Module.hashKey");
+        // FNV-1a 64, as Go's hash/fnv New64a over the UTF-8 bytes of the name.
+        long h = 0xcbf29ce484222325L;
+        for (byte b : name.getBytes(StandardCharsets.UTF_8)) {
+            h ^= (b & 0xffL);
+            h *= 0x100000001b3L;
+        }
+        return new hashKey(type(), h);
     }
 
     // go: object.Module.addMethod
     public void addMethod(String name, RubyMethod method) {
-        throw new Error("TODO: object.Module.addMethod");
+        class_.addMethod(name, method);
     }
 
     // Promoted methods of the embedded Environment (no Go declaration of their own).

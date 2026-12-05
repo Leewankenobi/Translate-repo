@@ -116,6 +116,7 @@ class AstTest {
     // ---- tests ----
 
     // go: ast.TestString
+    @org.junit.jupiter.api.Order(1)
     @Test
     void TestString() {
         Identifier left = ident("myVar");
@@ -129,6 +130,7 @@ class AstTest {
     private record EqualCase(String desc, Supplier<Node> x, Supplier<Node> y, boolean equal) {}
 
     // go: ast.Test_Equal
+    @org.junit.jupiter.api.Order(2)
     @TestFactory
     Stream<DynamicTest> Test_Equal() {
         IntegerLiteral intLiteralPointer = intLit(89);
@@ -200,6 +202,7 @@ class AstTest {
     }
 
     // go: ast.Test_Parent
+    @org.junit.jupiter.api.Order(3)
     @TestFactory
     Stream<DynamicTest> Test_Parent() {
         return Stream.of(
@@ -232,6 +235,7 @@ class AstTest {
     }
 
     // go: ast.Test_Path
+    @org.junit.jupiter.api.Order(4)
     @TestFactory
     Stream<DynamicTest> Test_Path() {
         return Stream.of(
@@ -258,6 +262,7 @@ class AstTest {
     }
 
     // go: ast.Test_treeToList
+    @org.junit.jupiter.api.Order(5)
     @Test
     void Test_treeToList() {
         Program root = program(
@@ -279,6 +284,7 @@ class AstTest {
     }
 
     // go: ast.Test_Contains
+    @org.junit.jupiter.api.Order(6)
     @TestFactory
     Stream<DynamicTest> Test_Contains() {
         return Stream.of(

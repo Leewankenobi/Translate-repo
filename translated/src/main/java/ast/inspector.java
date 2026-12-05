@@ -14,6 +14,9 @@ final class inspector implements Visitor {
     // go: ast.inspector.Visit
     @Override
     public Visitor visit(Node node) {
-        throw new Error("TODO: ast.inspector.Visit");
+        if (f.test(node)) {
+            return this;
+        }
+        return null;
     }
 }

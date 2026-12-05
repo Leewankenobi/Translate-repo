@@ -1,6 +1,8 @@
 package object;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 // go: object.mixin
 final class mixin implements RubyClassObject {
@@ -9,7 +11,15 @@ final class mixin implements RubyClassObject {
 
     // go: object.mixin.Methods
     public MethodSet methods() {
-        throw new Error("TODO: object.mixin.Methods");
+        Map<String, RubyMethod> methods = new HashMap<>();
+        if (modules != null) {
+            for (Module_ mod : modules) {
+                MethodSet moduleMethods = mod.class_().methods();
+                methods.putAll(moduleMethods.getAll());
+            }
+        }
+        methods.putAll(rubyClassObject.methods().getAll());
+        return ObjectPackage.newMethodSet(methods);
     }
 
     // Promoted methods of the embedded RubyClassObject (no Go declaration of their own).

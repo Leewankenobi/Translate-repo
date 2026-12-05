@@ -40,8 +40,42 @@ CONFIG = {
     "repair_rounds": 2,                 # repair agent rounds before needs_human.md
     "test_timeout_s": 120,              # one test command in a sandbox, compile included
                                         # (a hang counts as caught)
+    # Test order (plain code, after each package): the source's test tool runs a package's
+    # tests in a fixed order (Go: file by file, top to bottom), and tests that share package
+    # state depend on it. The ported tests get the same order, taken from the graph's
+    # file/line. "mark" goes on the line after each test's marker ({n} = position);
+    # "settings" are files that make the target's test tool obey the marks.
+    # None = the source's tool has no fixed order; nothing is added.
+    "test_order": {
+        "mark": "@org.junit.jupiter.api.Order({n})",
+        "settings": {"src/test/resources/junit-platform.properties":
+                     "junit.jupiter.testmethod.order.default="
+                     "org.junit.jupiter.api.MethodOrderer$OrderAnnotation\n"},
+    },
     "work": Path("build/tests"),        # sandboxes, back translations, state (not committed)
     "tests_report": Path("agent/reports/tests_report.md"),
+
+    # translate: fill in the stubs, package by package (phases/translate.py)
+    "translate_tools": "Read,Glob,Grep,Edit",   # no Bash: the pipeline builds (one at a time)
+                                                # and returns the errors; no Write: no new files
+    "translate_models": {               # Claude model per role
+        "simple": "haiku",              # small units (<= simple_unit_loc, not in a cycle)
+        "unit": "sonnet",               # other units, and every retry
+        "repair": "sonnet", "review": "sonnet",
+        "last": "opus",                 # last attempt per package, fresh eyes
+        "decision": "opus",             # design decision: may change a rule in CONVENTIONS.md
+    },
+    "parallel_translate": 3,            # units translated at the same time (never two in one file)
+    "simple_unit_loc": 60,              # original lines up to which a unit counts as simple
+    "unit_max_loc": 400,                # original lines per unit at most (bigger files are split)
+    "repair_tries": 3,                  # attempts per repair round (same conversation)
+    "repair_rounds_max": 6,             # repair rounds per package while each one fixes something
+    "last_rounds_max": 3,               # same for the last-attempt agent
+    "decision_rounds_max": 1,           # design decisions per package (each may change a rule)
+    "test_run_timeout_s": 900,          # one run of build.json's "test" (a hang = a failure)
+    "agent_timeout_s": 2400,            # one agent call at most (a hung call is stopped)
+    "translate_work": Path("build/translate"),
+    "translate_report": Path("agent/reports/translate_report.md"),
 
     # model per agent: "claude" = your Claude Code login (CONFIG["model"]);
     # "deepseek" = DeepSeek through Claude Code, only for that one call

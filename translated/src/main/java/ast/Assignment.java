@@ -10,27 +10,26 @@ public final class Assignment implements Expression {
 
     // go: ast.Assignment.String
     public String string() {
-        throw new Error("TODO: ast.Assignment.String");
+        return AstPackage.encloseInParensIfNeeded(left) + " = " + AstPackage.encloseInParensIfNeeded(right);
     }
 
     // go: ast.Assignment.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.Assignment.expressionNode");
     }
 
     // go: ast.Assignment.Pos
     public int pos() {
-        throw new Error("TODO: ast.Assignment.Pos");
+        return left.pos();
     }
 
     // go: ast.Assignment.End
     public int end() {
-        throw new Error("TODO: ast.Assignment.End");
+        return right.end();
     }
 
     // go: ast.Assignment.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.Assignment.TokenLiteral");
+        return token.literal();
     }
 
     /** Go prints nodes through their String method. */

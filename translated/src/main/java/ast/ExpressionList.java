@@ -1,38 +1,50 @@
 package ast;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /** Go named slice type with methods: a list subclass, so it still behaves like the slice and implements the interfaces. */
 // go: ast.ExpressionList
 public final class ExpressionList extends ArrayList<Expression> implements Expression, literal {
     // go: ast.ExpressionList.expressionNode
     public void expressionNode() {
-        throw new Error("TODO: ast.ExpressionList.expressionNode");
     }
 
     // go: ast.ExpressionList.literalNode
     public void literalNode() {
-        throw new Error("TODO: ast.ExpressionList.literalNode");
     }
 
     // go: ast.ExpressionList.Pos
     public int pos() {
-        throw new Error("TODO: ast.ExpressionList.Pos");
+        if (isEmpty()) {
+            return 0;
+        }
+        return get(0).end();
     }
 
     // go: ast.ExpressionList.End
     public int end() {
-        throw new Error("TODO: ast.ExpressionList.End");
+        if (isEmpty()) {
+            return 0;
+        }
+        return get(size() - 1).end();
     }
 
     // go: ast.ExpressionList.TokenLiteral
     public String tokenLiteral() {
-        throw new Error("TODO: ast.ExpressionList.TokenLiteral");
+        if (isEmpty()) {
+            return "";
+        }
+        return get(0).tokenLiteral();
     }
 
     // go: ast.ExpressionList.String
     public String string() {
-        throw new Error("TODO: ast.ExpressionList.String");
+        List<String> elements = new ArrayList<>();
+        for (Expression e : this) {
+            elements.add(e.string());
+        }
+        return String.join(", ", elements);
     }
 
     /** Go prints nodes through their String method. */

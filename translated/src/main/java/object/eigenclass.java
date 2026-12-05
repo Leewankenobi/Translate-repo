@@ -11,42 +11,51 @@ final class eigenclass implements RubyClassObject, extendable, Environment {
 
     // go: object.eigenclass.Inspect
     public String inspect() {
-        throw new Error("TODO: object.eigenclass.Inspect");
+        if (this.wrappedClass != null) {
+            return ((RubyClassObject) this.wrappedClass).inspect();
+        }
+        return "(singleton class)";
     }
 
     // go: object.eigenclass.Type
     public String type() {
-        throw new Error("TODO: object.eigenclass.Type");
+        return ObjectPackage.EIGENCLASS_OBJ;
     }
 
     // go: object.eigenclass.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.eigenclass.Class");
+        if (this.wrappedClass != null) {
+            return this.wrappedClass;
+        }
+        return ObjectPackage.classClass;
     }
 
     // go: object.eigenclass.Methods
     public MethodSet methods() {
-        throw new Error("TODO: object.eigenclass.Methods");
+        return this.methods;
     }
 
     // go: object.eigenclass.SuperClass
     public RubyClass superClass() {
-        throw new Error("TODO: object.eigenclass.SuperClass");
+        if (this.wrappedClass != null) {
+            return this.wrappedClass;
+        }
+        return ObjectPackage.objectClass;
     }
 
     // go: object.eigenclass.New
     public RubyObject new_(RubyObject... args) {
-        throw new Error("TODO: object.eigenclass.New");
+        return this.wrappedClass.new_(args);
     }
 
     // go: object.eigenclass.Name
     public String name() {
-        throw new Error("TODO: object.eigenclass.Name");
+        return this.wrappedClass.name();
     }
 
     // go: object.eigenclass.addMethod
     public void addMethod(String name, RubyMethod method) {
-        throw new Error("TODO: object.eigenclass.addMethod");
+        this.methods.set(name, method);
     }
 
     // Promoted methods of the embedded Environment (no Go declaration of their own).

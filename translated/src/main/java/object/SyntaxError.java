@@ -7,32 +7,32 @@ public final class SyntaxError extends RuntimeException implements RubyObject, e
 
     // go: object.SyntaxError.Type
     public String type() {
-        throw new Error("TODO: object.SyntaxError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.SyntaxError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.SyntaxError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.SyntaxError.Error
     public String error() {
-        throw new Error("TODO: object.SyntaxError.Error");
+        return message;
     }
 
     // go: object.SyntaxError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.SyntaxError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.SyntaxError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.SyntaxError.Class");
+        return ObjectPackage.syntaxErrorClass;
     }
 
     // go: object.SyntaxError.UnderlyingError
     public Throwable underlyingError() {
-        throw new Error("TODO: object.SyntaxError.UnderlyingError");
+        return err;
     }
 
     /** Go prints errors through their Error method. */

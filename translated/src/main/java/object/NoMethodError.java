@@ -6,27 +6,27 @@ public final class NoMethodError extends RuntimeException implements RubyObject,
 
     // go: object.NoMethodError.Type
     public String type() {
-        throw new Error("TODO: object.NoMethodError.Type");
+        return ObjectPackage.EXCEPTION_OBJ;
     }
 
     // go: object.NoMethodError.Inspect
     public String inspect() {
-        throw new Error("TODO: object.NoMethodError.Inspect");
+        return ObjectPackage.formatException(this, message);
     }
 
     // go: object.NoMethodError.Error
     public String error() {
-        throw new Error("TODO: object.NoMethodError.Error");
+        return message;
     }
 
     // go: object.NoMethodError.setErrorMessage
     public void setErrorMessage(String msg) {
-        throw new Error("TODO: object.NoMethodError.setErrorMessage");
+        message = msg;
     }
 
     // go: object.NoMethodError.Class
     public RubyClass class_() {
-        throw new Error("TODO: object.NoMethodError.Class");
+        return ObjectPackage.noMethodErrorClass;
     }
 
     /** Go prints errors through their Error method. */
