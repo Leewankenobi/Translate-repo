@@ -1,0 +1,54 @@
+# Builds the Java translation from scratch and runs the ported test suite.
+# Runs on every push (any branch or tag, including the `submission` tag),
+# on pull requests, and by hand from the Actions tab.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: translated
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java 21 (Temurin, as in the Docker image)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven        # reuse downloaded dependencies between runs
+
+      - name: Clean build and run the ported tests
+        # `sh ./mvnw` works even if the executable bit was lost on Windows
+        # (plain `sh mvnw` makes the wrapper look for its files in the wrong folder).
+        # The wrapper pins Maven 3.9.9; the pom pins every dependency version.
+        run: sh ./mvnw -B clean test
+
+      - name: Test summary
+        if: always()
+        # one line per test class, e.g. "Tests run: 19, Failures: 0, ... -- in ast.AstTest"
+        run: |
+          {
+            echo "### Ported test suite"
+            echo '```'
+            grep -h "^Tests run:" target/surefire-reports/*.txt 2>/dev/null \
+              || echo "no test reports (the build failed before the tests ran)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the test reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: surefire-reports
+          path: translated/target/surefire-reports/
+          if-no-files-found: ignore
