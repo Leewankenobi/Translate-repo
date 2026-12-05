@@ -12,7 +12,7 @@ translation in `translated/` is a derivative work under the same license.
 
 1. [Setup](#setup)
 2. [Build and test the translation](#build-and-test-the-translation)
-3. [Run the interpreter](#run-the-interpreter)
+3. [Run the interpreter in Java](#run-the-interpreter-in-java)
 4. [Result](#result)
 5. [Repository layout](#repository-layout)
 6. [Continuous integration](#continuous-integration)
