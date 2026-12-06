@@ -2,836 +2,362 @@
 
 One section per job, newest last. Written by `agent/run.py`.
 
-## token, 2026-12-05T16:18:46+00:00
+## token, 2026-12-06T04:29:30+00:00
 
 - **Status:** done (no tests: compiles, no stubs left)
 - **Units:** 3 translated, 3 on the first attempt, 0 failed
 - **Tests:** - after translation, - at the end
-- **Cost (Claude, notional on a subscription):** $0.02
+- **Cost (Claude, notional on a subscription):** $0.16
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| token: src/main/java/token/TokenPackage.java | 3 | 18 | haiku | 1 | PASS |
-| token: src/main/java/token/Token.java | 4 | 12 | haiku | 1 | PASS |
-| token: src/main/java/token/Type.java | 5 | 14 | haiku | 1 | PASS |
-
-## ast, 2026-12-05T16:31:29+00:00
-
-- **Status:** done
-- **Units:** 39 translated, 37 on the first attempt, 0 failed
-- **Tests:** 6/6 after translation, 6/6 at the end
-- **Cost (Claude, notional on a subscription):** $0.92
-
-### Units
-
-| Unit | Ids | Orig. lines | Model | Attempts | Result |
-|---|---|---|---|---|---|
-| ast: src/main/java/ast/Assignment.java | 5 | 11 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ArrayLiteral.java | 6 | 18 | sonnet | 2 | PASS |
-| ast: src/main/java/ast/BlockCapture.java | 6 | 8 | haiku | 1 | PASS |
-| ast: src/main/java/ast/BlockExpression.java | 5 | 26 | haiku | 1 | PASS |
-| ast: src/main/java/ast/BlockStatement.java | 5 | 13 | haiku | 1 | PASS |
-| ast: src/main/java/ast/AstPackage.java | 19 | 341 | sonnet | 1 | PASS |
-| ast: src/main/java/ast/Boolean_.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ClassExpression.java | 5 | 21 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Comment.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ConditionalExpression.java | 6 | 30 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ContextCallExpression.java | 5 | 37 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ExceptionHandlingBlock.java | 5 | 16 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ExpressionList.java | 6 | 29 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ExpressionStatement.java | 5 | 10 | haiku | 1 | PASS |
-| ast: src/main/java/ast/FunctionLiteral.java | 6 | 32 | haiku | 1 | PASS |
-| ast: src/main/java/ast/FunctionParameter.java | 5 | 18 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Global.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/HashLiteral.java | 6 | 16 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Identifier.java | 7 | 7 | haiku | 1 | PASS |
-| ast: src/main/java/ast/IndexExpression.java | 5 | 17 | haiku | 1 | PASS |
-| ast: src/main/java/ast/InfixExpression.java | 7 | 19 | haiku | 1 | PASS |
-| ast: src/main/java/ast/InstanceVariable.java | 6 | 11 | haiku | 1 | PASS |
-| ast: src/main/java/ast/IntegerLiteral.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Keyword__FILE__.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/LoopExpression.java | 5 | 17 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ModuleExpression.java | 5 | 15 | haiku | 1 | PASS |
-| ast: src/main/java/ast/MultiAssignment.java | 6 | 20 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Nil.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/PrefixExpression.java | 5 | 12 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Program.java | 4 | 22 | haiku | 1 | PASS |
-| ast: src/main/java/ast/RescueBlock.java | 5 | 23 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ReturnStatement.java | 5 | 12 | haiku | 1 | PASS |
-| ast: src/main/java/ast/ScopedIdentifier.java | 6 | 12 | haiku | 1 | PASS |
-| ast: src/main/java/ast/StringLiteral.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/Self.java | 6 | 6 | sonnet | 2 | PASS |
-| ast: src/main/java/ast/SymbolLiteral.java | 6 | 6 | haiku | 1 | PASS |
-| ast: src/main/java/ast/VisitorFunc.java | 1 | 3 | haiku | 1 | PASS |
-| ast: src/main/java/ast/YieldExpression.java | 5 | 22 | haiku | 1 | PASS |
-| ast: src/main/java/ast/inspector.java | 1 | 6 | haiku | 1 | PASS |
+| token: src/main/java/goruby/token/Tokens.java | 4 | 97 | sonnet | 1 | PASS |
+| token: src/main/java/goruby/token/Token.java | 4 | 12 | haiku | 1 | PASS |
+| token: src/main/java/goruby/token/Type.java | 5 | 14 | haiku | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: CONVENTIONS.md says empty marker methods keep the `TODO` body, but the task says an empty Go body becomes an empty method with its stub removed. I followed the task for `expressionNode`. Sibling classes such as `ArrayLiteral` and `InfixExpression` still use the TODO body, so the two rules conflict and someone should decide which one applies.
-- Proposed rule: CONVENTIONS line 47 ("Empty methods ... still get the `TODO` body") conflicts with the task rule and the check. It should say that empty Go methods become empty Java methods.
-- Proposed rule: where the Go body is empty, the Java method has an empty body, not a `TODO` throw (as in `ArrayLiteral.java`). CONVENTIONS.md's "Empty methods still get the TODO body" line conflicts with this and may need changing.
+- Proposed rule: none. The conventions covered this case.
+- Proposed rule: none. The existing rules covered this case.
+
+## ast, 2026-12-06T04:42:40+00:00
+
+- **Status:** halted — 6 test(s) still fail: ast.TestString, ast.Test_Contains, ast.Test_Equal, ast.Test_Parent, ast.Test_Path, ast.Test_treeToList
+- **Units:** 38 translated, 38 on the first attempt, 0 failed
+- **Tests:** 0/6 after translation, 0/6 at the end
+- **Cost (Claude, notional on a subscription):** $1.57
+
+### Units
+
+| Unit | Ids | Orig. lines | Model | Attempts | Result |
+|---|---|---|---|---|---|
+| ast: src/main/java/goruby/ast/Assignment.java | 5 | 11 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ArrayLiteral.java | 6 | 18 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/BlockCapture.java | 6 | 8 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/BlockExpression.java | 5 | 26 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/BlockStatement.java | 5 | 13 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Boolean_.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Asts.java | 19 | 341 | sonnet | 1 | PASS |
+| ast: src/main/java/goruby/ast/ClassExpression.java | 5 | 21 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Comment.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ConditionalExpression.java | 6 | 30 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ContextCallExpression.java | 5 | 37 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ExceptionHandlingBlock.java | 5 | 16 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ExpressionList.java | 6 | 29 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ExpressionStatement.java | 5 | 10 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/FunctionLiteral.java | 6 | 32 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/FunctionParameter.java | 5 | 18 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Global.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/HashLiteral.java | 6 | 16 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Identifier.java | 7 | 7 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/IndexExpression.java | 5 | 17 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/InfixExpression.java | 7 | 19 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Inspector.java | 1 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/InstanceVariable.java | 6 | 11 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/IntegerLiteral.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/LoopExpression.java | 5 | 17 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ModuleExpression.java | 5 | 15 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/MultiAssignment.java | 6 | 20 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Nil.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/PrefixExpression.java | 5 | 12 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Program.java | 4 | 22 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/RescueBlock.java | 5 | 23 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ReturnStatement.java | 5 | 12 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/ScopedIdentifier.java | 6 | 12 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/Self.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/StringLiteral.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/SymbolLiteral.java | 6 | 6 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/VisitorFunc.java | 1 | 3 | haiku | 1 | PASS |
+| ast: src/main/java/goruby/ast/YieldExpression.java | 5 | 22 | haiku | 1 | PASS |
+
+### Repair round 1
+
+- **Repair round 1 (sonnet):** FAILED after 1 attempt(s), $0.21, 47 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: The only failing test is AstTest.testTreeToList. The translated treeToLinkedList (ast.treeToLinkedList) already matches the Go original: it walks via WalkEmit and keeps the non-nil nodes in order. The failure comes from the test's deepEqual helper, which first requires a.getClass() == b.getClass(). The test compares an ArrayList (expected) with a LinkedList (the return type of treeToLinkedList), so it fails before comparing any elements; both lists print identically. The return type must stay LinkedList, so no change to the translation can make this comparison pass. I also compared Walk, WalkEmit, Inspect, Contains, Path, Parent, Equal, compare, compareTrees, encloseInParensIfNeeded, and the String methods of Program, ExpressionStatement, Assignment and Identifier against the Go code, and they match.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.29, 32 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: The only failing test is AstTest.testTreeToList (the surefire report confirms this; the other listed tests fail only because the whole AstTest class is reported as failed). The translated treeToLinkedList matches Go's walk.go:70: it walks via WalkEmit, keeps the non-nil nodes in order and returns a LinkedList (the counterpart of Go's *list.List). The failure message shows the expected and actual lists print identically. The test's deepEqual helper returns false when a.getClass() != b.getClass(), and the test builds 'expected' as an ArrayList while 'actual' is declared as a LinkedList<Node> (the locked return type). A LinkedList can never have the class ArrayList, so no change to the translated code can make this test pass. In the Go test both sides are *list.List. The test needs fixing: build 'expected' as a LinkedList or compare element by element.
+```
+
+### Design decision (may change CONVENTIONS.md) round 1
+
+- **Design decision (may change CONVENTIONS.md) round 1 (opus):** FAILED after 1 attempt(s), $0.27, 33 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: Only AstTest.testTreeToList fails; the other AstTest tests are listed only because the whole class is reported as failed. The translated treeToLinkedList already behaves like Go's walk.go:70: same nodes in the same order, and the failure message shows identical lists. The mismatch is in the translated test: it builds `expected` as an ArrayList (Go uses list.New(), which should be a LinkedList) while `actual` must be a LinkedList (the test declares it as LinkedList<Node>), and its deepEqual helper rejects different classes (a.getClass() != b.getClass()) before comparing contents. No production code or convention change can make a LinkedList-typed value have class ArrayList. The rule `*list.List -> LinkedList<T>` is correct, and Path and its passing test depend on it. Fix needed in the test, by a person: build `expected` as `new LinkedList<>()` in AstTest.testTreeToList.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.18, 26 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: Only AstTest.testTreeToList fails; the other tests are listed because the whole AstTest class is reported as failed. ast.treeToLinkedList already matches Go walk.go:70: it walks via WalkEmit, keeps the non-nil nodes in order and returns a LinkedList<Node> (the counterpart of Go's *list.List). The failure message shows the same nodes in the same order. The mismatch is in the translated test: it builds `expected` as an ArrayList (Go uses list.New(), so it should be a LinkedList), and its deepEqual helper rejects any two objects whose getClass() differs, so ArrayList vs LinkedList always fails. The signature's LinkedList<Node> return type means no change to the code under test can make the classes match, and returning an ArrayList would no longer match Go. The test must be fixed by a person: build `expected` as a LinkedList, or stop comparing the concrete List class in deepEqual.
+```
+
+### Still failing
+
+- `ast.TestString`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Contains`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Equal`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Parent`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Path`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_treeToList`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+
+### Convention rules proposed by the agents (not applied; review them)
+
+- Proposed rule: none. The existing conventions covered this case.
 - Proposed rule: none.
-- Proposed rule: `reflect.DeepEqual`-style and `go/ast.Fprint` reflection output are approximated as above, and nodes emitted by a `<-chan Node` are replayed from an eagerly built list.
-- Proposed rule: the ast section of CONVENTIONS.md says empty marker methods "still get the TODO body", but the task says an empty Go body becomes an empty Java method. I followed the task. A person should decide which rule stands.
-- Proposed rule: CONVENTIONS says empty methods (like `expressionNode() {}`) get a `TODO` body, but the translated files and the task text both use an empty body. I followed the task and the existing files. Either the CONVENTIONS line should be changed to say empty bodies, or the translated siblings should be brought in line with it.
-- Proposed rule: CONVENTIONS.md line 47 says empty marker methods get the `TODO` body, but the translated `Assignment` and `BlockStatement` already use empty bodies and the task asks for empty methods; a person should decide which rule stands.
-- Proposed rule: for empty Go method bodies (marker methods such as `expressionNode() {}`), use an empty Java body, not the `TODO` throw, and state that in CONVENTIONS.md line 47 and line 31.
-- Proposed rule: for empty Go method bodies in translation, leave an empty Java method body (no TODO), which the task instructions require; the `ast` "Empty methods" rule describes the skeleton stage only.
-- Proposed rule: `CONVENTIONS.md` line 47 says empty Go methods still get the `TODO` body, but the task says empty Go functions become empty methods, and `Assignment.expressionNode` in this package already has an empty body. I followed the task and the existing code. A person should decide which rule stands, and the rule should be stated once.
-- Proposed rule: CONVENTIONS.md "Empty methods" should say that an original empty Go body becomes an empty Java method (no `TODO`), since the translated files already do this. This would resolve the conflict with the task text.
-- Proposed rule: CONVENTIONS.md line 47 says empty marker methods still get a `TODO` body, but the translated `ArrayLiteral` and the task rules both leave them empty. I followed `ArrayLiteral`; a person should decide which rule stands.
-- Proposed rule: for an empty Go method (`func (x *T) m() {}`), the Java method gets an empty body, not a TODO body, which is how `ast/Identifier.java` already does it. That would change the rule on line 47 of `CONVENTIONS.md`.
-- Proposed rule: CONVENTIONS.md line 47 says empty methods "still get the `TODO` body", but the task and the existing translated `ast` files use empty bodies for Go empty functions. A person should decide which rule stands and whether to update line 47.
-- Proposed rule: CONVENTIONS.md line 47 says empty methods keep a `TODO` body, but that conflicts with "no stubs left in your ids" and with the translated sibling `ClassExpression.expressionNode`, which is empty. I followed the sibling and the task's rule. A person should decide whether the convention is changed.
+- Proposed rule: none. The translation follows the existing conventions without a gap.
 - Proposed rule: none.
-- Proposed rule: CONVENTIONS.md says empty marker methods like `expressionNode() {}` still get the `TODO` body, but your task says an empty Go body becomes an empty method. I followed your task and the existing `InfixExpression` translation. A person should decide which rule stands.
-- Proposed rule: none. The file already follows the conventions; the null-list handling is a case the conventions do not spell out for a field typed as a `List` inside a method body.
+- Proposed rule: none. The existing conventions covered every case here.
 - Proposed rule: none.
-- Proposed rule: CONVENTIONS.md says empty Go methods get a `TODO` body, but this task's rules say an empty Go body becomes an empty method. I followed the task rules, which matches `PrefixExpression.expressionNode`.
-- Proposed rule: the `ast` convention says empty Go methods still get the `TODO` body, but your task says empty Go bodies become empty methods, and `Boolean_` already does that. I followed the task and `Boolean_`, so the convention text probably needs an update.
-- Proposed rule: CONVENTIONS.md line 47 ("Empty methods … still get the `TODO` body") contradicts the task instruction. The conventions should say that empty Go methods are translated as empty Java methods.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered every case here.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered every case here.
+- Proposed rule: a private static helper inside a marked method's block (after its marker) is the place for helpers that a translation needs, such as Go-style `%q` quoting, if several files need one; a shared utility would need a person to decide where it goes.
+- Proposed rule: none.
+- Proposed rule: none. The conventions covered everything this task needed.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none needed. The `expressionNode`/`literalNode` no-op bodies follow the existing "empty Go body becomes an empty method" convention.
+- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: none. Every case was covered by CONVENTIONS.md.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. I followed existing rules, including the `ExpressionList` style for the empty cases.
+- Proposed rule: none.
 - Proposed rule: none.
 - Proposed rule: none.
 
-## lexer, 2026-12-05T16:33:37+00:00
+## ast, 2026-12-06T08:36:35+00:00
+
+- **Status:** halted — 6 test(s) still fail: ast.TestString, ast.Test_Contains, ast.Test_Equal, ast.Test_Parent, ast.Test_Path, ast.Test_treeToList
+- **Units:** 0 translated, 0 on the first attempt, 0 failed
+- **Tests:** 0/6 after translation, 0/6 at the end
+- **Cost (Claude, notional on a subscription):** $0.92
+
+### Repair round 1
+
+- **Repair round 1 (sonnet):** FAILED after 1 attempt(s), $0.18, 42 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: The ast translation (Walk, WalkEmit, Inspect, Contains, Path, Parent, treeToLinkedList, Equal, compareTrees, compare) mirrors the Go original. The test log shows goruby.ast.AstTest running 14 tests with 0 failures; the output is cut off while the Evaluator tests start. The ast tests passed, so they were most likely not reported because a later test class or the harness broke the run. The only divergence is that Equal skips reflect.DeepEqual, which gives the same result because deeply equal trees produce equal walks and strings. No correct change to ast code exists.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.41, 43 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: The ast tests pass. The run log shows goruby.ast.AstTest with 14 tests and 0 failures/errors, and target/surefire-reports/TEST-goruby.ast.AstTest.xml lists testString, testEqual[1..9], testParent, testPath, testTreeToList and testContains all passing. The '// go: ast.<Test>' markers are in place. The output is cut off when EvaluatorTest starts, so the 'not reported' status comes from the harness (the run stopped or timed out in later classes, or results were not collected), not from a difference between the Java ast code and the Go original. The other report files show EvaluatorTest failing on the object.classes stub and InterpreterTest on the interpreter.New stub; those are unfinished other packages and cannot hide passing ast tests. No correct ast change exists. A person should check the harness's result collection, or run -Dtest=goruby.ast.AstTest on its own.
+```
+
+### Design decision (may change CONVENTIONS.md) round 1
+
+- **Design decision (may change CONVENTIONS.md) round 1 (opus):** FAILED after 1 attempt(s), $0.15, 27 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: No rule change is needed. The ast translation already behaves like the Go original: TEST-goruby.ast.AstTest.xml shows all 14 ast tests passing (testString, testEqual[1..9], testParent, testPath, testTreeToList, testContains), and the '// go: ast.Test*' markers are present. The 'not reported' status comes from the harness, which reads output that is cut off when EvaluatorTest starts. Every test in the evaluator, interpreter, lexer, object and parser classes errors (33/33, 10/10, 1/1, 91/91, 127/127). That is a separate problem in those packages or the harness, not a rule in CONVENTIONS.md that limits the ast code.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.17, 33 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: The ast translation already behaves like the Go original and the ast tests pass. The run output shows goruby.ast.AstTest with 14 tests, 0 failures and 0 errors. target/surefire-reports/TEST-goruby.ast.AstTest.xml lists testString, testEqual[1..9], testParent, testPath, testTreeToList and testContains all passing, and each test has its '// go: ast.<Test>' marker. The output the harness read stops when EvaluatorTest starts, so the 'did not run or was not reported' status comes from how results are collected, not from the ast code. The other packages (lexer, parser, object, evaluator, interpreter) fail with errors because they are still unimplemented 'TODO' placeholders. Those failures are quick, the run still finishes, and ast does not depend on those packages. No correct change exists in ast; a person should check how the harness reads or cuts off the test output.
+```
+
+### Still failing
+
+- `ast.TestString`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Contains`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Equal`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Parent`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_Path`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+- `ast.Test_treeToList`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+
+## ast, 2026-12-06T08:43:29+00:00
+
+- **Status:** done
+- **Units:** 0 translated, 0 on the first attempt, 0 failed
+- **Tests:** 6/6 after translation, 6/6 at the end
+- **Cost (Claude, notional on a subscription):** $0.00
+
+## lexer, 2026-12-06T08:45:08+00:00
 
 - **Status:** done
 - **Units:** 2 translated, 2 on the first attempt, 0 failed
 - **Tests:** 1/1 after translation, 1/1 at the end
-- **Cost (Claude, notional on a subscription):** $0.23
+- **Cost (Claude, notional on a subscription):** $0.21
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| lexer: src/main/java/lexer/Lexer.java | 8 | 50 | haiku | 1 | PASS |
-| lexer: src/main/java/lexer/LexerPackage.java | 14 | 320 | sonnet | 1 | PASS |
+| lexer: src/main/java/goruby/lexer/Lexer.java | 8 | 50 | haiku | 1 | PASS |
+| lexer: src/main/java/goruby/lexer/Lexers.java | 14 | 320 | sonnet | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: a `chan T` that Go closes after the producer finishes (`close(ch)`) is modelled by the producer's end state (the `state` field becoming `null`), not by a BlockingQueue close; the consumer throws the same panic Go would on a closed, empty channel. This is not in CONVENTIONS.md.
+- Proposed rule: a `String.format` `%c` argument that can be the `eof` sentinel (-1) is replaced with U+FFFD, as Go prints it.
 
-## parser, 2026-12-05T16:43:50+00:00
+## parser, 2026-12-06T08:53:24+00:00
 
-- **Status:** halted — 60 test(s) still fail: parser.ExampleParseExpr, parser.ExampleParseFile, parser.TestAssignment, parser.TestAssignmentOperator, parser.TestBlockCapture, parser.TestBlockExpression, parser.TestBlockExpressionParsing, parser.TestBlockParameterParsing, parser.TestBooleanExpression, parser.TestCallExpressionParameterParsing, parser.TestCallExpressionParsing, parser.TestConditionalExpression, parser.TestConditionalExpressionWithAlternative, parser.TestContextCallExpression, parser.TestExceptionHandling, parser.TestFunctionLiteralParsing, parser.TestFunctionParameterParsing, parser.TestGlobalAssignme
+- **Status:** done
 - **Units:** 8 translated, 8 on the first attempt, 0 failed
-- **Tests:** 2/62 after translation, 2/62 at the end
-- **Cost (Claude, notional on a subscription):** $1.85
-
-### Units
-
-| Unit | Ids | Orig. lines | Model | Attempts | Result |
-|---|---|---|---|---|---|
-| parser: src/main/java/parser/ParserPackage.java | 11 | 135 | sonnet | 1 | PASS |
-| parser: src/main/java/parser/Errors.java | 1 | 8 | haiku | 1 | PASS |
-| parser: src/main/java/parser/tokens.java | 1 | 7 | haiku | 1 | PASS |
-| parser: src/main/java/parser/unexpectedTokenError.java | 1 | 11 | haiku | 1 | PASS |
-| parser: src/main/java/parser/parser.java part 1/4 | 19 | 384 | sonnet | 1 | PASS |
-| parser: src/main/java/parser/parser.java part 2/4 | 25 | 399 | sonnet | 1 | PASS |
-| parser: src/main/java/parser/parser.java part 3/4 | 10 | 385 | sonnet | 1 | PASS |
-| parser: src/main/java/parser/parser.java part 4/4 | 12 | 118 | sonnet | 1 | PASS |
-
-### Repair round 1
-
-- **Repair round 1 (sonnet):** FAILED after 3 attempt(s), $0.33, 135 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Last attempt round 1
-
-- **Last attempt round 1 (opus):** FAILED after 3 attempt(s), $0.00, 20 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Still failing
-
-- `parser.ExampleParseExpr`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseE'
-- `parser.ExampleParseFile`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestAssignment`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestAssignmentOperator`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestBlockCapture`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseE'
-- `parser.TestBlockExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestBlockExpressionParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestBlockParameterParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestBooleanExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestCallExpressionParameterParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestCallExpressionParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseE'
-- `parser.TestConditionalExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestConditionalExpressionWithAlternative`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestContextCallExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestExceptionHandling`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestFunctionLiteralParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestFunctionParameterParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestGlobalAssignment`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestGlobalExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestIdentifierExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestInstanceVariable`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestIntegerLiteralExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestKeyword__FILE__`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestMain`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.TestNilExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestOperatorPrecedenceParsing`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParseComment`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParseHash`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParseMultiAssignment`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseE'
-- `parser.TestParsingArrayLiterals`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParsingClassExpressions`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParsingIndexExpressions`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParsingInfixExpressions`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParsingModuleExpressions`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestParsingPrefixExpressions`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestReturnStatements`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestScopedIdentifierExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestSelfExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestStringLiteralExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestSymbolExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestVariableExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestWhileExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.TestYieldExpression`: 'Unresolved compilation problem: \n The method addFile(String, int, int) is undefined for the type FileSet\n\njava.lang.Error: \nUnresolved compilation problem: \n\tThe method addFile(String, int, int) is undefined for the type FileSet\n\n\tat parser.parser.init(parser.java:36)\n\tat parser.ParserPackage.parseF'
-- `parser.checkParserErrors`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.compareFirstParserError`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.infix`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseMode`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseSource`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testArrayLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testBooleanLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testGlobal`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testHashLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testIdentifier`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testInfixExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testIntegerLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testLiteralExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testStringLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testSymbol`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-
-### Convention rules proposed by the agents (not applied; review them)
-
-- Proposed rule: `bytes.Buffer` as an `interface{}` source maps to `java.io.ByteArrayOutputStream`. A Go panic with a plain string maps to `IllegalStateException`.
-- Proposed rule: for `Error()` on a value whose static type is `error` (Java `Throwable`), call `toString()` when every error type in the package overrides `toString()` to return `error()`. Otherwise the rule is ambiguous for plain Java exceptions.
-- Proposed rule: a null Go slice passed to a helper that takes a Java `Collection` is replaced by an empty collection (not passed as `null`), because the Java `tokens` constructor cannot take `null`.
-- Proposed rule: Go stdlib stub classes (`go.token.File`, `FileSet`, `Position`) get the lowerCamelCase members that translated code calls. Their bodies throw `new Error("TODO: stub <Type>.<Method>")`, like the `cmd/girb` third-party stub rule.
-- Proposed rule: Go `%q` of a string → `"\"" + s + "\""` with `\` and `"` escaped; no further escaping.
-
-## parser, 2026-12-05T17:15:44+00:00
-
-- **Status:** halted — 18 test(s) still fail: parser.TestMain, parser.checkParserErrors, parser.compareFirstParserError, parser.infix, parser.parseExpression, parser.parseMode, parser.parseSource, parser.testArrayLiteral, parser.testBooleanLiteral, parser.testExpression, parser.testGlobal, parser.testHashLiteral, parser.testIdentifier, parser.testInfixExpression, parser.testIntegerLiteral, parser.testLiteralExpression, parser.testStringLiteral, parser.testSymbol
-- **Units:** 0 translated, 0 on the first attempt, 0 failed
-- **Tests:** 2/62 after translation, 44/62 at the end
-- **Cost (Claude, notional on a subscription):** $1.20
-
-### Repair round 1
-
-- **Repair round 1 (sonnet):** FAILED after 3 attempt(s), $0.18, 53 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Last attempt round 1
-
-- **Last attempt round 1 (opus):** PASS after 1 attempt(s), $0.76, 170 s
-
-**Fixed:** `parser.ExampleParseExpr`, `parser.ExampleParseFile`, `parser.TestAssignment`, `parser.TestAssignmentOperator`, `parser.TestBlockCapture`, `parser.TestBlockExpression`, `parser.TestBlockExpressionParsing`, `parser.TestBlockParameterParsing`, `parser.TestBooleanExpression`, `parser.TestCallExpressionParameterParsing`, `parser.TestCallExpressionParsing`, `parser.TestConditionalExpression`, `parser.TestConditionalExpressionWithAlternative`, `parser.TestContextCallExpression`, `parser.TestExceptionHandling`, `parser.TestFunctionLiteralParsing`, `parser.TestFunctionParameterParsing`, `parser.TestGlobalAssignment`, `parser.TestGlobalExpression`, `parser.TestIdentifierExpression`, `parser.TestInstanceVariable`, `parser.TestIntegerLiteralExpression`, `parser.TestKeyword__FILE__`, `parser.TestNilExpression`, `parser.TestOperatorPrecedenceParsing`, `parser.TestParseComment`, `parser.TestParseHash`, `parser.TestParseMultiAssignment`, `parser.TestParsingArrayLiterals`, `parser.TestParsingClassExpressions`, `parser.TestParsingIndexExpressions`, `parser.TestParsingInfixExpressions`, `parser.TestParsingModuleExpressions`, `parser.TestParsingPrefixExpressions`, `parser.TestReturnStatements`, `parser.TestScopedIdentifierExpression`, `parser.TestSelfExpression`, `parser.TestStringLiteralExpression`, `parser.TestSymbolExpression`, `parser.TestVariableExpression`, `parser.TestWhileExpression`, `parser.TestYieldExpression`
-
-**Diagnosis** (ids: `parser.parser.init`): The parser code matches Go, but the stand-ins for Go's go/token library (go.token.FileSet, File, Position; no markers) were empty, so parser.java did not compile: no FileSet.addFile, File.position/addLine/name, or Position.filename/line/column/isValid/string. I implemented them like Go's go/token: NewFileSet base 1, AddFile assigns the base and advances it by size+1, AddLine adds only increasing offsets below size, Position(p) returns the zero value for NoPos and otherwise clamps the offset like Go 1.21+ and finds line/column, Position.String formats file:line:col / line:col / '-', IsValid is line>0, and Position compares by value. No code inside parser ids changed.
-
-**Independent reviewer (never saw the tests):** accepted. The new FileSet.addFile, File.addLine/position/fixOffset/searchInts and Position.isValid/string follow Go's go/token logic (base handling, panics on invalid base/size, offset clamping, line/column lookup, string formatting). Nothing is added or swallowed, and the parser code is untouched.
-
-```diff
---- src/main/java/go/token/File.java before
-+++ src/main/java/go/token/File.java after
-@@ -1,6 +1,98 @@
- package go.token;
- 
--/** Stub for Go's {@code go/token.File}; only the type is needed so far (no marker: not part of the translated program). */
-+import java.util.ArrayList;
-+import java.util.List;
-+
-+/** Stand-in for Go's {@code go/token.File} (no marker: not part of the translated program). */
- public final class File {
--    public File() {}
-+    private final String name; // file name as provided to AddFile
-+    int base; // Pos value range for this file is [base...base+size]
-+    private final int size; // file size as provided to AddFile
-+    private final List<Integer> lines = new ArrayList<>(); // lines contains the offset of the first character for each line (the first entry is always 0)
-+
-+    public File() {
-+        this("", 0);
-+    }
-+
-+    File(String name, int size) {
-+        this.name = name;
-+        this.size = size;
-+        this.lines.add(0);
-+    }
-+
-+    /** Go's {@code (*File).Name}. */
-+    public String name() {
-+        return name;
-+    }
-+
-+    /** Go's {@code (*File).Base}. */
-+    public int base() {
-+        return base;
-+    }
-+
-+    /** Go's {@code (*File).Size}. */
-+    public int size() {
-+        return size;
-+    }
-+
-+    /** Go's {@code (*File).LineCount}. */
-+    public synchronized int lineCount() {
-+        return lines.size();
-+    }
-+
-+    /**
-+     * Go's {@code (*File).AddLine}: adds the line offset for a new line. The line offset
-+     * must be larger than the offset for the previous line and smaller than the file size;
-+     * otherwise the line offset is ignored.
-+     */
-+    public synchronized void addLine(int offset) {
-+        int i = lines.size();
-+        if ((i == 0 || lines.get(i - 1) < offset) && offset < size) {
-+            lines.add(offset);
-+        }
-+    }
-+
-+    /** Go's {@code (*File).Position} (= {@code PositionFor(p, true)}; no line directives here). */
-+    public Position position(int p) {
-+        Position pos = new Position();
-+        if (p != 0) { // p != NoPos
-+            int offset = fixOffset(p - base);
-+            pos.offset = offset;
-+            synchronized (this) {
-+                pos.filename = name;
-+                int i = searchInts(lines, offset);
-+                if (i >= 0) {
-+                    pos.line = i + 1;
-+                    pos.column = offset - lines.get(i) + 1;
-+                }
-+            }
-+        }
-+        return pos;
-+    }
-+
-+    /** Go's {@code (*File).fixOffset}: clamps an out-of-range offset to [0, size]. */
-+    private int fixOffset(int offset) {
-+        if (offset < 0) {
-+            return 0;
-+        }
-+        if (offset > size) {
-+            return size;
-+        }
-+        return offset;
-+    }
-+
-+    /** Go's {@code searchInts}: index of the last entry {@code <= x}, or -1. */
-+    private static int searchInts(List<Integer> a, int x) {
-+        int i = 0;
-+        int j = a.size();
-+        while (i < j) {
-+            int h = i + (j - i) / 2;
-+            if (a.get(h) <= x) {
-+                i = h + 1;
-+            } else {
-+                j = h;
-+            }
-+        }
-+        return i - 1;
-+    }
- }
-
---- src/main/java/go/token/FileSet.java before
-+++ src/main/java/go/token/FileSet.java after
-@@ -1,6 +1,44 @@
- package go.token;
- 
--/** Stub for Go's {@code go/token.FileSet} (no marker: not part of the translated program). */
-+import java.util.ArrayList;
-+import java.util.List;
-+
-+/**
-+ * Stand-in for Go's {@code go/token.FileSet} (no marker: not part of the translated program).
-+ * {@code new FileSet()} corresponds to {@code token.NewFileSet()}: the base starts at 1.
-+ */
- public final class FileSet {
-+    private int base = 1; // base offset for the next file
-+    private final List<File> files = new ArrayList<>();
-+
-     public FileSet() {}
-+
-+    /** Go's {@code (*FileSet).Base}. */
-+    public synchronized int base() {
-+        return base;
-+    }
-+
-+    /** Go's {@code (*FileSet).AddFile}. */
-+    public synchronized File addFile(String filename, int base, int size) {
-+        File f = new File(filename, size);
-+        if (base < 0) {
-+            base = this.base;
-+        }
-+        if (base < this.base) {
-+            throw new IllegalStateException(String.format("invalid base %d (should be >= %d)", base, this.base));
-+        }
-+        f.base = base;
-+        if (size < 0) {
-+            throw new IllegalStateException(String.format("invalid size %d (should be >= 0)", size));
-+        }
-+        // base >= s.base && size >= 0
-+        base += size + 1; // +1 because EOF also has a position
-+        if (base < 0) {
-+            throw new IllegalStateException("token.Pos offset overflow (> 2G of source code in file set)");
-+        }
-+        // add the file to the file set
-+        this.base = base;
-+        files.add(f);
-+        return f;
-+    }
- }
-
---- src/main/java/go/token/Position.java before
-+++ src/main/java/go/token/Position.java after
-@@ -1,6 +1,55 @@
- package go.token;
- 
--/** Stub for Go's {@code go/token.Position} (no marker: not part of the translated program). */
-+import java.util.Objects;
-+
-+/**
-+ * Stand-in for Go's {@code go/token.Position} (no marker: not part of the translated program).
-+ * A Go value struct: value equality.
-+ */
- public final class Position {
-+    public String filename = ""; // filename, if any
-+    public int offset = 0; // offset, starting at 0
-+    public int line = 0; // line number, starting at 1
-+    public int column = 0; // column number, starting at 1 (byte count)
-+
-     public Position() {}
-+
-+    /** Go's {@code (*Position).IsValid}. */
-+    public boolean isValid() {
-+        return line > 0;
-+    }
-+
-+    /** Go's {@code Position.String}: file:line:column, file:line, line:column, line, file or "-". */
-+    public String string() {
-+        String s = filename;
-+        if (isValid()) {
-+            if (!s.isEmpty()) {
-+                s += ":";
-+            }
-+            s += Integer.toString(line);
-+            if (column != 0) {
-+                s += ":" + column;
-+            }
-+        }
-+        if (s.isEmpty()) {
-+            s = "-";
-+        }
-+        return s;
-+    }
-+
-+    @Override
-+    public String toString() {
-+        return string();
-+    }
-+
-+    @Override
-+    public boolean equals(Object o) {
-+        return o instanceof Position p && filename.equals(p.filename) && offset == p.offset
-+            && line == p.line && column == p.column;
-+    }
-+
-+    @Override
-+    public int hashCode() {
-+        return Objects.hash(filename, offset, line, column);
-+    }
- }
-
-```
-
-### Last attempt round 2
-
-- **Last attempt round 2 (opus):** FAILED after 3 attempt(s), $0.27, 65 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Still failing
-
-- `parser.TestMain`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.checkParserErrors`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.compareFirstParserError`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.infix`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseMode`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.parseSource`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testArrayLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testBooleanLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testGlobal`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testHashLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testIdentifier`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testInfixExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testIntegerLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testLiteralExpression`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testStringLiteral`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-- `parser.testSymbol`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
-
-## parser, 2026-12-05T17:17:54+00:00
-
-- **Status:** done
-- **Units:** 0 translated, 0 on the first attempt, 0 failed
 - **Tests:** 44/44 after translation, 44/44 at the end
-- **Cost (Claude, notional on a subscription):** $0.00
-
-## object, 2026-12-05T17:47:26+00:00
-
-- **Status:** halted — 1 test(s) still fail: object.TestModuleAppendFeatures
-- **Units:** 47 translated, 45 on the first attempt, 0 failed
-- **Tests:** 71/80 after translation, 79/80 at the end
-- **Cost (Claude, notional on a subscription):** $5.20
+- **Cost (Claude, notional on a subscription):** $1.62
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| object: src/main/java/object/ObjectPackage.java part 1/4 | 68 | 400 | sonnet | 1 | PASS |
-| object: src/main/java/object/Boolean_.java | 4 | 17 | haiku | 1 | PASS |
-| object: src/main/java/object/ArgumentError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/Array.java | 4 | 16 | haiku | 1 | PASS |
-| object: src/main/java/object/Exception_.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/File.java | 3 | 5 | haiku | 1 | PASS |
-| object: src/main/java/object/Function.java | 6 | 82 | sonnet | 1 | PASS |
-| object: src/main/java/object/FunctionParameter.java | 1 | 9 | haiku | 1 | PASS |
-| object: src/main/java/object/Integer_.java | 4 | 6 | haiku | 1 | PASS |
-| object: src/main/java/object/Hash.java | 8 | 40 | haiku | 1 | PASS |
-| object: src/main/java/object/LocalJumpError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/LoadError.java | 5 | 7 | sonnet | 2 | PASS |
-| object: src/main/java/object/Module_.java | 5 | 16 | haiku | 1 | PASS |
-| object: src/main/java/object/NameError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/NoMethodError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/NotImplementedError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/Object_.java | 3 | 3 | haiku | 1 | PASS |
-| object: src/main/java/object/Proc.java | 5 | 39 | sonnet | 1 | PASS |
-| object: src/main/java/object/ReturnValue.java | 3 | 3 | haiku | 1 | PASS |
-| object: src/main/java/object/ObjectPackage.java part 2/4 | 41 | 396 | sonnet | 1 | PASS |
-| object: src/main/java/object/RuntimeError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/ScriptError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/Self.java | 2 | 2 | haiku | 1 | PASS |
-| object: src/main/java/object/StandardError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/ObjectPackage.java part 3/4 | 28 | 392 | sonnet | 1 | PASS |
-| object: src/main/java/object/String_.java | 4 | 8 | haiku | 1 | PASS |
-| object: src/main/java/object/Symbol.java | 4 | 8 | haiku | 1 | PASS |
-| object: src/main/java/object/SyntaxError.java | 6 | 8 | haiku | 1 | PASS |
-| object: src/main/java/object/TypeError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/ZeroDivisionError.java | 5 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/ObjectPackage.java part 4/4 | 26 | 318 | sonnet | 1 | PASS |
-| object: src/main/java/object/basicObject.java | 3 | 6 | haiku | 1 | PASS |
-| object: src/main/java/object/callContext_.java | 3 | 5 | haiku | 1 | PASS |
-| object: src/main/java/object/classInstance.java | 3 | 3 | haiku | 1 | PASS |
-| object: src/main/java/object/class_.java | 9 | 28 | haiku | 1 | PASS |
-| object: src/main/java/object/eigenclass.java | 8 | 27 | haiku | 1 | PASS |
-| object: src/main/java/object/envEntryInfo_.java | 2 | 2 | haiku | 1 | PASS |
-| object: src/main/java/object/extendedObject.java | 2 | 4 | haiku | 1 | PASS |
-| object: src/main/java/object/environment_.java | 10 | 51 | haiku | 1 | PASS |
-| object: src/main/java/object/functionParameters.java | 4 | 38 | haiku | 1 | PASS |
-| object: src/main/java/object/hashKey.java | 1 | 3 | haiku | 1 | PASS |
-| object: src/main/java/object/method.java | 2 | 4 | sonnet | 1 | PASS |
-| object: src/main/java/object/localVariableGuard.java | 6 | 36 | haiku | 1 | PASS |
-| object: src/main/java/object/methodSet_.java | 3 | 14 | haiku | 1 | PASS |
-| object: src/main/java/object/mixin.java | 1 | 13 | haiku | 1 | PASS |
-| object: src/main/java/object/objects.java | 1 | 7 | haiku | 1 | PASS |
-| object: src/main/java/object/nilObject.java | 3 | 3 | sonnet | 2 | PASS |
-
-### Repair round 1
-
-- **Repair round 1 (sonnet):** PASS after 1 attempt(s), $0.14, 80 s
-
-**Fixed:** `object.TestArrayPush`, `object.TestFunctionCall`
-
-**Diagnosis** (ids: `object.arrayPush`, `object.arrayUnshift`, `object.Function.Call`, `object.Function.populateParameters`): Go nil slices behave as empty; the Java translation threw NullPointerException when Array.elements or Function.parameters was null (new ArrayList<>(null) / addAll(null)). Added null guards treating null as an empty list in arrayPush, arrayUnshift, Function.Call and Function.populateParameters.
-
-**Independent reviewer (never saw the tests):** accepted. A nil Go slice behaves as empty in append, len and range, so treating null as an empty list in arrayPush, arrayUnshift, Function.Call and populateParameters mirrors the original. It adds no new behaviour and swallows no errors; a nil array receiver still fails in both versions.
-
-```diff
---- src/main/java/object/Function.java before
-+++ src/main/java/object/Function.java after
-@@ -26,6 +26,10 @@
-         Proc block = extracted.v0();
-         List<RubyObject> arguments = extracted.v1();
-         functionParameters declared = new functionParameters();
-+        // a nil slice in Go behaves like an empty one
-+        if (parameters == null) {
-+            parameters = new java.util.ArrayList<>();
-+        }
-         declared.addAll(parameters);
-         int defaultParams = declared.defaultParamCount();
-         if (arguments.size() < parameters.size() - defaultParams || arguments.size() > parameters.size()) {
-@@ -46,6 +50,9 @@
- 
-     // go: object.Function.populateParameters
-     Map<String, RubyObject> populateParameters(List<RubyObject> args) {
-+        if (parameters == null) {
-+            parameters = new java.util.ArrayList<>();
-+        }
-         if (args.size() > parameters.size()) {
-             throw ObjectPackage.newWrongNumberOfArgumentsError(parameters.size(), args.size());
-         }
-
---- src/main/java/object/ObjectPackage.java before
-+++ src/main/java/object/ObjectPackage.java after
-@@ -796,7 +796,8 @@
-     // go: object.arrayPush
-     static RubyObject arrayPush(CallContext context, RubyObject... args) {
-         Array array = context.receiver() instanceof Array a ? a : null;
--        List<RubyObject> elements = new ArrayList<>(array.elements);
-+        // a nil slice in Go behaves like an empty one
-+        List<RubyObject> elements = array.elements == null ? new ArrayList<>() : new ArrayList<>(array.elements);
-         elements.addAll(Arrays.asList(args));
-         array.elements = elements;
-         return array;
-@@ -806,7 +807,9 @@
-     static RubyObject arrayUnshift(CallContext context, RubyObject... args) {
-         Array array = context.receiver() instanceof Array a ? a : null;
-         List<RubyObject> elements = new ArrayList<>(Arrays.asList(args));
--        elements.addAll(array.elements);
-+        if (array.elements != null) {
-+            elements.addAll(array.elements);
-+        }
-         array.elements = elements;
-         return array;
-     }
-
-```
-
-### Repair round 2
-
-- **Repair round 2 (sonnet):** FAILED after 3 attempt(s), $0.13, 48 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Last attempt round 1
-
-- **Last attempt round 1 (opus):** PASS after 3 attempt(s), $1.44, 292 s
-
-**Fixed:** `object.TestAddMethod`, `object.TestKernelMethods`, `object.TestKernelRaise`, `object.TestModuleInclude`, `object.TestNewClass`, `object.Test_stringify`
-
-**Diagnosis** (ids: `object.eigenclass.Inspect`, `object.eigenclass.Class`, `object.eigenclass.Methods`, `object.eigenclass.SuperClass`, `object.eigenclass.New`, `object.eigenclass.Name`, `object.eigenclass.addMethod`, `object.AddMethod`): The eigenclass methods were TODO stubs that threw java.lang.Error, so everything that reads or extends an eigenclass method set failed. They now follow eigenclass.go: Methods returns the method set; addMethod calls methods.Set(name, method); Class and SuperClass return wrappedClass, or classClass/objectClass if it is nil; Inspect uses the wrapped class's Inspect, otherwise "(singleton class)"; New and Name pass through to wrappedClass. Also, AddMethod used Java instanceof extendableRubyObject, which only extendedObject implements, while Go's interface assertion is structural and matches class, Module and eigenclass too. So classes and modules were wrongly wrapped in a new extendedObject. Now any RubyObject that implements extendable (RubyObject plus addMethod, the same as extendableRubyObject) is extended in place, and only other objects get an extendedObject with an eigenclass, as in Go.
-
-**Independent reviewer (never saw the tests):** accepted. The eigenclass methods now mirror eigenclass.go: Inspect, Class, SuperClass, Methods, New, Name and addMethod each return or delegate as the Go does, including the nil-wrappedClass fallbacks. AddMethod now extends in place any object that implements the `extendable` interface, matching Go's structural assertion, and wraps only other objects in an extendedObject. This relies on the diagnosis that classes, Modules and eigenclasses implement `extendable`, which the diff does not show.
-
-```diff
---- src/main/java/object/ObjectPackage.java before
-+++ src/main/java/object/ObjectPackage.java after
-@@ -2015,9 +2015,11 @@
-         if (contextIsSelf) {
-             objectToExtend = self.rubyObject;
-         }
--        extendableRubyObject extended;
--        if (objectToExtend instanceof extendableRubyObject e) {
--            extended = e;
-+        // Go's interface assertion is structural: any RubyObject with an addMethod
-+        // (class, Module, eigenclass, extendedObject) satisfies extendableRubyObject.
-+        RubyObject extended;
-+        if (objectToExtend instanceof extendable) {
-+            extended = objectToExtend;
-         } else {
-             extendedObject eo = new extendedObject();
-             eo.rubyObject = objectToExtend;
-@@ -2025,7 +2027,7 @@
-             eo.environment = newEnvironment();
-             extended = eo;
-         }
--        extended.addMethod(methodName, method);
-+        ((extendable) extended).addMethod(methodName, method);
-         if (contextIsSelf) {
-             self.rubyObject = extended;
-             return self;
-
---- src/main/java/object/eigenclass.java before
-+++ src/main/java/object/eigenclass.java after
-@@ -11,8 +11,8 @@
- 
-     // go: object.eigenclass.Inspect
-     public String inspect() {
--        if (wrappedClass != null) {
--            return ((RubyClassObject) wrappedClass).inspect();
-+        if (this.wrappedClass != null) {
-+            return ((RubyClassObject) this.wrappedClass).inspect();
-         }
-         return "(singleton class)";
-     }
-@@ -24,38 +24,38 @@
- 
-     // go: object.eigenclass.Class
-     public RubyClass class_() {
--        if (wrappedClass != null) {
--            return wrappedClass;
-+        if (this.wrappedClass != null) {
-+            return this.wrappedClass;
-         }
-         return ObjectPackage.classClass;
-     }
- 
-     // go: object.eigenclass.Methods
-     public MethodSet methods() {
--        return methods;
-+        return this.methods;
-     }
- 
-     // go: object.eigenclass.SuperClass
-     public RubyClass superClass() {
--        if (wrappedClass != null) {
--            return wrappedClass;
-+        if (this.wrappedClass != null) {
-+            return this.wrappedClass;
-         }
-         return ObjectPackage.objectClass;
-     }
- 
-     // go: object.eigenclass.New
-     public RubyObject new_(RubyObject... args) {
--        return wrappedClass.new_(args);
-+        return this.wrappedClass.new_(args);
-     }
- 
-     // go: object.eigenclass.Name
-     public String name() {
--        return wrappedClass.name();
-+        return this.wrappedClass.name();
-     }
- 
-     // go: object.eigenclass.addMethod
-     public void addMethod(String name, RubyMethod method) {
--        methods.set(name, method);
-+        this.methods.set(name, method);
-     }
- 
-     // Promoted methods of the embedded Environment (no Go declaration of their own).
-
-```
-
-### Last attempt round 2
-
-- **Last attempt round 2 (opus):** FAILED after 3 attempt(s), $0.44, 90 s
-
-No change accepted. Last check:
-```
-You changed nothing.
-```
-
-### Still failing
-
-- `object.TestModuleAppendFeatures`: 'Expected method a to be within module class ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: Expected method a to be within module class ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.j'
+| parser: src/main/java/goruby/parser/Parsers.java | 11 | 135 | sonnet | 1 | PASS |
+| parser: src/main/java/goruby/parser/Errors.java | 1 | 8 | haiku | 1 | PASS |
+| parser: src/main/java/goruby/parser/Tokens.java | 1 | 7 | haiku | 1 | PASS |
+| parser: src/main/java/goruby/parser/UnexpectedTokenError.java | 1 | 11 | haiku | 1 | PASS |
+| parser: src/main/java/goruby/parser/Parser.java part 1/4 | 19 | 384 | sonnet | 1 | PASS |
+| parser: src/main/java/goruby/parser/Parser.java part 2/4 | 25 | 399 | sonnet | 1 | PASS |
+| parser: src/main/java/goruby/parser/Parser.java part 3/4 | 10 | 385 | sonnet | 1 | PASS |
+| parser: src/main/java/goruby/parser/Parser.java part 4/4 | 12 | 118 | sonnet | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: none. The existing conventions covered this case.
-- Proposed rule: none. The existing `ArgumentError` pattern covered every case here.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none. The `%q` quoting is already done the same way in `ast/HashLiteral.java`, so it is not a new rule.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none.
+- Proposed rule: Go `strings.NewReplacer` stored in a var typed `Object` -> a `UnaryOperator<String>` lambda, with callers casting it.
 - Proposed rule: none.
 - Proposed rule: none. The existing conventions covered this case.
-- Proposed rule: none.
-- Proposed rule: none. The translation follows existing rules as written.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none needed.
-- Proposed rule: none. The existing conventions cover these cases.
-- Proposed rule: none. The existing conventions covered every case here.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none. The skeleton's `class_` field name already follows the object-package collision rule for the Go field `class`.
-- Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: none. I used UTF-8 for the type string bytes; the conventions don't cover string-to-byte encoding, and the type names are ASCII in practice.
-- Proposed rule: none.
-- Proposed rule: none. The existing comma-ok and nil-map rules already covered these cases.
-- Proposed rule: none.
-- Proposed rule: a Go `fmt.Sprintf("%s", slice)` of a `[]string` becomes `"[" + String.join(" ", list) + "]"` (Go's `%s` on a slice prints `[e1 e2 …]`).
+- Proposed rule: a Go std `Position` stored in a struct whose `String()` is needed by a translated method is inlined at the call site, since the `goruby.gotoken` stub carries only public fields and no methods.
+- Proposed rule: Go `errors.Errorf`/`fmt.Errorf` calls used as an error value, and `errors.WithStack(err)`, translate to `IllegalStateException(msg)` and the plain `err`. Neither rule exists yet in CONVENTIONS.md.
+- Proposed rule: Go `strconv.ParseInt(s, 0, 64)` -> a private helper that mimics base-0 prefix detection and throws `NumberFormatException`, caught where Go checks `err != nil`.
 - Proposed rule: none.
 
-## object, 2026-12-05T18:18:14+00:00
+## object, 2026-12-06T09:16:32+00:00
 
-- **Status:** done
-- **Units:** 0 translated, 0 on the first attempt, 0 failed
-- **Tests:** 79/80 after translation, 80/80 at the end
-- **Cost (Claude, notional on a subscription):** $0.22
+- **Status:** halted — 1 test(s) still fail: object.TestClassSuperclass
+- **Units:** 47 translated, 47 on the first attempt, 0 failed
+- **Tests:** 77/80 after translation, 79/80 at the end
+- **Cost (Claude, notional on a subscription):** $3.63
+
+### Units
+
+| Unit | Ids | Orig. lines | Model | Attempts | Result |
+|---|---|---|---|---|---|
+| object: src/main/java/goruby/object/Objects.java part 1/4 | 68 | 399 | sonnet | 1 | PASS |
+| object: src/main/java/goruby/object/BasicObject.java | 3 | 6 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Array.java | 4 | 16 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/ArgumentError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/CallContext_.java | 3 | 5 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Boolean_.java | 4 | 17 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/ClassInstance.java | 3 | 3 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/EnvEntryInfo_.java | 2 | 2 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Class_.java | 9 | 28 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Eigenclass.java | 8 | 27 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Exception_.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/ExtendedObject.java | 2 | 4 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Environment_.java | 10 | 51 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/File.java | 3 | 5 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/FunctionParameter.java | 1 | 9 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Function.java | 6 | 82 | sonnet | 1 | PASS |
+| object: src/main/java/goruby/object/FunctionParameters.java | 4 | 38 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/HashKey.java | 1 | 3 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Hash.java | 8 | 40 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Integer_.java | 4 | 6 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/LoadError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/LocalJumpError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Method.java | 2 | 4 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/LocalVariableGuard.java | 6 | 36 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/MethodSet_.java | 3 | 14 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Mixin.java | 1 | 13 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Module_.java | 5 | 16 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/NameError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/NilObject.java | 3 | 3 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/NoMethodError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/NotImplementedError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Object_.java | 3 | 3 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Objects_.java | 1 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Proc.java | 5 | 39 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/ReturnValue.java | 3 | 3 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/RuntimeError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Objects.java part 2/4 | 40 | 393 | sonnet | 1 | PASS |
+| object: src/main/java/goruby/object/ScriptError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Self.java | 2 | 2 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/StandardError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/String_.java | 4 | 8 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Symbol.java | 4 | 8 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Objects.java part 3/4 | 28 | 392 | sonnet | 1 | PASS |
+| object: src/main/java/goruby/object/SyntaxError.java | 6 | 8 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/TypeError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/ZeroDivisionError.java | 5 | 7 | haiku | 1 | PASS |
+| object: src/main/java/goruby/object/Objects.java part 4/4 | 26 | 318 | sonnet | 1 | PASS |
 
 ### Repair round 1
 
-- **Repair round 1 (sonnet):** PASS after 1 attempt(s), $0.22, 94 s
+- **Repair round 1 (sonnet):** PASS after 1 attempt(s), $0.30, 107 s
 
-**Fixed:** `object.TestModuleAppendFeatures`
+**Fixed:** `object.TestKernelRaise`, `object.TestModuleAppendFeatures`
 
-**Diagnosis** (ids: `object.methodSet.Get`): Go's methodSet.Get returns ok=true for any present key, even when the stored RubyMethod is nil. The Java version used Optional.ofNullable, so nil-valued entries looked absent. It now uses containsKey to decide presence, and returns a placeholder method that throws if called for a present nil entry.
+**Diagnosis** (ids: `object.methodSet.Get`, `object.methodSet.GetAll`): Go's methodSet.Get does `m.methods[name]` with an ok flag: a nil map is empty and never panics, and a present key with a nil value counts as found. The Java translation used Optional.ofNullable(methods.get(name)) and dereferenced a null map. That threw a NullPointerException for exception classes built with null method maps, which kernelRaise turned into a TypeError. It also reported nil-valued methods copied by moduleAppendFeatures as missing. Get now returns empty for a null map or absent key, and returns a present entry (a nil-method placeholder for a null value) when the key exists. GetAll now tolerates a null map, as ranging over a nil map does in Go.
 
-**Independent reviewer (never saw the tests):** accepted. Presence is now decided by containsKey, matching Go's ok semantics for a present nil entry. The placeholder throws on use, mirroring Go's nil-method panic. Absent keys and a null map still return empty, as in the original.
+**Independent reviewer (never saw the tests):** accepted. get() now matches Go's comma-ok lookup: a null map or absent key yields empty, and a present key with a null value is reported as found, using a placeholder that fails when used, like a nil interface would. getAll() tolerates a null map, as ranging over a nil map does in Go.
 
 ```diff
---- src/main/java/object/methodSet_.java before
-+++ src/main/java/object/methodSet_.java after
-@@ -22,7 +22,28 @@
-         if (methods == null) {
-             return Optional.empty();
+--- src/main/java/goruby/object/MethodSet_.java before
++++ src/main/java/goruby/object/MethodSet_.java after
+@@ -10,6 +10,9 @@
+     @Override
+     public Map<String, RubyMethod> getAll() {
+         Map<String, RubyMethod> copy = new LinkedHashMap<>();
++        if (methods == null) {
++            return copy;
++        }
+         for (Map.Entry<String, RubyMethod> e : methods.entrySet()) {
+             copy.put(e.getKey(), e.getValue());
          }
+@@ -19,7 +22,26 @@
+     // go: object.methodSet.Get
+     @Override
+     public Optional<RubyMethod> get(String name) {
 -        return Optional.ofNullable(methods.get(name));
-+        // Go: method, ok := m.methods[name] -- ok is true for a present key even if
-+        // its value is nil. Optional cannot hold null, so a present nil entry is
-+        // reported as a present placeholder method that fails if it is ever called
-+        // (calling a nil RubyMethod panics in Go).
++        // Go: `method, ok := m.methods[name]`; a nil map is empty, a present key with a nil value is ok.
++        if (methods == null || !methods.containsKey(name)) {
++            return Optional.empty();
++        }
 +        RubyMethod method = methods.get(name);
 +        if (method == null) {
-+            if (!methods.containsKey(name)) {
-+                return Optional.empty();
-+            }
-+            method = new RubyMethod() {
++            // Optional cannot hold null: stand in for a nil interface value, which panics when used.
++            return Optional.of(new RubyMethod() {
 +                @Override
 +                public RubyObject call(CallContext context, RubyObject... args) {
-+                    throw new NullPointerException("nil method " + name);
++                    throw new NullPointerException("nil RubyMethod");
 +                }
 +
 +                @Override
-+                public int visibility() {
-+                    throw new NullPointerException("nil method " + name);
++                public MethodVisibility visibility() {
++                    throw new NullPointerException("nil RubyMethod");
 +                }
-+            };
++            });
 +        }
 +        return Optional.of(method);
      }
@@ -840,87 +366,122 @@ You changed nothing.
 
 ```
 
-## evaluator, 2026-12-05T18:51:34+00:00
+### Repair round 2
 
-- **Status:** halted — 1 test(s) still fail: evaluator.TestInstanceVariable
+- **Repair round 2 (sonnet):** FAILED after 1 attempt(s), $0.15, 41 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: Java classSuperclass, Class_.superClass, Eigenclass.superClass, Mixin.superClass and the basicObjectClass initialization all match the Go original in class.go, eigenclass.go and basic_object.go. The existing surefire report shows ObjectTest.testClassSuperclass passing (91 run, 0 failures). The test is missing from the failing run because EvaluatorTest fails 33 of 33 with 'UnsupportedOperationException: TODO: evaluator.Eval', an unimplemented stub in the evaluator package, and the run seems to end there. No object-package change is correct.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.16, 32 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: No translation difference. ObjectTest.testClassSuperclass runs and passes: the surefire XML lists both testClassSuperClass and testClassSuperclass as passing, with 91 tests run and 0 failures. The Go package has two tests whose names differ only in case, TestClassSuperClass and TestClassSuperclass. agent/pipeline/junit.py name_key lowercases names and removes underscores, so both become 'testclasssuperclass', and every matching result goes to cands[0] (object.TestClassSuperClass). object.TestClassSuperclass therefore never gets a result and shows as 'did not run'. The EvaluatorTest errors ('TODO: evaluator.Eval') come from the untranslated evaluator package and are unrelated. The harness matching needs to be fixed, for example by preferring an exact case-sensitive match; no change to the Java code is correct.
+```
+
+### Design decision (may change CONVENTIONS.md) round 1
+
+- **Design decision (may change CONVENTIONS.md) round 1 (opus):** FAILED after 1 attempt(s), $0.11, 23 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: No translation difference. ObjectTest.testClassSuperclass runs and passes: the surefire XML lists both testClassSuperClass and testClassSuperclass as passing, with 91 tests run and 0 failures. The Go package has two tests whose names differ only in case, TestClassSuperClass and TestClassSuperclass. agent/pipeline/junit.py name_key lowercases names and removes underscores, so both become 'testclasssuperclass' and one of them is reported as not run. The Java classSuperclass, class/eigenclass/mixin SuperClass and the basicObjectClass setup match class.go, eigenclass.go and basic_object.go. No rule in CONVENTIONS.md is involved. The fix is in the harness: name_key should prefer an exact, case-sensitive match before the normalized one.
+```
+
+### Last attempt round 1
+
+- **Last attempt round 1 (opus):** FAILED after 1 attempt(s), $0.16, 27 s
+
+No change accepted. Last check:
+```
+The agent found nothing to change: No translation difference. ObjectTest.testClassSuperclass runs and passes: TEST-goruby.object.ObjectTest.xml shows 91 tests, 0 failures, 0 errors, and lists both testClassSuperClass (line 69) and testClassSuperclass (line 72) as passing. The Go package has two tests whose names differ only in case, TestClassSuperClass and TestClassSuperclass. agent/pipeline/junit.py name_key (name.replace('_','').lower()) maps both to 'testclasssuperclass', so they collide and one is reported as 'did not run'. The output quoted in the task is EvaluatorTest failing 33/33 with 'UnsupportedOperationException: TODO: evaluator.Eval', an untranslated part of the evaluator package that is unrelated to object. The fix belongs in the test-result matching (case-sensitive name keys), not in the object package code.
+```
+
+### Still failing
+
+- `object.TestClassSuperclass`: 'the test did not run or was not reported. Start of the test output:\n[INFO] Scanning for projects...\n[INFO] \n[INFO] ---------------------------< goruby:goruby >----------------------------\n[INFO] Building goruby 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]--------'
+
+### Convention rules proposed by the agents (not applied; review them)
+
+- Proposed rule: Package-level class vars that other vars depend on out of textual order are non-final `static` fields. Each is assigned by a memoized `xxxInit()` that first triggers its dependencies. This mirrors Go's dependency-ordered package init.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. I followed the existing conventions for `Type`, `Class` and the Go `Error()` method.
+- Proposed rule: none. The existing conventions covered this case, including the `%p` form and the `class_()` naming.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered all three cases.
+- Proposed rule: none. The existing conventions covered this case (`(A, B)` returns map to `Map.Entry`, and the slice types map to `ArrayList`/`List`).
+- Proposed rule: none. Nothing in CONVENTIONS.md was missing for this case.
+- Proposed rule: none.
+- Proposed rule: none. Every case was covered by the existing conventions.
+- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered these cases (`Class()` → `class_()`, and the `Type`/`nilClass` names were already in the skeleton).
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: Go `reflect.TypeOf(x).Elem().Name()` in messages is produced by `goTypeName(Object)` in `Objects`. It maps the lowercase unexported types explicitly (`Class_`→`class`, `Environment_`→`environment`, `NilObject`→`nilObject`, …) and strips a trailing `_` from the rest.
+- Proposed rule: none.
+- Proposed rule: none.
+- Proposed rule: none. Nothing in the conventions was unclear for these methods.
+- Proposed rule: none. The `hashKey` pattern for string-valued types is already in `Module_` and `Class_`; I followed it.
+- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: Go `errors.WithMessage(err, msg)` -> `new IllegalStateException(msg + ": " + err.getMessage(), err)`.
+- Proposed rule: none.
+
+## object, 2026-12-06T09:46:23+00:00
+
+- **Status:** done
+- **Units:** 0 translated, 0 on the first attempt, 0 failed
+- **Tests:** 80/80 after translation, 80/80 at the end
+- **Cost (Claude, notional on a subscription):** $0.00
+
+## evaluator, 2026-12-06T09:52:08+00:00
+
+- **Status:** done
 - **Units:** 9 translated, 9 on the first attempt, 0 failed
-- **Tests:** 28/29 after translation, 28/29 at the end
-- **Cost (Claude, notional on a subscription):** $2.48
+- **Tests:** 29/29 after translation, 29/29 at the end
+- **Cost (Claude, notional on a subscription):** $1.03
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| evaluator: src/main/java/evaluator/callContext.java | 1 | 3 | sonnet | 1 | PASS |
-| evaluator: src/main/java/evaluator/EvaluatorPackage.java part 1/3 | 2 | 15 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/_runtime.java | 4 | 26 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/executionContext.java | 2 | 13 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/frame.java | 1 | 3 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/rubyObjects.java | 3 | 9 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/stackError.java | 3 | 19 | haiku | 1 | PASS |
-| evaluator: src/main/java/evaluator/EvaluatorPackage.java part 2/3 | 1 | 388 | sonnet | 1 | PASS |
-| evaluator: src/main/java/evaluator/EvaluatorPackage.java part 3/3 | 19 | 279 | sonnet | 1 | PASS |
-
-### Repair round 1
-
-- **Repair round 1 (sonnet):** FAILED after 3 attempt(s), $0.28, 85 s
-
-No change accepted. Last check:
-```
-End your answer with the diagnosis as a json block: ```json
-{"ids": ["<id>", ...], "why": "..."}
-```
-```
-
-### Last attempt round 1
-
-- **Last attempt round 1 (opus):** FAILED after 3 attempt(s), $0.38, 84 s
-
-No change accepted. Last check:
-```
-You changed nothing.
-```
-
-### Design decision (may change CONVENTIONS.md) round 1
-
-- **Design decision (may change CONVENTIONS.md) round 1 (opus):** FAILED after 3 attempt(s), $0.65, 174 s
-
-No change accepted. Last check:
-```
-You changed nothing.
-```
-
-### Last attempt round 1
-
-- **Last attempt round 1 (opus):** FAILED after 3 attempt(s), $0.41, 89 s
-
-No change accepted. Last check:
-```
-You changed nothing.
-```
-
-### Still failing
-
-- `evaluator.TestInstanceVariable`: 'Expected result to equal object.nilObject@26d9b808, got object.Integer_@723ca036\norg.opentest4j.AssertionFailedError: Expected result to equal object.nilObject@26d9b808, got object.Integer_@723ca036\n\tat org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)\n\tat org.junit.jupiter.api.Asser'
+| evaluator: src/main/java/goruby/evaluator/CallContext.java | 1 | 3 | sonnet | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/ExecutionContext.java | 2 | 13 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/Evaluators.java part 1/3 | 2 | 15 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/Frame.java | 1 | 3 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/RubyObjects.java | 3 | 9 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/StackError.java | 3 | 19 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/_Runtime.java | 4 | 26 | haiku | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/Evaluators.java part 2/3 | 1 | 388 | sonnet | 1 | PASS |
+| evaluator: src/main/java/goruby/evaluator/Evaluators.java part 3/3 | 19 | 279 | sonnet | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
 - Proposed rule: none.
-- Proposed rule: a Go call whose error result is discarded by the caller is wrapped in `try { … } catch (RuntimeException e) { /* Go discards the error */ }`, so the unchecked-exception convention keeps Go's behaviour.
-- Proposed rule: none. The `%q` case is covered by the existing printf-style rules, though those do not cover the quoting itself.
 - Proposed rule: none.
-- Proposed rule: none.
-- Proposed rule: Go `err.Error()` on a `Throwable` → `err.toString()`, since every project error type overrides `toString()` to return `error()`.
-- Proposed rule: `errors.WithMessage(err, m)` and `errors.Wrap(err, m)` become `new RuntimeException(m + ": " + errText, err)`, and `errors.WithStack(err)` becomes `new RuntimeException(errText, err)`, so `Cause` can walk `getCause()`.
+- Proposed rule: none. The existing `object.Type` record and the `Collectors.joining` style already cover these cases.
+- Proposed rule: Go `fmt.Printf("%#v", x)` debug dumps have no Java equivalent; print `"..." + x` (the node's `toString()`) and comment the deviation.
+- Proposed rule: a Go call whose returned `error` is discarded by the caller translates to a `try { ... } catch (IllegalStateException ignored) { }` at the call site, with a comment, so the Java method can keep throwing.
+- Proposed rule: Go `errors.WithMessage`/`errors.Wrap` -> `new IllegalStateException(msg + ": " + err.getMessage(), err)`, and `errors.WithStack` -> the plain error itself, thrown.
+- Proposed rule: `evalExpressions` returns an empty `ArrayList` where Go returns a nil slice.
 
-## evaluator, 2026-12-05T19:22:42+00:00
-
-- **Status:** done
-- **Units:** 0 translated, 0 on the first attempt, 0 failed
-- **Tests:** 29/29 after translation, 29/29 at the end
-- **Cost (Claude, notional on a subscription):** $0.00
-
-## interpreter, 2026-12-05T19:23:50+00:00
+## interpreter, 2026-12-06T09:53:44+00:00
 
 - **Status:** done
 - **Units:** 2 translated, 2 on the first attempt, 0 failed
@@ -931,14 +492,15 @@ You changed nothing.
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| interpreter: src/main/java/interpreter/interpreter_.java | 1 | 7 | haiku | 1 | PASS |
-| interpreter: src/main/java/interpreter/InterpreterPackage.java | 1 | 12 | haiku | 1 | PASS |
+| interpreter: src/main/java/goruby/interpreter/Interpreter_.java | 1 | 7 | haiku | 1 | PASS |
+| interpreter: src/main/java/goruby/interpreter/Interpreters.java | 1 | 12 | haiku | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: none. The existing conventions covered this case.
+- Proposed rule: none. Existing rules covered this case.
+- Proposed rule: none.
 
-## ., 2026-12-05T19:25:07+00:00
+## ., 2026-12-06T09:55:32+00:00
 
 - **Status:** done (no tests: compiles, no stubs left)
 - **Units:** 2 translated, 2 on the first attempt, 0 failed
@@ -949,14 +511,15 @@ You changed nothing.
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| .: src/main/java/main/multiString.java | 2 | 11 | haiku | 1 | PASS |
-| .: src/main/java/main/MainPackage.java | 1 | 30 | haiku | 1 | PASS |
+| .: src/main/java/goruby/main/MultiString.java | 2 | 11 | haiku | 1 | PASS |
+| .: src/main/java/goruby/main/Mains.java | 1 | 30 | haiku | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: none. The existing conventions covered both cases.
+- Proposed rule: none. Both cases were covered by existing rules.
+- Proposed rule: Go `flag` parsing (`flag.Var`/`flag.Parse`) has no entry in CONVENTIONS.md. Use a hand-written parser in the `main` package that follows the `flag` package's rules (ExitOnError: exit 2, `-h` exits 0), with the `-e` value stored through the `MultiString.set` hook.
 
-## repl, 2026-12-05T19:26:40+00:00
+## repl, 2026-12-06T09:57:24+00:00
 
 - **Status:** done (no tests: compiles, no stubs left)
 - **Units:** 5 translated, 5 on the first attempt, 0 failed
@@ -967,74 +530,50 @@ You changed nothing.
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| repl: src/main/java/repl/PromptFunc.java | 1 | 1 | haiku | 1 | PASS |
-| repl: src/main/java/repl/ReplPackage.java | 2 | 18 | haiku | 1 | PASS |
-| repl: src/main/java/repl/prompt_.java | 1 | 4 | haiku | 1 | PASS |
-| repl: src/main/java/repl/bufferedInterpreter.java | 3 | 24 | haiku | 1 | PASS |
-| repl: src/main/java/repl/repl_.java | 1 | 18 | haiku | 1 | PASS |
+| repl: src/main/java/goruby/repl/PromptFunc.java | 1 | 1 | haiku | 1 | PASS |
+| repl: src/main/java/goruby/repl/Prompt_.java | 1 | 4 | haiku | 1 | PASS |
+| repl: src/main/java/goruby/repl/BufferedInterpreter.java | 3 | 24 | haiku | 1 | PASS |
+| repl: src/main/java/goruby/repl/Repl_.java | 1 | 18 | haiku | 1 | PASS |
+| repl: src/main/java/goruby/repl/Repls.java | 2 | 18 | haiku | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: none. The translation followed the existing conventions as written.
-- Proposed rule: Go code that ignores an `io.Writer` write error (`fmt.Fprintf` to `out`) becomes an `UncheckedIOException` in Java, since the Java signatures carry no `throws`.
-- Proposed rule: none.
+- Proposed rule: in main code, a Go `err != nil` branch catches `IOException | RuntimeException` but rethrows `UnsupportedOperationException`, so unfinished TODO stubs are not turned into printed messages.
 
-## cmd/girb, 2026-12-05T19:28:36+00:00
+## cmd/girb, 2026-12-06T09:59:23+00:00
 
 - **Status:** done (no tests: compiles, no stubs left)
-- **Units:** 3 translated, 2 on the first attempt, 0 failed
+- **Units:** 3 translated, 3 on the first attempt, 0 failed
 - **Tests:** - after translation, - at the end
-- **Cost (Claude, notional on a subscription):** $0.21
+- **Cost (Claude, notional on a subscription):** $0.03
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| cmd/girb: src/main/java/cmd/girb/ignoreInterrupt.java | 1 | 7 | haiku | 1 | PASS |
-| cmd/girb: src/main/java/cmd/girb/rawMode.java | 2 | 11 | haiku | 1 | PASS |
-| cmd/girb: src/main/java/cmd/girb/GirbPackage.java | 3 | 44 | sonnet | 2 | PASS |
+| cmd/girb: src/main/java/goruby/cmd/girb/IgnoreInterrupt.java | 1 | 7 | haiku | 1 | PASS |
+| cmd/girb: src/main/java/goruby/cmd/girb/RawMode.java | 2 | 11 | haiku | 1 | PASS |
+| cmd/girb: src/main/java/goruby/cmd/girb/Girbs.java | 3 | 44 | haiku | 1 | PASS |
 
 ### Convention rules proposed by the agents (not applied; review them)
 
-- Proposed rule: a third-party sentinel error that the caller ignores (like `readline.ErrInterrupt`) maps to an unchecked `java.io.UncheckedIOException` whose cause is a `java.io.InterruptedIOException`, the same way `io.EOF` maps to an `EOFException` cause. The stub for that library should throw it.
+- Proposed rule: when a skeleton method is `void` with no `throws` but the Go function returns an `error` that comes from an I/O-backed library call, and the library stub declares no checked exception, translate the call and drop the error rather than changing the signature.
+- Proposed rule: Go `log.Printf` (stderr, timestamp prefix) → `System.err.printf` with no timestamp; Go `flag` parsing in `main` → a private `parseFlags` helper with the flag package's error and usage behaviour.
 
-## (stub sweep), 2026-12-05T19:30:38+00:00
+## (stub sweep), 2026-12-06T10:00:59+00:00
 
 - **Status:** done
-- **Units:** 4 translated, 4 on the first attempt, 0 failed
+- **Units:** 2 translated, 2 on the first attempt, 0 failed
 - **Tests:** - after translation, - at the end
-- **Cost (Claude, notional on a subscription):** $0.51
+- **Cost (Claude, notional on a subscription):** $0.22
 
 ### Units
 
 | Unit | Ids | Orig. lines | Model | Attempts | Result |
 |---|---|---|---|---|---|
-| src/main/java/ast/AstPackage.java |  |  | sonnet | 1 | PASS |
-| src/main/java/go/github/com/goruby/readline/Instance.java |  |  | sonnet | 1 | PASS |
-| src/main/java/object/ObjectPackage.java |  |  | sonnet | 1 | PASS |
-| src/main/java/object/localVariableGuard.java |  |  | sonnet | 1 | PASS |
+| src/main/java/goruby/ast/Keyword__FILE__.java |  |  | sonnet | 1 | PASS |
+| src/main/java/goruby/readline/Instance.java |  |  | sonnet | 1 | PASS |
 
-## cmd/girb, 2026-12-05T20:28:30+00:00
-
-- **Status:** done (no tests: compiles, no stubs left)
-- **Units:** 0 translated, 0 on the first attempt, 0 failed
-- **Tests:** - after translation, - at the end
-- **Cost (Claude, notional on a subscription):** $0.05
-
-### Compile fix
-
-- **Compile-fix agent:** PASS after 1 attempt(s), $0.05, 57 s
-
-`rawMode.java` imported and called `ReadlinePackage`, a class that doesn't exist in the readline stand-in package. I haven't run the Maven build, so I haven't confirmed that it compiles now.
-
-I couldn't create a new file for it. Instead I put the two library functions the Go code uses into the existing stand-in `Instance.java`:
-- **`Instance.makeRaw(int fd)`:** this is the stand-in for readline's `MakeRaw`. It returns a new `State`.
-- **`Instance.restore(int fd, State state)`:** this is the stand-in for `Restore`. It does nothing.
-
-Both are stubs. The JVM has no portable way to switch the terminal into raw mode, so they don't touch the terminal.
-
-In `rawMode.java` I replaced the `ReadlinePackage` import with `Instance`. `enter()` and `exit()` now call `Instance.makeRaw` and `Instance.restore`. The markers and signatures are unchanged.
-
-## from scratch, 2026-12-05T20:29:18+00:00
+## from scratch, 2026-12-06T10:01:38+00:00
 
 - **Result:** compiles from scratch; 168/168 ported tests pass

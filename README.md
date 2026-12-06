@@ -22,6 +22,7 @@ translation in `translated/` is a derivative work under the same license.
    - [Reusable on other projects](#reusable-on-other-projects)
 8. [Rerun the agent setup](#rerun-the-agent-setup)
    - [Run the phases](#run-the-phases)
+   - [If the pipeline halts](#if-the-pipeline-halts)
 9. [Cost](#cost)
 10. [Known limits](#known-limits)
 
@@ -48,7 +49,7 @@ Building, testing and running the translation need no `.env`.
 docker run --rm -it -v "${PWD}:/work" -v translate-home:/root -w /work/translated translate-env ./mvnw -B clean test
 ```
 
-- Expected: `Tests run: 500, Failures: 0, Errors: 0, Skipped: 2` and `BUILD SUCCESS`.
+- Expected: `Tests run: 276, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 - One package's tests: add `-Dtest=ParserTest` (or `AstTest`, `LexerTest`, `ObjectTest`,
   `EvaluatorTest`, `InterpreterTest`).
 - Only compile: `./mvnw -B clean compile`.
@@ -62,28 +63,32 @@ After a build, the compiled classes are in `translated/target/classes`.
 
 ```
 # a one-line Ruby program
-docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes main.MainPackage -e 'puts 1 + 2'
+docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes goruby.main.Mains -e 'puts 1 + 2'
 
 # a Ruby script file (path relative to translated/)
-docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes main.MainPackage path/to/script.rb
+docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes goruby.main.Mains path/to/script.rb
 
 # the interactive console (girb); leave with Ctrl+D
-docker run --rm -it -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes cmd.girb.GirbPackage
+docker run --rm -it -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes goruby.cmd.girb.Girbs
 ```
 
 goruby supports a subset of Ruby; code outside it gives the same errors as the Go original.
 
 ## Result
 
+The translation in `translated/` was produced by one run of the pipeline from an empty
+`translated/` folder, with the commands in [Run the phases](#run-the-phases).
+
 | | |
 | --- | --- |
 | Packages translated | 10 of 10 (`token`, `ast`, `lexer`, `parser`, `object`, `evaluator`, `interpreter`, `main`, `repl`, `cmd/girb`) |
-| Ported tests | **168 of 168 pass** (500 JUnit cases with sub-cases; 2 skipped, as in Go) |
-| Test verification | all 168 checked by back translation; 121 of 121 planted bugs caught |
+| Ported tests | **168 of 168 pass** (276 JUnit cases with sub-cases; none skipped) |
+| Test verification | all 168 checked by back translation; 77 of 77 planted bugs caught |
 | Build | compiles from scratch; no stubs left |
+| Human help | at the halts: one generated test fixed by hand, and the pipeline's test-result matching fixed (see [If the pipeline halts](#if-the-pipeline-halts)) |
 | CI | GitHub Actions: clean build and full test suite on every push |
-| Size | Go: about 8,300 lines (plus about 13,000 lines of tests); Java: 154 files, about 11,800 lines |
-| Cost | `<costs>` |
+| Size | Go: about 8,300 lines (plus about 13,000 lines of tests); Java: 150 files, about 11,700 lines (plus about 8,300 lines of tests) |
+| Cost | $18.56 Claude (notional, subscription) + $0.57 DeepSeek; about 3 hours of running (see [Cost](#cost)) |
 
 ## Repository layout
 
@@ -123,7 +128,7 @@ what it still cannot fix goes to `agent/needs_human.md`. Every phase remembers w
 are done, so a rerun continues where it stopped.
 
 1. **`analyse`: map the code.** Go's own parser and type checker build a graph of every
-   package, function and type and what uses what (1,246 declarations, 5,272 edges). An agent
+   package, function and type and what uses what (1,246 declarations, 5,245 edges). An agent
    adds links the type checker cannot see, such as lookups by name; each must quote the source
    line that proves it, and code checks the quote.
 2. **`plan`: order the work.** The graph gives the order: dependencies first, cycles kept
@@ -212,22 +217,56 @@ docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root tr
   `agent/needs_human.md` (open problems) and `agent/logs/calls.jsonl` (every agent call with its
   model, tokens and cost; not committed).
 
+### If the pipeline halts
+
+A halt is a safeguard, not a crash: the agents found a problem they must not or cannot fix,
+and stopping keeps it from spreading into the packages built on it. The terminal shows the
+package, the agents' explanation and `HALT: ... Fix the cause ..., then rerun`.
+
+1. Read the newest entries at the end of `agent/needs_human.md`: every agent explains what it
+   found and why it changed nothing. `agent/reports/translate_report.md` lists the failing
+   tests and every attempted repair as a diff.
+2. Fix the cause:
+   - **the translated code is wrong:** fix it in `translated/src/main/`;
+   - **a ported test is wrong:** fix the test in `translated/src/test/`. Only a person may do
+     this: agents can never change tests, so they cannot make a test pass by weakening it;
+   - **the pipeline itself is wrong** (a check misreads a correct result): fix it in `agent/`.
+3. Run the same command again. Finished packages are skipped; the halted one is retried.
+
+Example from the run that produced this translation: `ast` halted because the ported test
+`testTreeToList` built its expected list as an `ArrayList` while the code (like Go) returns a
+linked list, and the test's comparison requires the same list type. Every agent (repair, last
+attempt, design decision) found the code correct and named the test as the cause. One line in
+`AstTest.java` (`new ArrayList<>()` → `new LinkedList<>()`) was fixed by hand, and the rerun
+continued. Two later halts in the same run were the third case: the agents had named the Java
+tests `testX` where the Go tests are `TestX`, and the pipeline matched test results by exact
+name. The agents pointed this out; the matching in `agent/pipeline/junit.py` now accepts the
+target language's naming style.
 
 ## Cost
 
-| Item | Value |
-| --- | --- |
-| Models | Claude Haiku, Sonnet and Opus (via Claude Code); DeepSeek `deepseek-flash` |
-| Cost of a full run | `<costs>` |
+Measured on the run that produced this translation (all phases, from an empty `translated/`):
 
-Claude ran on a Claude Pro subscription; DeepSeek is paid per use. Every agent call is logged
-with its cost in `agent/logs/calls.jsonl`.
+| Phase | Claude (Pro subscription, notional) | DeepSeek (paid) |
+| --- | --- | --- |
+| `analyse` | $0.94 | – |
+| `skeleton` (with build setup) | $3.34 | – |
+| `tests` | $4.81 | $0.57 |
+| `translate` | $9.48 | – |
+| **Total** | **$18.56** | **$0.57** |
+
+- 218 agent calls. Models: Claude Haiku, Sonnet and Opus (via Claude Code); DeepSeek
+  `deepseek-flash`.
+- About 3 hours of running time; with the halts waiting for a person, 10.6 hours from start to
+  end.
+- Claude ran on a Claude Pro subscription, so the Claude figure is what the same calls would
+  cost through the API; DeepSeek is paid per use. Every agent call is logged with its cost in
+  `agent/logs/calls.jsonl`.
 
 ## Known limits
 
-- **Deep recursion:** the Java version overflows its stack at about 300 nested Ruby calls;
+- **Deep recursion:** the Java version overflows its stack at about 250 nested Ruby calls;
   Go's growing stacks handle 3,000 and more.
-- **Error text:** syntax-error messages carry an extra `java.lang.RuntimeException:` prefix.
 - **Console:** `girb` reads plain lines; Java has no portable terminal raw mode (no
   arrow-key editing).
 - **Coverage:** the ported tests are the measure of correctness; behaviour they do not exercise

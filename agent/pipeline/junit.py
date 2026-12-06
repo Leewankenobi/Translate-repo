@@ -55,16 +55,33 @@ def match_ids(cases: list[Case], ids_by_name: dict[str, list[str]]) -> dict[str,
     """Map reported cases to graph ids. A case belongs to an id whose short name it
     equals or starts with followed by a non-name character (sub-tests such as
     `TestX/case_1`). When several packages have a test of the same short name, the
-    id whose package path appears in the case's classname wins."""
+    id whose package path appears in the case's classname wins.
+    The target language may name tests in its own style (`TestTreeToList`,
+    `testTreeToList`, `test_tree_to_list`), so names are compared from strict to
+    loose: exact, then ignoring the case of the first letter, then ignoring all case
+    and underscores. The strictest level with a candidate from the case's own package
+    wins (an original may have names that differ only in case, in one package or
+    across packages); without one, the strictest level with any candidate."""
+    levels = []
+    for key in NAME_KEYS:
+        by_key: dict[str, list[str]] = {}
+        for name, ids in ids_by_name.items():
+            by_key.setdefault(key(name), []).extend(ids)
+        levels.append((key, by_key))
     out: dict[str, list[Case]] = {}
     for c in cases:
         m = re.match(r"[A-Za-z0-9_]+", c.name)
-        cands = ids_by_name.get(m.group(0), []) if m else []
-        if len(cands) > 1:
-            cands = [i for i in cands if pkg_of(i) in c.classname] or cands
+        found = [by_key.get(key(m.group(0)), []) for key, by_key in levels] if m else []
+        own = [[i for i in ids if pkg_of(i) in c.classname] for ids in found]
+        cands = next((ids for ids in own if ids), None) or next((ids for ids in found if ids), [])
         if cands:
             out.setdefault(cands[0], []).append(c)
     return out
+
+
+NAME_KEYS = (lambda n: n,
+             lambda n: n[:1].lower() + n[1:],
+             lambda n: n.replace("_", "").lower())
 
 
 def pkg_of(test_id: str) -> str:
