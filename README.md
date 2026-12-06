@@ -13,6 +13,7 @@ translation in `translated/` is a derivative work under the same license.
 1. [Setup](#setup)
 2. [Build and test the translation](#build-and-test-the-translation)
 3. [Run the interpreter in Java](#run-the-interpreter-in-java)
+   - [Demo programs](#demo-programs)
 4. [Result](#result)
 5. [Repository layout](#repository-layout)
 6. [Continuous integration](#continuous-integration)
@@ -31,17 +32,20 @@ translation in `translated/` is a derivative work under the same license.
 Everything runs in Docker, so Docker is the only thing to install. Run all commands from the
 repository root (PowerShell or bash).
 
+If you are using Git Bash on Windows, start each command with `MSYS_NO_PATHCONV=1` (for example
+`MSYS_NO_PATHCONV=1 docker run ...`); otherwise Git Bash rewrites the paths in the commands and
+Docker rejects them.
+
 1. Build the image (Java 21, Go, Python, Claude Code):
 
    ```
    docker build -t translate-env .
    ```
 
-2. Only to rerun the agents: create `.env` in the repository root (gitignored, never commit it):
+2. Only to rerun the agents: create `.env` in the repository root (gitignored):
    - `CLAUDE_CODE_OAUTH_TOKEN`: your own token, from `docker run --rm -it translate-env claude setup-token`
    - `DEEPSEEK_API_KEY`: for the `tests` phase (paid per use on your DeepSeek account)
 
-Building, testing and running the translation need no `.env`.
 
 ## Build and test the translation
 
@@ -54,7 +58,8 @@ docker run --rm -it -v "${PWD}:/work" -v translate-home:/root -w /work/translate
   `EvaluatorTest`, `InterpreterTest`).
 - Only compile: `./mvnw -B clean compile`.
 - `-v translate-home:/root` keeps Maven's downloads in a Docker volume between runs.
-- Without Docker: with Java 21 installed, run `./mvnw -B clean test` inside `translated/`.
+- Without Docker: with Java 21 installed, run `./mvnw -B clean test` (Windows:
+  `mvnw.cmd -B clean test`) inside `translated/`.
   Maven 3.9.9 is pinned by the wrapper, and every dependency version is pinned in `pom.xml`.
 
 ## Run the interpreter in Java
@@ -73,6 +78,28 @@ docker run --rm -it -v "${PWD}:/work" -w /work/translated translate-env java -cp
 ```
 
 goruby supports a subset of Ruby; code outside it gives the same errors as the Go original.
+
+### Demo programs
+
+`demo/` holds small Ruby programs; `demo/go.sh` runs the Go original, so each program can be
+run in both and the outputs compared:
+
+```
+# Java translation
+docker run --rm -v "${PWD}:/work" -w /work/translated translate-env java -cp target/classes goruby.main.Mains ../demo/account.rb
+
+# Go original (builds it first, a few seconds)
+docker run --rm -v "${PWD}:/work" -v translate-home:/root translate-env sh /work/demo/go.sh /work/demo/account.rb
+```
+
+| Program | Shows | Java and Go |
+| --- | --- | --- |
+| `account.rb` | a class with state, a rescued error, then an uncaught one | same output; both stop with exit code 1 |
+| `tour.rb` | inheritance, blocks, recursion, hashes, `rescue` | same output |
+
+To try your own program, put it in `demo/` and change the file name in both commands. If you
+create the file from Windows PowerShell, save it with `Set-Content -Encoding ascii`: Files saved from an editor such as VS Code
+are fine.
 
 ## Result
 
@@ -109,6 +136,7 @@ agent/                    the agent setup that produced the translation
   source_tests.json         how to run the original Go tests (written by an agent)
   reports/                  what each phase did: per package, with diffs of every repair
   needs_human.md            anything the agents could not solve
+demo/                     small Ruby programs to run in Java and Go (go.sh runs the Go original)
 .github/workflows/ci.yml  the CI workflow
 Dockerfile                the environment: Java 21, Go, Python, Claude Code
 ```
