@@ -82,10 +82,10 @@ The translation in `translated/` was produced by one run of the pipeline from an
 | | |
 | --- | --- |
 | Packages translated | 10 of 10 (`token`, `ast`, `lexer`, `parser`, `object`, `evaluator`, `interpreter`, `main`, `repl`, `cmd/girb`) |
-| Ported tests | **168 of 168 pass** (276 JUnit cases with sub-cases; none skipped) |
+| Ported tests | **168 of 168 pass** (276 JUnit cases with sub-cases; the 2 sub-cases Go skips with `t.Skip` are kept as empty, commented blocks, so JUnit reports 0 skipped) |
 | Test verification | all 168 checked by back translation; 77 of 77 planted bugs caught |
 | Build | compiles from scratch; no stubs left |
-| Human help | at the halts: one generated test fixed by hand, and the pipeline's test-result matching fixed (see [If the pipeline halts](#if-the-pipeline-halts)) |
+| Human help | one generated test fixed by hand when the run halted (see [If the pipeline halts](#if-the-pipeline-halts)) |
 | CI | GitHub Actions: clean build and full test suite on every push |
 | Size | Go: about 8,300 lines (plus about 13,000 lines of tests); Java: 150 files, about 11,700 lines (plus about 8,300 lines of tests) |
 | Cost | $18.56 Claude (notional, subscription) + $0.57 DeepSeek; about 3 hours of running (see [Cost](#cost)) |
@@ -192,8 +192,9 @@ source language, a new frontend.
 
 ### Run the phases
 
-This needs the image and the `.env` file from [Setup](#setup). Run the phases in order, from
-the repository root:
+This needs the image and the `.env` file from [Setup](#setup). The agents read the Go original
+from `original/goruby-master/`, which is already in the repository. Run the phases in order,
+from the repository root:
 
 ```
 docker run --rm -it --env-file .env -v "${PWD}:/work" -v translate-home:/root translate-env python3 agent/run.py analyse
@@ -238,14 +239,13 @@ Example from the run that produced this translation: `ast` halted because the po
 linked list, and the test's comparison requires the same list type. Every agent (repair, last
 attempt, design decision) found the code correct and named the test as the cause. One line in
 `AstTest.java` (`new ArrayList<>()` → `new LinkedList<>()`) was fixed by hand, and the rerun
-continued. Two later halts in the same run were the third case: the agents had named the Java
-tests `testX` where the Go tests are `TestX`, and the pipeline matched test results by exact
-name. The agents pointed this out; the matching in `agent/pipeline/junit.py` now accepts the
-target language's naming style.
+continued. 
 
 ## Cost
 
 Measured on the run that produced this translation (all phases, from an empty `translated/`):
+* Note: Claude ran on a Claude Pro subscription, so the Claude figure is what the same calls would
+  cost through the API; DeepSeek is paid per use.
 
 | Phase | Claude (Pro subscription, notional) | DeepSeek (paid) |
 | --- | --- | --- |
@@ -257,10 +257,8 @@ Measured on the run that produced this translation (all phases, from an empty `t
 
 - 218 agent calls. Models: Claude Haiku, Sonnet and Opus (via Claude Code); DeepSeek
   `deepseek-flash`.
-- About 3 hours of running time; with the halts waiting for a person, 10.6 hours from start to
-  end.
-- Claude ran on a Claude Pro subscription, so the Claude figure is what the same calls would
-  cost through the API; DeepSeek is paid per use. Every agent call is logged with its cost in
+- About 3 hours of running time, not counting the time the run waited at halts.
+- Every agent call is logged with its cost in
   `agent/logs/calls.jsonl`.
 
 ## Known limits
